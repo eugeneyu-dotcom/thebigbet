@@ -5,6 +5,7 @@ import Footer from '../../../components/Footer.astro';
 import BaseHead from '../../../components/BaseHead.astro';
 import GoogleAnalytics from '../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../components/GoogleAdsense.astro';
+import NbaGameCards from '../../../components/NbaGameCards.astro';
 import { languages } from '../../../i18n/ui';
 
 export function getStaticPaths() {
@@ -17,13 +18,15 @@ const isTh = lang === 'th';
 const isBn = lang === 'bn';
 const isTl = lang === 'tl';
 
-// NBA's own landing page, not the World-Cup-style single-game "analysis"
-// list — the season hasn't started, so there's no schedule/odds data for
-// structured game previews yet, and that list would just be empty. Instead
-// this pulls every NBA article across all content types (division/team
-// trends, conference predictions, guides, and — once they exist — analysis/
-// verification pieces too) into one feed, newest first, so the page always
-// has something real to show.
+// NBA's landing page: the upcoming games with odds (NbaGameCards, from the
+// daily-refreshed nbaMatches.json) on top, then every NBA article across all
+// content types (predictions, verification, trends, guides, analysis) in one
+// feed, newest first.
+//
+// The Thai version is the site's biggest search entry point: Google ranks it
+// for "วิเคราะห์ nba" / "วิเคราะห์บาส nba" (and "...วันนี้"), so its title,
+// h1 and intro are written around those queries — see
+// 文章/流量/泰國NBA流量成長計畫.md.
 const [analysisAll, guidesAll, trendsAll, matchAnalysisAll, predictionsAll, verificationAll] = await Promise.all([
   getCollection('analysis', (e) => e.id.startsWith(lang + '/') && !e.data.draft && e.data.league === 'nba'),
   getCollection('guides', (e) => e.id.startsWith(lang + '/') && e.data.sport === 'basketball'),
@@ -58,16 +61,18 @@ function typeBadge(type: string) {
   return isZhTw ? '預測驗證' : isTh ? 'ตรวจสอบผลทำนาย' : isBn ? 'যাচাই' : isTl ? 'Beripikasyon' : 'Verification';
 }
 
-const metaTitle = isZhTw ? 'NBA | The Big Bet' : isTh ? 'วิเคราะห์ NBA 2026-27: แนวโน้มรายดิวิชั่น ทำนายสายตะวันออก-ตะวันตก | The Big Bet' : 'NBA | The Big Bet';
+const metaTitle = isZhTw ? 'NBA | The Big Bet' : isTh ? 'วิเคราะห์บาส NBA วันนี้: ราคาต่อรอง แต้มต่อ และบทวิเคราะห์รายคู่ | The Big Bet' : 'NBA | The Big Bet';
 const metaDescription = isZhTw
-  ? 'NBA 分區前瞻、聯盟預測與最新文章總覽。'
-  : isTh ? 'วิเคราะห์ NBA ฤดูกาล 2026-27 ก่อนเปิดซีซัน: แนวโน้มทั้ง 6 ดิวิชั่น ทำนายอันดับสายตะวันออกและสายตะวันตก พร้อมคู่มือเดิมพัน NBA แต้มต่อ กติกา Play-In และเพดานเงินเดือน'
-    : isBn ? 'NBA ডিভিশন প্রিভিউ, লিগ পূর্বাভাস ও সর্বশেষ লেখা — সব এক জায়গায়।' : isTl ? 'Mga preview ng division sa NBA, mga hula sa liga, at ang pinakabagong artikulo — lahat sa iisang lugar.' : 'NBA division previews, league predictions, and the latest articles all in one place.';
-const heading = 'NBA';
+  ? 'NBA 近期賽程與賠率（每日更新）、賽事預測、預測驗證、分區前瞻與規則指南。'
+  : isTh ? 'วิเคราะห์ NBA วันนี้ ฤดูกาล 2026-27: โปรแกรมแข่งพร้อมราคาต่อรอง Pinnacle (ราคาชนะ แต้มต่อ สกอร์รวม) อัปเดตทุกวัน บทวิเคราะห์บาสรายคู่ สรุปผลทายย้อนหลัง และคู่มือแต้มต่อ NBA'
+    : isBn ? 'NBA-র আসন্ন ম্যাচ ও অডস (প্রতিদিন হালনাগাদ), পূর্বাভাস, যাচাই ও গাইড — সব এক জায়গায়।' : isTl ? 'Mga paparating na laro sa NBA at odds (araw-araw na update), mga hula, beripikasyon at gabay — lahat sa iisang lugar.' : 'Upcoming NBA games and odds (updated daily), predictions, verification, division previews and rules guides — all in one place.';
+const heading = isTh ? 'วิเคราะห์บาส NBA วันนี้' : 'NBA';
 const intro = isZhTw
-  ? '賽季尚未開打，暫無賠率式賽事分析——這裡改為顯示 NBA 底下所有分類的最新文章。'
-  : isTh ? 'ฤดูกาลยังไม่เริ่ม จึงยังไม่มีบทวิเคราะห์แบบราคาต่อรอง หน้านี้จึงแสดงบทความล่าสุดของ NBA จากทุกหมวดหมู่แทน'
-    : isBn ? 'মৌসুম এখনও শুরু হয়নি, তাই অডসভিত্তিক ম্যাচ প্রিভিউ এখনও নেই — এর বদলে এখানে সব বিভাগের সর্বশেষ NBA লেখা দেখানো হচ্ছে।' : isTl ? 'Hindi pa nagsisimula ang season, kaya wala pang mga preview ng laro na batay sa odds — ipinapakita dito ang mga pinakabagong artikulo sa NBA sa lahat ng kategorya.' : "The season hasn't started, so there are no odds-driven game previews yet — this shows the latest NBA articles across every category instead.";
+  ? '上方是近期的 NBA 賽程與 Pinnacle 賠率（勝負、讓分、大小分），每日更新；有預測文的比賽會附上連結。下方是 NBA 所有分類的最新文章。'
+  : isTh ? 'วิเคราะห์บาส NBA ฤดูกาล 2026-27 ประจำวัน: ด้านบนคือโปรแกรม NBA วันนี้และพรุ่งนี้ พร้อมราคาชนะ แต้มต่อ และสกอร์รวมจาก Pinnacle ที่อัปเดตทุกวัน เกมไหนที่เรามีบทวิเคราะห์ จะมีลิงก์ไปยังทรรศนะบาสฉบับเต็ม ซึ่งไล่ดูฟอร์มล่าสุด อาการบาดเจ็บ สถิติเหย้าเยือน และมุมมองของตลาดทีละเกม ด้านล่างคือบทความ NBA ทั้งหมด ทั้งบทวิเคราะห์บาสเกตบอลรายคู่ การสรุปผลทายย้อนหลัง แนวโน้มรายดิวิชั่น และคู่มือกติกา'
+    : isBn ? 'ওপরে আসন্ন NBA ম্যাচ ও Pinnacle অডস (মানিলাইন, স্প্রেড, টোটাল), প্রতিদিন হালনাগাদ। নিচে সব বিভাগের সর্বশেষ NBA লেখা।' : isTl ? 'Nasa itaas ang mga paparating na laro sa NBA at odds mula sa Pinnacle (moneyline, spread, total), araw-araw na update. Nasa ibaba ang pinakabagong artikulo sa NBA sa lahat ng kategorya.' : 'Above: upcoming NBA games with Pinnacle odds (moneyline, spread, total), updated daily — games we have written up link to the full prediction guide. Below: the latest NBA articles across every category.';
+const gamesHeading = isZhTw ? 'NBA 近期賽程與賠率' : isTh ? 'โปรแกรม NBA วันนี้ พร้อมราคาต่อรอง' : isBn ? 'আসন্ন NBA ম্যাচ ও অডস' : isTl ? 'Mga paparating na laro at odds' : 'Upcoming games & odds';
+const articlesHeading = isZhTw ? '最新 NBA 文章' : isTh ? 'บทวิเคราะห์ NBA ล่าสุด' : isBn ? 'সর্বশেষ NBA লেখা' : isTl ? 'Pinakabagong artikulo sa NBA' : 'Latest NBA articles';
 const emptyText = isZhTw ? '目前尚無 NBA 文章，敬請期待。' : isTh ? 'ยังไม่มีบทความ NBA โปรดกลับมาใหม่' : isBn ? 'এখনও NBA-র কোনো লেখা নেই। শীঘ্রই আবার দেখুন।' : isTl ? 'Wala pang artikulo sa NBA. Balikan muli sa lalong madaling panahon.' : 'No NBA articles yet. Check back soon.';
 ---
 
@@ -87,6 +92,12 @@ const emptyText = isZhTw ? '目前尚無 NBA 文章，敬請期待。' : isTh ? 
         <p class="text-slate-400 mt-2 text-sm leading-relaxed">{intro}</p>
       </div>
 
+      <section class="mb-12">
+        <h2 class="text-xl font-black text-white mb-4">{gamesHeading}</h2>
+        <NbaGameCards lang={lang} limit={10} horizonDays={2} />
+      </section>
+
+      <h2 class="text-xl font-black text-white mb-4">{articlesHeading}</h2>
       {entries.length === 0 ? (
         <div class="bg-[#211d19] border border-[#3c352c] rounded-2xl p-12 text-center">
           <p class="text-slate-500 text-sm">{emptyText}</p>

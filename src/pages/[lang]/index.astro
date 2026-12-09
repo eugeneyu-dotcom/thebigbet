@@ -6,6 +6,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../components/GoogleAdsense.astro';
 import TeamIcon from '../../components/TeamIcon.astro';
+import NbaGameCards from '../../components/NbaGameCards.astro';
 import CrestBanner from '../../components/CrestBanner.astro';
 import { getEntryPairs } from '../../utils/predictionTeams';
 import { languages, useTranslations, useTeamTranslations, getVisibleSports } from '../../i18n/ui';
@@ -147,16 +148,6 @@ function impliedChances(m: any): string | null {
   const inverse = parts.map((p) => Math.pow(p.odds, -1));
   const norm = Math.pow(inverse.reduce((sum, v) => sum + v, 0), -1);
   return parts.map((p, i) => p.name + ' ' + Math.round(inverse[i] * norm * 100) + '%').join(' · ');
-}
-
-// NBA cards also show the point spread (favourite's line) and the game total
-// from the same book as the moneyline.
-function nbaLines(m: any) {
-  const book = m.bookmakers?.[0];
-  const spreads: any[] = book?.markets?.find((k: any) => k.key === 'spreads')?.outcomes ?? [];
-  const fav = spreads.find((o: any) => o.point < 0);
-  const total = book?.markets?.find((k: any) => k.key === 'totals')?.outcomes?.find((o: any) => o.name === 'Over')?.point ?? null;
-  return { hasSpread: spreads.length > 0, favTeam: fav?.name ?? null, favPoint: fav?.point ?? null, total };
 }
 
 // Latest content across all three article-like collections (match analysis,
@@ -321,10 +312,6 @@ const viewAll = isZhTw ? '看全部' : isTh ? 'ดูทั้งหมด' : is
 
 const cricketHeading = isZhTw ? '板球賽事預測' : isTh ? 'ทำนายคริกเก็ต' : isBn ? 'ক্রিকেট পূর্বাভাস' : isTl ? 'Mga Hula sa Cricket' : 'Cricket Predictions';
 const nbaHeading = isZhTw ? 'NBA 賽事預測' : isTh ? 'ทำนาย NBA' : isBn ? 'NBA পূর্বাভাস' : isTl ? 'Mga Hula sa NBA' : 'NBA Predictions';
-const homeTag = isZhTw ? '主' : isTh ? 'เจ้าบ้าน' : isBn ? 'হোম' : isTl ? 'Home' : 'Home';
-const spreadLabel = isZhTw ? '讓分' : isTh ? 'แต้มต่อ' : isBn ? 'স্প্রেড' : isTl ? 'Spread' : 'Spread';
-const totalLabel = isZhTw ? '大小分' : isTh ? 'สกอร์รวม' : isBn ? 'টোটাল' : isTl ? 'Total' : 'Total';
-const noNba = isZhTw ? '目前沒有可顯示的 NBA 賽事，賽程公布後會在這裡更新。' : isTh ? 'ตอนนี้ยังไม่มีเกม NBA ให้แสดง จะอัปเดตเมื่อประกาศโปรแกรม' : isBn ? 'এখন দেখানোর মতো কোনো NBA ম্যাচ নেই।' : isTl ? 'Walang laro sa NBA na maipapakita ngayon — mag-a-update ito kapag nailabas na ang iskedyul.' : 'No NBA games to show right now — this updates once fixtures are posted.';
 const footballHeading = isZhTw ? '足球賽事預測' : isTh ? 'ทำนายฟุตบอล' : isBn ? 'ফুটবল পূর্বাভাস' : isTl ? 'Mga Hula sa Football' : 'Football Predictions';
 const internationalHeading = isZhTw ? '國際賽事預測' : isTh ? 'ทำนายเกมทีมชาติ' : isBn ? 'আন্তর্জাতিক ম্যাচের পূর্বাভাস' : isTl ? 'Mga Hula sa International' : 'International Predictions';
 const noCricket = isZhTw ? '目前暫無板球賠率資料（IPL／PSL 為季節性賽事，休賽期間不會有資料）。' : isTh ? 'ยังไม่มีข้อมูลราคาคริกเก็ต (IPL/PSL เป็นการแข่งขันตามฤดูกาล)' : isBn ? 'এই মুহূর্তে ক্রিকেটের কোনো অডস নেই (আইপিএল/পিএসএল মৌসুমভিত্তিক টুর্নামেন্ট, অফ-সিজনে কোনো ডেটা থাকে না)।' : isTl ? 'Walang odds sa cricket ngayon (pana-panahon ang IPL/PSL at walang laro kapag off-season).' : 'No cricket odds available right now (IPL/PSL are seasonal and empty out of season).';
@@ -427,65 +414,7 @@ const noInternational = isZhTw ? '目前暫無國際賽事賠率資料。' : isT
             <h2 class={sectionHeadingClass('nba')}>{nbaHeading}</h2>
             <a href={`/${lang}/nba`} class="ml-auto py-3 -my-3 text-sm font-bold text-amber-400 hover:text-amber-300">{viewAll} →</a>
           </div>
-          {nbaUpcoming.length === 0 ? (
-            <p class="text-slate-500 text-sm">{noNba}</p>
-          ) : (
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {nbaUpcoming.map((m) => {
-                const ml = moneyline(m);
-                const lines = nbaLines(m);
-                const aiText = pickLang(aiPredictions[m.id]);
-                const humanText = pickLang(homeHumanPredictions[m.id]);
-                return (
-                  <div class="bg-[#211d19] border border-[#3c352c] rounded-xl px-5 py-4">
-                    <div class="text-xs text-slate-500 font-mono mb-2">{fmtTime(m.commence_time)}</div>
-                    <div class="space-y-2 mb-3">
-                      <div class="flex items-center gap-3">
-                        <TeamIcon team={m.away_team} class="w-6 h-6" />
-                        <p class="min-w-0 flex-1 font-bold text-white leading-tight break-words">{tTeam(m.away_team)}</p>
-                        <span class="font-mono font-black text-sm text-violet-400">{ml.away}</span>
-                      </div>
-                      <div class="flex items-center gap-3">
-                        <TeamIcon team={m.home_team} class="w-6 h-6" />
-                        <p class="min-w-0 flex-1 font-bold text-white leading-tight break-words">
-                          {tTeam(m.home_team)}
-                          <span class="ml-1.5 align-middle text-[10px] font-black uppercase tracking-widest text-slate-500">{homeTag}</span>
-                        </p>
-                        <span class="font-mono font-black text-sm text-amber-400">{ml.home}</span>
-                      </div>
-                    </div>
-                    {(lines.hasSpread || lines.total !== null) && (
-                      <div class="flex flex-wrap gap-x-5 gap-y-1 mb-3 text-xs font-mono text-slate-400">
-                        {lines.hasSpread && (
-                          <span>{spreadLabel} <span class="text-slate-200 font-bold">{lines.favTeam ? `${tTeam(lines.favTeam)} ${lines.favPoint}` : 'PK'}</span></span>
-                        )}
-                        {lines.total !== null && (
-                          <span>{totalLabel} <span class="text-slate-200 font-bold">{lines.total}</span></span>
-                        )}
-                      </div>
-                    )}
-                    {aiText ? (
-                      <div class="pt-3 border-t border-[#3c352c]/60">
-                        <p class="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-1">{t('prediction.ai')}</p>
-                        <p class="text-xs text-slate-300 leading-relaxed">{aiText}</p>
-                      </div>
-                    ) : impliedChances(m) && (
-                      <div class="pt-3 border-t border-[#3c352c]/60">
-                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{impliedLabel}</p>
-                        <p class="text-xs text-slate-300 leading-relaxed">{impliedChances(m)}</p>
-                      </div>
-                    )}
-                    {humanText && (
-                      <div class="pt-3 mt-3 border-t border-[#3c352c]/60">
-                        <p class="text-[10px] font-black text-violet-300 uppercase tracking-widest mb-1">{t('prediction.human')}</p>
-                        <p class="text-xs text-slate-300 leading-relaxed">{humanText}</p>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <NbaGameCards lang={lang} />
         </section>
       )}
 

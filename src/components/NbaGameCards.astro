@@ -1,0 +1,180 @@
+---
+// Upcoming NBA games with Pinnacle odds (moneyline, spread, total) from
+// src/data/nbaMatches.json (scripts/update_nba.mjs, refreshed by the daily
+// cron). Shared by the homepage NBA section and the /{lang}/nba/ hub.
+//
+// A card links to our prediction guide when one covers that game: a guide
+// published within the 10 days before tip-off that names both teams, either in
+// `matches:` or as a consecutive pair in `banner:` (NBA guides use `banner:`).
+import { getCollection } from 'astro:content';
+import TeamIcon from './TeamIcon.astro';
+import { useTranslations, useTeamTranslations } from '../i18n/ui';
+import { getLangTimeZone } from '../utils/timezone';
+import fs from 'fs';
+import path from 'path';
+
+interface Props {
+  lang: string;
+  limit?: number;
+  horizonDays?: number;
+}
+const { lang, limit = 6, horizonDays = 3 } = Astro.props;
+const t = useTranslations(lang as any);
+const tTeam = useTeamTranslations(lang as any);
+const isZhTw = lang === 'zh-tw';
+const isTh = lang === 'th';
+const isBn = lang === 'bn';
+const isTl = lang === 'tl';
+
+function loadJson(relPath: string) {
+  try {
+    const p = path.resolve(relPath);
+    if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8'));
+  } catch (e) {}
+  return null;
+}
+
+// Keep a game on the page while it is being played. Only the next few days:
+// The Odds API also returns far-off fixtures (e.g. the Christmas games, weeks
+// ahead, priced by whichever book posted first).
+const LIVE_WINDOW_MS = 4 * 60 * 60 * 1000;
+const horizonMs = horizonDays * 24 * 60 * 60 * 1000;
+const games: any[] = (loadJson('src/data/nbaMatches.json') ?? [])
+  .filter((m: any) => m.bookmakers?.length > 0 && new Date(m.commence_time).getTime() > Date.now() - LIVE_WINDOW_MS && new Date(m.commence_time).getTime() < Date.now() + horizonMs)
+  .sort((a: any, b: any) => new Date(a.commence_time).getTime() - new Date(b.commence_time).getTime())
+  .slice(0, limit);
+
+const aiPredictions: Record<string, any> = loadJson('src/data/matchPredictions.json') ?? {};
+const homeHumanPredictions: Record<string, any> = loadJson('src/data/homeHumanPredictions.json') ?? {};
+function pickLang(pred: any): string | null {
+  if (!pred) return null;
+  if (isZhTw) return pred.prediction_zh || pred.prediction_en || pred.prediction_th || null;
+  if (isTh) return pred.prediction_th || pred.prediction_en || pred.prediction_zh || null;
+  return pred.prediction_en || pred.prediction_zh || pred.prediction_th || null;
+}
+
+const guides = await getCollection('predictions', (e) => e.id.startsWith(lang + '/') && e.data.league === 'nba');
+const guidesByPair = new Map<string, { href: string; time: number }[]>();
+for (const entry of guides) {
+  const pairs: [string, string][] = [];
+  for (const m of entry.data.matches ?? []) pairs.push([m.home, m.away]);
+  const banner: string[] = entry.data.banner ?? [];
+  for (let i = 0; i + 1 < banner.length; i += 2) pairs.push([banner[i], banner[i + 1]]);
+  const slug = entry.id.split('/').slice(1).join('/');
+  for (const pair of pairs) {
+    const key = [...pair].sort().join('|');
+    const list = guidesByPair.get(key) ?? [];
+    list.push({ href: `/${lang}/nba/predictions/${slug}`, time: entry.data.pubDate.getTime() });
+    guidesByPair.set(key, list);
+  }
+}
+function guideFor(m: any): string | null {
+  const list = guidesByPair.get([m.home_team, m.away_team].sort().join('|'));
+  if (!list) return null;
+  const tipoff = new Date(m.commence_time).getTime();
+  const hit = list.filter((g) => g.time <= tipoff && tipoff - g.time <= 10 * 86400000).sort((a, b) => b.time - a.time)[0];
+  return hit?.href ?? null;
+}
+
+function moneyline(m: any) {
+  const h2h = m.bookmakers?.[0]?.markets?.find((k: any) => k.key === 'h2h');
+  const home = h2h?.outcomes?.find((o: any) => o.name === m.home_team)?.price ?? '-';
+  const away = h2h?.outcomes?.find((o: any) => o.name === m.away_team)?.price ?? '-';
+  return { home, away };
+}
+function nbaLines(m: any) {
+  const book = m.bookmakers?.[0];
+  const spreads: any[] = book?.markets?.find((k: any) => k.key === 'spreads')?.outcomes ?? [];
+  const fav = spreads.find((o: any) => o.point < 0);
+  const total = book?.markets?.find((k: any) => k.key === 'totals')?.outcomes?.find((o: any) => o.name === 'Over')?.point ?? null;
+  return { hasSpread: spreads.length > 0, favTeam: fav?.name ?? null, favPoint: fav?.point ?? null, total };
+}
+// Chances implied by the moneyline with the bookmaker margin removed
+// (1/odds, normalised to 100%), shown when no prediction paragraph exists.
+function impliedChances(m: any): string | null {
+  const ml = moneyline(m);
+  const parts = [{ name: tTeam(m.away_team), odds: Number(ml.away) }, { name: tTeam(m.home_team), odds: Number(ml.home) }];
+  if (parts.some((p) => !(p.odds > 1))) return null;
+  // Math.pow(x, -1) instead of "1 / x": Astro's frontmatter scanner mistakes a
+  // second "/" on the same line for a regex literal.
+  const inverse = parts.map((p) => Math.pow(p.odds, -1));
+  const norm = Math.pow(inverse.reduce((sum, v) => sum + v, 0), -1);
+  return parts.map((p, i) => p.name + ' ' + Math.round(inverse[i] * norm * 100) + '%').join(' · ');
+}
+// Pages are built on a UTC server, so the reader's time zone is explicit.
+const fmtTime = (iso: string) =>
+  new Date(iso).toLocaleString(isZhTw ? 'zh-TW' : isTh ? 'th-TH' : isBn ? 'bn-BD' : isTl ? 'fil-PH' : 'en-US', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: getLangTimeZone(lang as any) });
+
+const homeTag = isZhTw ? '主' : isTh ? 'เจ้าบ้าน' : isBn ? 'হোম' : 'Home';
+const spreadLabel = isZhTw ? '讓分' : isTh ? 'แต้มต่อ' : isBn ? 'স্প্রেড' : 'Spread';
+const totalLabel = isZhTw ? '大小分' : isTh ? 'สกอร์รวม' : isBn ? 'টোটাল' : 'Total';
+const impliedLabel = isZhTw ? '賠率隱含勝率（已扣除莊家水錢）' : isTh ? 'โอกาสชนะตามราคาต่อรอง (หักค่าน้ำแล้ว)' : isBn ? 'অডস অনুযায়ী সম্ভাবনা (মার্জিন বাদে)' : isTl ? 'Tsansang ipinahihiwatig ng odds (wala na ang margin)' : 'Odds-implied chances (margin removed)';
+const guideLabel = isZhTw ? '完整預測指導' : isTh ? 'อ่านบทวิเคราะห์ฉบับเต็ม' : isBn ? 'সম্পূর্ণ পূর্বাভাস গাইড' : isTl ? 'Kumpletong gabay sa hula' : 'Full prediction guide';
+const noNba = isZhTw ? '目前沒有可顯示的 NBA 賽事，賽程公布後會在這裡更新。' : isTh ? 'ตอนนี้ยังไม่มีเกม NBA ให้แสดง จะอัปเดตเมื่อประกาศโปรแกรม' : isBn ? 'এখন দেখানোর মতো কোনো NBA ম্যাচ নেই।' : isTl ? 'Walang laro sa NBA na maipapakita ngayon — mag-a-update ito kapag nailabas na ang iskedyul.' : 'No NBA games to show right now — this updates once fixtures are posted.';
+---
+
+{games.length === 0 ? (
+  <p class="text-slate-500 text-sm">{noNba}</p>
+) : (
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {games.map((m) => {
+      const ml = moneyline(m);
+      const lines = nbaLines(m);
+      const aiText = pickLang(aiPredictions[m.id]);
+      const humanText = pickLang(homeHumanPredictions[m.id]);
+      const guide = guideFor(m);
+      return (
+        <div class="bg-[#211d19] border border-[#3c352c] rounded-xl px-5 py-4">
+          <div class="text-xs text-slate-500 font-mono mb-2">{fmtTime(m.commence_time)}</div>
+          <div class="space-y-2 mb-3">
+            <div class="flex items-center gap-3">
+              <TeamIcon team={m.away_team} class="w-6 h-6" />
+              <p class="min-w-0 flex-1 font-bold text-white leading-tight break-words">{tTeam(m.away_team)}</p>
+              <span class="font-mono font-black text-sm text-violet-400">{ml.away}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <TeamIcon team={m.home_team} class="w-6 h-6" />
+              <p class="min-w-0 flex-1 font-bold text-white leading-tight break-words">
+                {tTeam(m.home_team)}
+                <span class="ml-1.5 align-middle text-[10px] font-black uppercase tracking-widest text-slate-500">{homeTag}</span>
+              </p>
+              <span class="font-mono font-black text-sm text-amber-400">{ml.home}</span>
+            </div>
+          </div>
+          {(lines.hasSpread || lines.total !== null) && (
+            <div class="flex flex-wrap gap-x-5 gap-y-1 mb-3 text-xs font-mono text-slate-400">
+              {lines.hasSpread && (
+                <span>{spreadLabel} <span class="text-slate-200 font-bold">{lines.favTeam ? `${tTeam(lines.favTeam)} ${lines.favPoint}` : 'PK'}</span></span>
+              )}
+              {lines.total !== null && (
+                <span>{totalLabel} <span class="text-slate-200 font-bold">{lines.total}</span></span>
+              )}
+            </div>
+          )}
+          {aiText ? (
+            <div class="pt-3 border-t border-[#3c352c]/60">
+              <p class="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-1">{t('prediction.ai')}</p>
+              <p class="text-xs text-slate-300 leading-relaxed">{aiText}</p>
+            </div>
+          ) : impliedChances(m) && (
+            <div class="pt-3 border-t border-[#3c352c]/60">
+              <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{impliedLabel}</p>
+              <p class="text-xs text-slate-300 leading-relaxed">{impliedChances(m)}</p>
+            </div>
+          )}
+          {humanText && (
+            <div class="pt-3 mt-3 border-t border-[#3c352c]/60">
+              <p class="text-[10px] font-black text-violet-300 uppercase tracking-widest mb-1">{t('prediction.human')}</p>
+              <p class="text-xs text-slate-300 leading-relaxed">{humanText}</p>
+            </div>
+          )}
+          {guide && (
+            <div class="pt-2 mt-3 border-t border-[#3c352c]/60">
+              <a href={guide} class="inline-block py-2 text-xs font-bold text-amber-400 hover:text-amber-300">{guideLabel} →</a>
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+)}
