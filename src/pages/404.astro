@@ -1,0 +1,109 @@
+---
+// Site-wide "page not found". Vercel serves dist/404.html for any URL that
+// doesn't exist, whatever its locale, so this one static page carries all five
+// languages and a small script shows the one matching the URL's /{lang}/ prefix
+// (English when there is none). No AdSense here: ads on an error screen with no
+// publisher content break AdSense policy.
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import { languages, useTranslations, getVisibleSports } from '../i18n/ui';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+
+const copy: Record<string, { title: string; body: string; home: string; latest: string; sports: Record<string, string> }> = {
+  'zh-tw': { title: '找不到這個頁面', body: '這個網址可能已經移動，或是這篇文章沒有這個語言的版本。可以從下面的連結繼續看。', home: '回到首頁', latest: '最新文章', sports: { football: '足球', nba: 'NBA', cricket: '板球' } },
+  en: { title: 'Page not found', body: 'This address may have moved, or the article isn’t available in this language. Pick up from one of the links below.', home: 'Back to home', latest: 'Latest articles', sports: { football: 'Football', nba: 'NBA', cricket: 'Cricket' } },
+  th: { title: 'ไม่พบหน้านี้', body: 'ลิงก์นี้อาจถูกย้ายแล้ว หรือบทความนี้ยังไม่มีในภาษานี้ ลองดูต่อจากลิงก์ด้านล่าง', home: 'กลับหน้าแรก', latest: 'บทความล่าสุด', sports: { football: 'ฟุตบอล', nba: 'NBA', cricket: 'คริกเก็ต' } },
+  bn: { title: 'পাতাটি পাওয়া যায়নি', body: 'এই ঠিকানাটি হয়তো সরানো হয়েছে, অথবা লেখাটি এই ভাষায় নেই। নিচের লিংকগুলো থেকে আবার শুরু করুন।', home: 'হোমে ফিরুন', latest: 'সর্বশেষ লেখা', sports: { football: 'ফুটবল', nba: 'NBA', cricket: 'ক্রিকেট' } },
+  tl: { title: 'Hindi nahanap ang pahina', body: 'Maaaring nailipat na ang address na ito, o wala pa ang artikulo sa wikang ito. Magpatuloy mula sa mga link sa ibaba.', home: 'Bumalik sa home', latest: 'Mga pinakabagong artikulo', sports: { football: 'Football', nba: 'NBA', cricket: 'Cricket' } },
+};
+
+// Route prefix for prediction/verification articles by league.
+const leaguePath: Record<string, string> = {
+  nba: 'nba',
+  'club-football': 'football/leagues',
+  'champions-league': 'football/champions-league',
+  cricket: 'cricket',
+};
+
+const articles = [
+  ...(await getCollection('predictions')).map((e) => ({ e, kind: 'predictions' })),
+  ...(await getCollection('verification')).map((e) => ({ e, kind: 'verification' })),
+].filter(({ e }) => e.data.league in leaguePath)
+  .sort((a, b) => b.e.data.pubDate.getTime() - a.e.data.pubDate.getTime());
+
+const blocks = Object.keys(languages).map((lang) => {
+  const t = useTranslations(lang as keyof typeof languages);
+  const sports = getVisibleSports(lang).map((s) => ({ href: `/${lang}/${s}/`, label: copy[lang].sports[s] ?? s }));
+  const latest = articles
+    .filter(({ e }) => e.id.startsWith(lang + '/'))
+    .slice(0, 4)
+    .map(({ e, kind }) => ({
+      href: `/${lang}/${leaguePath[e.data.league]}/${kind}/${e.id.slice(lang.length + 1)}/`,
+      title: e.data.title,
+    }));
+  return { lang, home: t('nav.home'), ...copy[lang], sports, links: latest };
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 | The Big Bet</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <GoogleAnalytics />
+  </head>
+  <body class="bg-[#0a150f] text-slate-200 font-sans min-h-screen flex flex-col">
+    <header class="border-b border-[#3c352c]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
+        <a href="/en/" data-home-link class="inline-block py-3 -my-3 text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 italic tracking-tighter pr-1 whitespace-nowrap">THE BIG BET</a>
+      </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 py-16 flex-grow w-full">
+      {blocks.map((b) => (
+        <section data-lang-block={b.lang} lang={b.lang} class={b.lang === 'en' ? '' : 'hidden'}>
+          <p class="text-6xl font-black text-amber-400/80 font-mono">404</p>
+          <h1 class="text-3xl font-black text-white mt-4">{b.title}</h1>
+          <p class="text-slate-400 mt-3 leading-relaxed">{b.body}</p>
+
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href={`/${b.lang}/`} class="px-5 py-2.5 rounded-full bg-amber-400 text-[#0a150f] text-sm font-black hover:bg-amber-300 transition-colors duration-200">{b.home}</a>
+            {b.sports.map((s) => (
+              <a href={s.href} class="px-5 py-2.5 rounded-full bg-[#211d19] border border-[#3c352c] text-sm font-bold text-slate-200 hover:text-amber-300 hover:border-amber-400/40 transition-colors duration-200">{s.label}</a>
+            ))}
+          </div>
+
+          {b.links.length > 0 && (
+            <div class="mt-12">
+              <h2 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">{b.latest}</h2>
+              <ul class="space-y-3">
+                {b.links.map((l) => (
+                  <li>
+                    <a href={l.href} class="block bg-[#211d19] border border-[#3c352c] hover:border-amber-400/40 rounded-xl px-5 py-4 text-sm font-bold text-slate-200 hover:text-amber-300 transition-colors duration-200">{l.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      ))}
+    </main>
+
+    <script is:inline>
+      (function () {
+        var m = location.pathname.match(/^\/(zh-tw|en|th|bn|tl)(\/|$)/);
+        var lang = m ? m[1] : 'en';
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-lang-block]').forEach(function (el) {
+          el.classList.toggle('hidden', el.getAttribute('data-lang-block') !== lang);
+        });
+        var home = document.querySelector('[data-home-link]');
+        if (home) home.setAttribute('href', '/' + lang + '/');
+      })();
+    </script>
+  </body>
+</html>
