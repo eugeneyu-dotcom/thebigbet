@@ -1,0 +1,427 @@
+---
+// Track record: every graded prediction on the site in one place.
+//
+// Football (Top 5 Leagues + Champions League guides, World Cup single-match
+// analysis) is graded automatically from src/data/footballResults.json with the
+// same code as each article's own results table (utils/gradePicks.ts). NBA and
+// cricket come from src/data/manualRecord.json, copied from each verification
+// article's verdict. Grades are language-neutral: they come from the zh-tw
+// football articles (where every guide is written first) and the manual file,
+// so every locale shows the same numbers. Partial hits are listed separately,
+// never folded into the hit rate; void games are excluded.
+import { getCollection } from 'astro:content';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import BaseHead from '../../../components/BaseHead.astro';
+import GoogleAnalytics from '../../../components/GoogleAnalytics.astro';
+import GoogleAdsense from '../../../components/GoogleAdsense.astro';
+import { languages, getVisibleSports, useTeamTranslations } from '../../../i18n/ui';
+import { gradeGuideMatch, gradeWorldCup, type Verdict } from '../../../utils/gradePicks';
+import { pathExists } from '../../../utils/siteRoutes';
+import manual from '../../../data/manualRecord.json';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: string };
+const tTeam = useTeamTranslations(lang as any);
+const visible = getVisibleSports(lang);
+
+// ---------- copy ----------
+const L: any = {
+  'zh-tw': {
+    metaTitle: '預測戰績總表：每一場預測與驗證的完整紀錄 | The Big Bet',
+    metaDesc: 'The Big Bet 所有賽前預測的公開戰績：五大聯賽、歐冠、世界盃、NBA 的命中、部分命中與失準，逐場連到原本的預測與驗證文。',
+    tag: '預測戰績', h1: '預測戰績總表', colon: '：',
+    intro: [
+      '這裡收錄本站每一場已經有結果的賽前預測，包含看錯的比賽。每一場都連回原本的預測文或驗證文，你可以自己對照我們賽前怎麼想、賽後怎麼檢討。',
+      '公開完整紀錄，是因為只挑命中的場次來展示沒有意義。看錯的比賽，往往比命中的比賽更能說明一套分析方法的極限在哪裡。',
+    ],
+    sports: { football: '五大聯賽與歐冠', worldCup: '2026 世界盃', nba: 'NBA', cricket: '板球' },
+    sportNote: { football: '每週預測指導的逐場推薦', worldCup: '單場賽前分析', nba: '每週預測指導的主推方向', cricket: '單場賽前分析' },
+    graded: '場已評分', hit: '命中', partial: '部分命中', miss: '失準', void: '不計', rate: '命中率',
+    rulesTitle: '評分規則',
+    rules: [
+      '✅ 命中：賽前文章的主推方向成立。',
+      '⚠️ 部分命中：主推方向沒中，但文章明確寫出的備案方向（例如雙方進球、大小分）成立。',
+      '❌ 失準：主推和備案都沒中。',
+      '不計：預測建立在某個前提上（例如傷兵回歸），而前提沒有成立。這類比賽不列入成績。',
+      '命中率只計算 ✅ 的比例，部分命中另外列出，不併入命中率。足球賽果來自 football-data.org 的公開紀錄並自動評分；NBA 與板球依各篇驗證文整理，只計主推方向。',
+    ],
+    rulesMore: '完整的編輯原則請見', rulesLink: '編輯與方法說明', rulesEnd: '。',
+    monthTitle: '逐月紀錄', monthCols: ['月份', '已評分', '命中', '部分命中', '失準', '命中率'],
+    recentTitle: '最近 20 場預測', recentCols: ['日期', '對戰', '賽前預測', '結果', '評分'],
+    missTitle: '我們看錯的比賽',
+    missIntro: '挑幾場代表性的失準，以及我們事後從中學到的東西。',
+    win: '{t}勝', double: '{t}勝或和', draw: '和局', ml: '{t}獨贏', spread: '{t} {l}',
+    read: '閱讀驗證',
+    disclaimer: '過去的預測紀錄不代表未來的結果。本站內容僅供賽事分析參考，不構成投注建議。請理性投注。',
+  },
+  en: {
+    metaTitle: 'Prediction Track Record: Every Pick and How It Turned Out | The Big Bet',
+    metaDesc: 'The public track record of every The Big Bet pre-match pick: Top 5 Leagues, Champions League, World Cup, NBA and cricket hits, partial hits and misses, each linked to its preview and review.',
+    tag: 'Track record', h1: 'Prediction Track Record', colon: ': ',
+    intro: [
+      'This page lists every pre-match pick on the site that has a result, including the ones we got wrong. Each game links back to its preview or verification article, so you can compare what we thought before the game with how we reviewed it afterwards.',
+      'We publish the full record because showing only the hits proves nothing. The misses usually say more about the limits of a method than the hits do.',
+    ],
+    sports: { football: 'Top 5 Leagues & Champions League', worldCup: '2026 World Cup', nba: 'NBA', cricket: 'Cricket' },
+    sportNote: { football: 'Game-by-game picks from the weekly guides', worldCup: 'Single-match previews', nba: 'Main pick from the weekly guides', cricket: 'Single-match previews' },
+    graded: 'graded', hit: 'Correct', partial: 'Partly correct', miss: 'Missed', void: 'Void', rate: 'Hit rate',
+    rulesTitle: 'How we grade',
+    rules: [
+      '✅ Correct: the main pick in the preview landed.',
+      '⚠️ Partly correct: the main pick missed, but the fallback market the article named (for example both teams to score, or a total) landed.',
+      '❌ Missed: neither the main pick nor the fallback landed.',
+      'Void: the pick depended on a stated condition (for example a player returning from injury) that did not happen. These games are left out of the record.',
+      'The hit rate counts ✅ only; partial hits are shown separately and never added to it. Football results come from football-data.org public records and are graded automatically; NBA and cricket are taken from each verification article and graded on the main pick only.',
+    ],
+    rulesMore: 'Our full editorial principles are in the', rulesLink: 'Editorial Policy', rulesEnd: '.',
+    monthTitle: 'Month by month', monthCols: ['Month', 'Graded', 'Correct', 'Partly', 'Missed', 'Hit rate'],
+    recentTitle: 'Latest 20 picks', recentCols: ['Date', 'Game', 'Pick', 'Result', 'Grade'],
+    missTitle: 'Games we got wrong',
+    missIntro: 'A few representative misses, and what we took away from each.',
+    win: '{t} win', double: '{t} win or draw', draw: 'Draw', ml: '{t} moneyline', spread: '{t} {l}',
+    read: 'Read the review',
+    disclaimer: 'Past results do not guarantee future results. Everything here is match analysis, not betting advice. Please bet responsibly.',
+  },
+  th: {
+    metaTitle: 'สถิติผลทำนายทั้งหมด: ทุกคู่ที่ทายและผลที่ออกมา | The Big Bet',
+    metaDesc: 'สถิติผลทำนายก่อนเกมทั้งหมดของ The Big Bet ทั้ง 5 ลีกใหญ่ แชมเปียนส์ลีก ฟุตบอลโลก NBA และคริกเก็ต ทั้งที่ทายถูก ถูกบางส่วน และทายพลาด พร้อมลิงก์ไปยังบทวิเคราะห์และบทตรวจผลของแต่ละคู่',
+    tag: 'สถิติผลทำนาย', h1: 'สถิติผลทำนายทั้งหมด', colon: ': ',
+    intro: [
+      'หน้านี้รวบรวมทุกคู่ที่เราทายไว้ก่อนเกมและรู้ผลแล้ว รวมถึงคู่ที่เราทายพลาด แต่ละคู่มีลิงก์กลับไปยังบทวิเคราะห์หรือบทตรวจผล เพื่อให้คุณเทียบได้เองว่าก่อนเกมเราคิดอย่างไร และหลังเกมเราทบทวนอย่างไร',
+      'เราเปิดสถิติทั้งหมด เพราะการโชว์เฉพาะคู่ที่ทายถูกไม่ได้พิสูจน์อะไร คู่ที่ทายพลาดมักบอกขีดจำกัดของวิธีวิเคราะห์ได้ชัดกว่าคู่ที่ทายถูก',
+    ],
+    sports: { football: '5 ลีกใหญ่และแชมเปียนส์ลีก', worldCup: 'ฟุตบอลโลก 2026', nba: 'NBA', cricket: 'คริกเก็ต' },
+    sportNote: { football: 'คู่ที่ทายในบทวิเคราะห์รายสัปดาห์', worldCup: 'บทวิเคราะห์รายนัด', nba: 'ตัวเลือกหลักในบทวิเคราะห์รายสัปดาห์', cricket: 'บทวิเคราะห์รายนัด' },
+    graded: 'คู่ที่ตรวจผลแล้ว', hit: 'ทายถูก', partial: 'ถูกบางส่วน', miss: 'ทายพลาด', void: 'ไม่นับ', rate: 'อัตราทายถูก',
+    rulesTitle: 'เกณฑ์การตรวจผล',
+    rules: [
+      '✅ ทายถูก: ตัวเลือกหลักในบทวิเคราะห์เป็นจริง',
+      '⚠️ ถูกบางส่วน: ตัวเลือกหลักพลาด แต่ทางเลือกสำรองที่บทความระบุไว้ (เช่น ทั้งสองทีมยิงได้ หรือสกอร์รวมสูง/ต่ำ) เป็นจริง',
+      '❌ ทายพลาด: ทั้งตัวเลือกหลักและทางเลือกสำรองไม่เป็นจริง',
+      'ไม่นับ: คำทำนายตั้งอยู่บนเงื่อนไขที่ระบุไว้ (เช่น ผู้เล่นกลับจากอาการบาดเจ็บ) แต่เงื่อนไขนั้นไม่เกิดขึ้น คู่เหล่านี้ไม่นำมาคิดสถิติ',
+      'อัตราทายถูกนับเฉพาะ ✅ ส่วนคู่ที่ถูกบางส่วนแสดงแยกไว้และไม่นำมารวม ผลฟุตบอลมาจากบันทึกสาธารณะของ football-data.org และตรวจผลอัตโนมัติ ส่วน NBA และคริกเก็ตนำมาจากบทตรวจผลแต่ละบท และนับเฉพาะตัวเลือกหลัก',
+    ],
+    rulesMore: 'หลักการทำงานทั้งหมดของเราอยู่ใน', rulesLink: 'นโยบายบรรณาธิการ', rulesEnd: '',
+    monthTitle: 'สถิติรายเดือน', monthCols: ['เดือน', 'ตรวจแล้ว', 'ถูก', 'ถูกบางส่วน', 'พลาด', 'อัตราทายถูก'],
+    recentTitle: '20 คู่ล่าสุด', recentCols: ['วันที่', 'คู่แข่งขัน', 'คำทำนาย', 'ผล', 'ผลตรวจ'],
+    missTitle: 'คู่ที่เราทายพลาด',
+    missIntro: 'ตัวอย่างคู่ที่ทายพลาด และสิ่งที่เราได้เรียนรู้จากแต่ละคู่',
+    win: '{t} ชนะ', double: '{t} ชนะหรือเสมอ', draw: 'เสมอ', ml: '{t} ชนะ (มันนี่ไลน์)', spread: '{t} {l}',
+    read: 'อ่านบทตรวจผล',
+    disclaimer: 'สถิติในอดีตไม่ได้รับประกันผลในอนาคต เนื้อหาทั้งหมดเป็นการวิเคราะห์การแข่งขัน ไม่ใช่คำแนะนำการเดิมพัน โปรดเดิมพันอย่างมีความรับผิดชอบ',
+  },
+  bn: {
+    metaTitle: 'পূর্বাভাসের পূর্ণ রেকর্ড: প্রতিটি পূর্বাভাস ও তার ফলাফল | The Big Bet',
+    metaDesc: 'The Big Bet-এর ম্যাচপূর্ব সব পূর্বাভাসের প্রকাশ্য রেকর্ড: শীর্ষ ৫ লিগ, চ্যাম্পিয়নস লিগ, বিশ্বকাপ ও ক্রিকেটের সঠিক, আংশিক সঠিক ও ভুল পূর্বাভাস, প্রতিটির সঙ্গে প্রিভিউ ও যাচাইয়ের লিংক।',
+    tag: 'পূর্বাভাসের রেকর্ড', h1: 'পূর্বাভাসের পূর্ণ রেকর্ড', colon: ': ',
+    intro: [
+      'এই পাতায় সাইটের সব ম্যাচপূর্ব পূর্বাভাস আছে যেগুলোর ফল জানা গেছে, ভুলগুলোসহ। প্রতিটি ম্যাচ মূল প্রিভিউ বা যাচাইয়ের লেখার সঙ্গে যুক্ত, তাই ম্যাচের আগে আমরা কী ভেবেছিলাম আর পরে কীভাবে পর্যালোচনা করেছি, তা আপনি নিজেই মিলিয়ে দেখতে পারেন।',
+      'আমরা পুরো রেকর্ড প্রকাশ করি, কারণ শুধু সঠিক পূর্বাভাস দেখালে কিছুই প্রমাণ হয় না। ভুল পূর্বাভাসগুলো সাধারণত একটি পদ্ধতির সীমাবদ্ধতা বেশি স্পষ্ট করে।',
+    ],
+    sports: { football: 'শীর্ষ ৫ লিগ ও চ্যাম্পিয়নস লিগ', worldCup: '২০২৬ বিশ্বকাপ', nba: 'NBA', cricket: 'ক্রিকেট' },
+    sportNote: { football: 'সাপ্তাহিক গাইডের ম্যাচভিত্তিক পূর্বাভাস', worldCup: 'একক ম্যাচের প্রিভিউ', nba: 'সাপ্তাহিক গাইডের মূল পূর্বাভাস', cricket: 'একক ম্যাচের প্রিভিউ' },
+    graded: 'টি যাচাই হয়েছে', hit: 'সঠিক', partial: 'আংশিক সঠিক', miss: 'ভুল', void: 'বাতিল', rate: 'সঠিকতার হার',
+    rulesTitle: 'যেভাবে মূল্যায়ন করি',
+    rules: [
+      '✅ সঠিক: প্রিভিউর মূল পূর্বাভাস মিলেছে।',
+      '⚠️ আংশিক সঠিক: মূল পূর্বাভাস মেলেনি, কিন্তু লেখায় উল্লেখ করা বিকল্প দিক (যেমন দুই দলই গোল করবে, বা মোট গোল/রান) মিলেছে।',
+      '❌ ভুল: মূল পূর্বাভাস ও বিকল্প, কোনোটিই মেলেনি।',
+      'বাতিল: পূর্বাভাসটি একটি নির্দিষ্ট শর্তের ওপর নির্ভর করেছিল (যেমন চোট থেকে কোনো খেলোয়াড়ের ফেরা), যা ঘটেনি। এসব ম্যাচ রেকর্ডে ধরা হয় না।',
+      'সঠিকতার হার শুধু ✅ গুনে হিসাব করা হয়; আংশিক সঠিক আলাদাভাবে দেখানো হয় এবং হারে যোগ করা হয় না। ফুটবলের ফলাফল football-data.org-এর প্রকাশ্য রেকর্ড থেকে নিয়ে স্বয়ংক্রিয়ভাবে মূল্যায়ন করা হয়; ক্রিকেটের তথ্য প্রতিটি যাচাইয়ের লেখা থেকে নেওয়া এবং শুধু মূল পূর্বাভাস ধরে মূল্যায়ন করা হয়।',
+    ],
+    rulesMore: 'আমাদের পূর্ণ সম্পাদকীয় নীতি দেখুন:', rulesLink: 'সম্পাদকীয় নীতি', rulesEnd: '।',
+    monthTitle: 'মাসভিত্তিক রেকর্ড', monthCols: ['মাস', 'যাচাই', 'সঠিক', 'আংশিক', 'ভুল', 'সঠিকতার হার'],
+    recentTitle: 'সর্বশেষ ২০টি পূর্বাভাস', recentCols: ['তারিখ', 'ম্যাচ', 'পূর্বাভাস', 'ফলাফল', 'মূল্যায়ন'],
+    missTitle: 'যেসব ম্যাচে আমরা ভুল করেছি',
+    missIntro: 'কয়েকটি উল্লেখযোগ্য ভুল পূর্বাভাস, এবং প্রতিটি থেকে আমরা কী শিখেছি।',
+    win: '{t} জয়', double: '{t} জয় বা ড্র', draw: 'ড্র', ml: '{t} জয়', spread: '{t} {l}',
+    read: 'যাচাই পড়ুন',
+    disclaimer: 'অতীতের রেকর্ড ভবিষ্যতের ফলাফলের নিশ্চয়তা দেয় না। এখানকার সব কিছুই ম্যাচ বিশ্লেষণ, বাজির পরামর্শ নয়। দায়িত্বশীলভাবে বাজি ধরুন।',
+  },
+  tl: {
+    metaTitle: 'Track Record ng mga Hula: Bawat Pick at Kinalabasan Nito | The Big Bet',
+    metaDesc: 'Ang pampublikong track record ng bawat pre-game na hula ng The Big Bet: Top 5 Leagues, Champions League, World Cup at NBA, tama man, bahagyang tama o mali, bawat isa naka-link sa preview at beripikasyon nito.',
+    tag: 'Track record', h1: 'Track Record ng mga Hula', colon: ': ',
+    intro: [
+      'Nandito ang bawat pre-game na hula sa site na may resulta na, kasama ang mga mali. Bawat laro ay naka-link pabalik sa preview o beripikasyon nito, para maikumpara mo mismo kung ano ang inisip namin bago ang laro at kung paano namin ito sinuri pagkatapos.',
+      'Inilalathala namin ang buong record dahil walang napapatunayan kung ang mga tama lang ang ipapakita. Mas malinaw na ipinapakita ng mga mali ang hangganan ng isang paraan ng pagsusuri.',
+    ],
+    sports: { football: 'Top 5 Leagues at Champions League', worldCup: '2026 World Cup', nba: 'NBA', cricket: 'Cricket' },
+    sportNote: { football: 'Mga pick kada laro mula sa lingguhang gabay', worldCup: 'Preview ng iisang laro', nba: 'Pangunahing pick mula sa lingguhang gabay', cricket: 'Preview ng iisang laro' },
+    graded: 'nasuri', hit: 'Tama', partial: 'Bahagyang tama', miss: 'Mali', void: 'Hindi bilang', rate: 'Hit rate',
+    rulesTitle: 'Paano namin sinusuri',
+    rules: [
+      '✅ Tama: tumama ang pangunahing pick sa preview.',
+      '⚠️ Bahagyang tama: hindi tumama ang pangunahing pick, pero tumama ang fallback na market na binanggit ng artikulo (halimbawa, both teams to score o total).',
+      '❌ Mali: hindi tumama ang pangunahing pick at ang fallback.',
+      'Hindi bilang: nakadepende ang hula sa isang kondisyong binanggit (halimbawa, pagbabalik ng isang player mula sa injury) na hindi nangyari. Hindi isinasama ang mga larong ito sa record.',
+      'Ang hit rate ay bumibilang lang ng ✅; hiwalay na ipinapakita ang bahagyang tama at hindi idinadagdag dito. Ang mga resulta ng football ay mula sa pampublikong record ng football-data.org at awtomatikong sinusuri; ang NBA ay kinuha mula sa bawat artikulo ng beripikasyon at ang pangunahing pick lang ang binibilang.',
+    ],
+    rulesMore: 'Nasa aming', rulesLink: 'Patakarang Editoryal', rulesEnd: ' ang buong prinsipyo ng aming trabaho.',
+    monthTitle: 'Kada buwan', monthCols: ['Buwan', 'Nasuri', 'Tama', 'Bahagya', 'Mali', 'Hit rate'],
+    recentTitle: 'Pinakabagong 20 pick', recentCols: ['Petsa', 'Laro', 'Pick', 'Resulta', 'Grado'],
+    missTitle: 'Mga larong mali ang hula namin',
+    missIntro: 'Ilang halimbawa ng maling hula, at ang natutunan namin sa bawat isa.',
+    win: 'Panalo ang {t}', double: 'Panalo o tabla ang {t}', draw: 'Tabla', ml: '{t} moneyline', spread: '{t} {l}',
+    read: 'Basahin ang beripikasyon',
+    disclaimer: 'Hindi garantiya ng resulta sa hinaharap ang mga nakaraang record. Pagsusuri ng laro ang lahat ng narito, hindi payo sa pagtaya. Tumaya nang responsable.',
+  },
+};
+const txt = L[lang] ?? L.en;
+const dateLocale = lang === 'zh-tw' ? 'zh-TW' : lang === 'th' ? 'th-TH-u-ca-gregory' : lang === 'bn' ? 'bn-BD' : lang === 'tl' ? 'fil-PH' : 'en-US';
+
+// ---------- links: this locale's article, else English, else Chinese ----------
+async function linkTo(path: string): Promise<string> {
+  for (const l of [lang, 'en', 'zh-tw']) if (await pathExists(l, path)) return `/${l}/${path}/`;
+  return `/${lang}/`;
+}
+
+// ---------- collect graded picks ----------
+type Row = { sport: 'football' | 'worldCup' | 'nba' | 'cricket'; date: string; game: string; pick: string; result: string; verdict: Verdict | 'void'; href: string };
+const rows: Row[] = [];
+
+const leagueRoute: Record<string, string> = { 'club-football': 'football/leagues', 'champions-league': 'football/champions-league' };
+const verifications = await getCollection('verification', (e) => e.id.startsWith('zh-tw/'));
+const verifierOf = (guideSlug: string) => verifications.find((v) => {
+  const vs = v.data.verifies;
+  return Array.isArray(vs) ? vs.includes(guideSlug) : vs === guideSlug;
+});
+
+const guides = await getCollection('predictions', (e) => e.id.startsWith('zh-tw/') && e.data.league in leagueRoute && Array.isArray(e.data.matches));
+for (const g of guides) {
+  const slug = g.id.slice('zh-tw/'.length);
+  const route = leagueRoute[g.data.league as string];
+  const v = verifierOf(slug);
+  const href = await linkTo(v ? `${route}/verification/${v.id.slice('zh-tw/'.length)}` : `${route}/predictions/${slug}`);
+  for (const m of g.data.matches as any[]) {
+    const r = gradeGuideMatch({ ...m, _pubMs: new Date(g.data.pubDate).getTime() });
+    if (!r.played) continue;
+    const pick = m.pick === 'Draw' ? txt.draw : (m.double ? txt.double : txt.win).replace('{t}', tTeam(m.pick));
+    rows.push({ sport: 'football', date: r.utcDate!, game: `${tTeam(r.homeName!)} vs ${tTeam(r.awayName!)}`, pick, result: `${r.hs}–${r.as}`, verdict: r.verdict!, href });
+  }
+}
+
+const wcArticles = await getCollection('analysis', (e) => e.id.startsWith('zh-tw/') && (e.data.league ?? 'world-cup') === 'world-cup' && !!e.data.pick);
+for (const a of wcArticles) {
+  const g = gradeWorldCup(a.data);
+  if (!g) continue;
+  const [home, away] = String(a.data.match).split(' vs ').map((x) => x.trim());
+  const pick = a.data.pick === 'Draw' ? txt.draw : (a.data.pickDouble ? txt.double : txt.win).replace('{t}', tTeam(a.data.pick));
+  rows.push({ sport: 'worldCup', date: g.utcDate, game: `${tTeam(home)} vs ${tTeam(away)}`, pick, result: `${g.reg.h}–${g.reg.a}`, verdict: g.verdict, href: await linkTo(`football/world-cup/analysis/${a.id.slice('zh-tw/'.length)}`) });
+}
+
+for (const m of (manual as any).games) {
+  const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
+  const pick = m.market === 'draw' ? txt.draw : m.market === 'spread' ? txt.spread.replace('{t}', tTeam(m.pick)).replace('{l}', sign(m.line)) : txt.ml.replace('{t}', tTeam(m.pick));
+  const game = m.sport === 'nba' ? `${tTeam(m.away)} @ ${tTeam(m.home)}` : `${tTeam(m.home)} vs ${tTeam(m.away)}`;
+  const result = m.score ? `${m.score[0]}–${m.score[1]}` : m.result;
+  rows.push({ sport: m.sport, date: `${m.date}T12:00:00Z`, game, pick, result, verdict: m.verdict, href: await linkTo(`${m.sport}/verification/${m.verification}`) });
+}
+
+// Sports this locale shows (World Cup and Top 5/CL are both football).
+const shown = rows.filter((r) => (r.sport === 'football' || r.sport === 'worldCup') ? visible.includes('football') : visible.includes(r.sport));
+shown.sort((a, b) => b.date.localeCompare(a.date));
+
+function tally(list: Row[]) {
+  const n = (v: string) => list.filter((r) => r.verdict === v).length;
+  const hit = n('hit'), partial = n('partial'), miss = n('miss'), voided = n('void');
+  const graded = hit + partial + miss;
+  return { hit, partial, miss, voided, graded, rate: graded ? Math.round((hit / graded) * 100) : 0 };
+}
+
+const sportOrder = ['nba', 'football', 'worldCup', 'cricket'] as const;
+const cards = sportOrder
+  .map((s) => ({ sport: s, ...tally(shown.filter((r) => r.sport === s)) }))
+  .filter((c) => c.graded > 0);
+
+const monthKeys = [...new Set(shown.map((r) => r.date.slice(0, 7)))].sort().reverse();
+const months = monthKeys.map((k) => {
+  const [y, mo] = k.split('-').map(Number);
+  const label = new Date(Date.UTC(y, mo - 1, 1)).toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', timeZone: 'UTC' });
+  return { label, ...tally(shown.filter((r) => r.date.startsWith(k))) };
+});
+
+const recent = shown.slice(0, 20);
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(dateLocale, { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+
+// ---------- hand-picked misses (text per locale) ----------
+const MISSES: { sport: string; path: string; text: Record<string, string> }[] = [
+  {
+    sport: 'football', path: 'football/leagues/verification/epl-matchweek-6-predictions-verified',
+    text: {
+      'zh-tw': '英超第六輪 Liverpool 對曼城：我們押 Liverpool 不敗，理由之一是曼城受財務風波影響士氣。結果曼城在紅牌改寫的比賽裡 3-0 大勝。士氣這類心理面的判讀很難事先驗證，這是這場最大的教訓。',
+      en: 'Premier League matchweek 6, Liverpool v Man City: we backed Liverpool not to lose, partly on the idea that City\'s morale was hit by their financial case. City won 3-0 in a game a red card reshaped. Morale is hard to verify before a game, and that was the main lesson here.',
+      th: 'พรีเมียร์ลีกนัดที่ 6 ลิเวอร์พูล พบ แมนฯ ซิตี้: เราเลือกลิเวอร์พูลไม่แพ้ ส่วนหนึ่งเพราะมองว่าขวัญกำลังใจของซิตี้ได้รับผลกระทบจากคดีการเงิน แต่ซิตี้ชนะ 3-0 ในเกมที่ใบแดงเปลี่ยนรูปเกม ขวัญกำลังใจเป็นเรื่องที่ตรวจสอบได้ยากก่อนเกม และนี่คือบทเรียนสำคัญของคู่นี้',
+      bn: 'প্রিমিয়ার লিগ ষষ্ঠ রাউন্ড, লিভারপুল বনাম ম্যান সিটি: আমরা লিভারপুলের না হারার পক্ষে ছিলাম, আংশিকভাবে এই ভাবনায় যে আর্থিক মামলার কারণে সিটির মনোবল কমেছে। লাল কার্ডে বদলে যাওয়া ম্যাচে সিটি ৩-০ গোলে জেতে। ম্যাচের আগে মনোবল যাচাই করা কঠিন, এটাই ছিল এই ম্যাচের মূল শিক্ষা।',
+      tl: 'Premier League matchweek 6, Liverpool laban sa Man City: pinili naming hindi matatalo ang Liverpool, bahagya dahil inakala naming apektado ang morale ng City ng kaso nila sa pananalapi. Nanalo ang City 3-0 sa larong binago ng isang red card. Mahirap patunayan ang morale bago ang laro, at iyon ang pangunahing aral dito.',
+    },
+  },
+  {
+    sport: 'football', path: 'football/leagues/verification/epl-matchweek-9-predictions-verified',
+    text: {
+      'zh-tw': '英超第九輪曼城 0-1 Brighton、Liverpool 0-1 Arsenal：兩場我們看好的一方都在過程中占優，射門與 xG 都領先，卻都輸球。這提醒我們，比分會失準，但過程判斷不一定錯，所以驗證文一定會看比賽數據，而不只看比分。',
+      en: 'Premier League matchweek 9, Man City 0-1 Brighton and Liverpool 0-1 Arsenal: in both games the side we backed had more of the play, with more shots and higher xG, and still lost. The score can miss while the read of the game holds, which is why our reviews check match stats, not just the result.',
+      th: 'พรีเมียร์ลีกนัดที่ 9 แมนฯ ซิตี้ 0-1 ไบรท์ตัน และลิเวอร์พูล 0-1 อาร์เซนอล: ทั้งสองเกมทีมที่เราเลือกครองเกมได้ดีกว่า ยิงมากกว่าและ xG สูงกว่า แต่กลับแพ้ สกอร์อาจพลาดได้แม้การอ่านเกมจะถูก บทตรวจผลของเราจึงดูสถิติการแข่งขัน ไม่ใช่แค่ผลสกอร์',
+      bn: 'প্রিমিয়ার লিগ নবম রাউন্ড, ম্যান সিটি ০-১ ব্রাইটন এবং লিভারপুল ০-১ আর্সেনাল: দুই ম্যাচেই আমাদের পছন্দের দল খেলায় এগিয়ে ছিল, বেশি শট ও বেশি xG নিয়েও হেরেছে। খেলার বিশ্লেষণ ঠিক থাকলেও স্কোর মিলতে না-ও পারে, তাই আমাদের যাচাইয়ে শুধু ফলাফল নয়, ম্যাচের পরিসংখ্যানও দেখা হয়।',
+      tl: 'Premier League matchweek 9, Man City 0-1 Brighton at Liverpool 0-1 Arsenal: sa parehong laro, mas lamang sa takbo ng laro ang koponang pinili namin, mas maraming tira at mas mataas na xG, pero natalo pa rin. Puwedeng magkamali ang score kahit tama ang basa sa laro, kaya tinitingnan ng aming mga beripikasyon ang stats, hindi lang ang resulta.',
+    },
+  },
+  {
+    sport: 'nba', path: 'nba/verification/nba-cavaliers-heat-predictions-verified',
+    text: {
+      'zh-tw': 'NBA 騎士 @ 熱火（美東 11/13）：我們逆著市場站騎士 +2.5，結果缺 Mobley 的騎士輸了 12 分，三個方向全錯。問題出在賽前低估了熱火在禁區的優勢。',
+      en: 'NBA, Cavaliers at Heat (Nov 13 ET): we went against the market with Cleveland +2.5, and a Cavaliers side without Mobley lost by 12, so all three angles missed. The mistake was underrating Miami inside.',
+      th: 'NBA คาวาเลียร์ส เยือน ฮีต (11/13 เวลาสหรัฐฯ ฝั่งตะวันออก): เราสวนตลาดเลือกคาวาเลียร์ส +2.5 แต่คาวาเลียร์สที่ไม่มี Mobley แพ้ 12 แต้ม ทั้งสามทางเลือกพลาดหมด ความผิดพลาดอยู่ที่เราประเมินความได้เปรียบในเขตสีของฮีตต่ำไป',
+      tl: 'NBA, Cavaliers sa Heat (Nob 13 ET): sumalungat kami sa market at pinili ang Cleveland +2.5, pero natalo nang 12 ang Cavaliers na walang Mobley, kaya mali lahat ng tatlong anggulo. Ang pagkakamali: minaliit namin ang Miami sa loob.',
+    },
+  },
+  {
+    sport: 'nba', path: 'nba/verification/nba-76ers-hawks-celtics-pistons-kings-nuggets-predictions-verified',
+    text: {
+      'zh-tw': 'NBA 76人 @ 老鷹（美東 12/4）：賽前抓的關鍵數據其實都對了，76人幾乎沒有失誤，老鷹只有 2 次抄截。但我們沒寫到老鷹的板凳和禁區，Wiggins 第四節一人拿 18 分，禁區得分 58-40。數據對了，結論卻錯，問題出在沒有看到的地方。',
+      en: 'NBA, 76ers at Hawks (Dec 4 ET): the key numbers we flagged held up, with Philadelphia barely turning it over and Atlanta getting only 2 steals. What we did not write about decided it: Atlanta\'s bench and paint, with Wiggins scoring 18 in the fourth quarter and the Hawks winning the paint 58-40. Right numbers, wrong conclusion, because of what we left out.',
+      th: 'NBA 76ers เยือน ฮอกส์ (12/4 เวลาสหรัฐฯ ฝั่งตะวันออก): ตัวเลขสำคัญที่เราชี้ไว้ก่อนเกมถูกต้อง 76ers แทบไม่เสียการครองบอล และฮอกส์ขโมยบอลได้แค่ 2 ครั้ง แต่สิ่งที่เราไม่ได้เขียนถึงคือตัวตัดสินเกม ทั้งม้านั่งสำรองและเขตสีของฮอกส์ Wiggins ทำ 18 แต้มในควอเตอร์ที่สี่ และแต้มในเขตสี 58-40 ตัวเลขถูก แต่ข้อสรุปผิด เพราะสิ่งที่เรามองข้าม',
+      tl: 'NBA, 76ers sa Hawks (Dis 4 ET): tama ang mga pangunahing numerong binanggit namin, halos walang turnover ang Philadelphia at 2 steals lang ang Atlanta. Pero ang hindi namin isinulat ang nagdesisyon: ang bench at paint ng Atlanta, 18 puntos si Wiggins sa ikaapat na quarter at 58-40 sa paint. Tama ang numero, mali ang konklusyon, dahil sa hindi namin napansin.',
+    },
+  },
+  {
+    sport: 'cricket', path: 'cricket/verification/afghanistan-vs-zimbabwe-2nd-test-prediction-verified',
+    text: {
+      en: 'Cricket, Afghanistan v Zimbabwe 2nd Test (Nov 17): we picked a draw on the idea that neither attack could take 20 wickets. 39 wickets fell, against 25 in the first Test, and Zimbabwe won by 57 runs. The premise the whole pick rested on did not hold.',
+      th: 'คริกเก็ต อัฟกานิสถาน พบ ซิมบับเว เทสต์นัดที่ 2 (17 พ.ย.): เราเลือกเสมอ เพราะมองว่าไม่มีฝ่ายไหนเก็บได้ครบ 20 วิกเก็ต แต่วิกเก็ตล้มไป 39 ครั้ง เทียบกับ 25 ครั้งในเทสต์แรก และซิมบับเวชนะ 57 รัน สมมติฐานที่คำทำนายทั้งหมดตั้งอยู่ไม่เป็นจริง',
+      bn: 'ক্রিকেট, আফগানিস্তান বনাম জিম্বাবুয়ে দ্বিতীয় টেস্ট (১৭ নভেম্বর): কোনো দলের বোলিং ২০ উইকেট নিতে পারবে না, এই ধারণায় আমরা ড্র বেছে নিয়েছিলাম। প্রথম টেস্টের ২৫টির বিপরীতে এবার ৩৯টি উইকেট পড়ে, এবং জিম্বাবুয়ে ৫৭ রানে জেতে। যে ধারণার ওপর পুরো পূর্বাভাস দাঁড়িয়ে ছিল, সেটিই মেলেনি।',
+    },
+  },
+];
+const misses = await Promise.all(
+  MISSES
+    .filter((m) => m.text[lang] && (m.sport === 'football' ? visible.includes('football') : visible.includes(m.sport)))
+    .map(async (m) => ({ text: m.text[lang], href: await linkTo(m.path) })),
+);
+
+const verdictBadge: Record<string, [string, string]> = {
+  hit: ['✅', 'text-emerald-300'],
+  partial: ['⚠️', 'text-amber-300'],
+  miss: ['❌', 'text-rose-300'],
+  void: ['—', 'text-slate-500'],
+};
+---
+
+<html lang={lang}>
+  <head>
+    <BaseHead title={txt.metaTitle} description={txt.metaDesc} lang={lang} />
+    <GoogleAnalytics />
+    <GoogleAdsense />
+  </head>
+  <body class="bg-[#0a150f] text-slate-200 font-sans min-h-screen flex flex-col">
+    <Header />
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow min-w-0 w-full">
+      <div class="mb-10">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{txt.tag}</p>
+        <h1 class="text-3xl md:text-4xl font-black text-white">{txt.h1}</h1>
+        {txt.intro.map((p: string) => <p class="text-slate-300 mt-4 leading-relaxed">{p}</p>)}
+      </div>
+
+      <!-- Summary cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+        {cards.map((c) => (
+          <div class="bg-[#211d19] border border-[#3c352c] rounded-2xl p-6">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest">{txt.sportNote[c.sport]}</p>
+            <h2 class="text-xl font-black text-white mt-1">{txt.sports[c.sport]}</h2>
+            <p class="mt-4"><span class="text-4xl font-black text-amber-400">{c.rate}%</span> <span class="text-sm text-slate-400">{txt.rate}</span></p>
+            <p class="text-sm text-slate-300 mt-3">
+              {c.graded} {txt.graded}{txt.colon}
+              <span class="text-emerald-300 font-bold">✅ {c.hit}</span> ·
+              <span class="text-amber-300 font-bold">⚠️ {c.partial}</span> ·
+              <span class="text-rose-300 font-bold">❌ {c.miss}</span>
+              {c.voided > 0 && <span class="text-slate-500"> · {txt.void} {c.voided}</span>}
+            </p>
+          </div>
+        ))}
+      </section>
+
+      <!-- Grading rules -->
+      <section class="bg-[#211d19] border border-[#3c352c] rounded-2xl p-6 mb-12">
+        <h2 class="text-xl font-black text-white mb-4">{txt.rulesTitle}</h2>
+        <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+          {txt.rules.map((r: string) => <li>{r}</li>)}
+        </ul>
+        <p class="text-sm text-slate-400 mt-4">{txt.rulesMore} <a href={`/${lang}/editorial-policy/`} class="text-amber-400 hover:text-amber-300 font-bold">{txt.rulesLink}</a>{txt.rulesEnd}</p>
+      </section>
+
+      <!-- Games we got wrong -->
+      {misses.length > 0 && (
+        <section class="mb-12">
+          <h2 class="text-2xl font-black text-white">{txt.missTitle}</h2>
+          <p class="text-slate-400 text-sm mt-2 mb-5">{txt.missIntro}</p>
+          <ul class="space-y-4">
+            {misses.map((m) => (
+              <li class="bg-[#211d19] border border-rose-400/20 rounded-2xl p-5">
+                <p class="text-sm text-slate-200 leading-relaxed">{m.text}</p>
+                <a href={m.href} class="inline-block mt-3 text-sm font-bold text-amber-400 hover:text-amber-300">{txt.read} →</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- Month by month -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-black text-white mb-5">{txt.monthTitle}</h2>
+        <div class="overflow-x-auto rounded-2xl border border-[#3c352c]">
+          <table class="w-full text-sm">
+            <thead class="bg-[#211d19]">
+              <tr class="text-left text-[11px] uppercase tracking-widest text-slate-500">
+                {txt.monthCols.map((c: string) => <th class="py-3 px-4 font-black whitespace-nowrap">{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {months.map((m) => (
+                <tr class="border-t border-[#3c352c]/70">
+                  <td class="py-2 px-4 font-bold text-white whitespace-nowrap">{m.label}</td>
+                  <td class="py-2 px-4">{m.graded}</td>
+                  <td class="py-2 px-4 text-emerald-300">{m.hit}</td>
+                  <td class="py-2 px-4 text-amber-300">{m.partial}</td>
+                  <td class="py-2 px-4 text-rose-300">{m.miss}</td>
+                  <td class="py-2 px-4 font-bold text-amber-400">{m.rate}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Latest picks -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-black text-white mb-5">{txt.recentTitle}</h2>
+        <div class="overflow-x-auto rounded-2xl border border-[#3c352c]">
+          <table class="w-full text-sm">
+            <thead class="bg-[#211d19]">
+              <tr class="text-left text-[11px] uppercase tracking-widest text-slate-500">
+                {txt.recentCols.map((c: string) => <th class="py-3 px-4 font-black whitespace-nowrap">{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {recent.map((r) => (
+                <tr class="border-t border-[#3c352c]/70">
+                  <td class="py-2 px-4 text-slate-400 whitespace-nowrap font-mono text-xs">{fmtDate(r.date)}</td>
+                  <td class="py-2 px-4 min-w-[10rem]"><a href={r.href} class="font-bold text-white hover:text-amber-300">{r.game}</a></td>
+                  <td class="py-2 px-4 text-amber-300 min-w-[8rem]">{r.pick}</td>
+                  <td class="py-2 px-4 font-mono text-white whitespace-nowrap">{r.result}</td>
+                  <td class={`py-2 px-4 font-bold whitespace-nowrap ${verdictBadge[r.verdict][1]}`}>{verdictBadge[r.verdict][0]} {txt[r.verdict]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="text-sm text-slate-400 leading-relaxed border-t border-[#3c352c] pt-6">{txt.disclaimer}</p>
+    </main>
+    <Footer />
+  </body>
+</html>

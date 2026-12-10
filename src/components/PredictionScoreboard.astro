@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import results from '../data/footballResults.json';
+import { gradeGuideMatch } from '../utils/gradePicks';
 import { useTeamTranslations } from '../i18n/ui';
 
 // Auto-generated results table for multi-match prediction guides (and, via the
@@ -32,31 +32,6 @@ if (!entry.data.matches && verifiesList.length) {
 const matches: any[] = sources.flatMap((src) =>
   (src.data.matches ?? []).map((m: any) => ({ ...m, _pubMs: new Date(src.data.pubDate).getTime() })),
 );
-const DAY = 24 * 60 * 60 * 1000;
-
-// football-data.org names ("Brighton & Hove Albion FC", "FC Bayern München")
-// vs the site's names ("Brighton and Hove Albion", "Bayern Munich"): compare
-// normalised token sets.
-const STOP = new Set(['fc', 'afc', 'cf', 'sc', 'sk', 'fk', 'kv', 'osc', 'ssc', 'club', 'de', 'the', 'and', 'ac', 'as', 'cd', 'sv', 'vfb', 'balompie', 'linz', 'pae']);
-const ALIAS: Record<string, string> = { munchen: 'munich', saintgermain: 'saint germain' };
-function tokens(n: string): Set<string> {
-  const base = n
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9 ]/g, ' ');
-  const out = new Set<string>();
-  for (const raw of base.split(/\s+/)) {
-    const w = ALIAS[raw] ?? raw;
-    for (const part of w.split(' ')) if (part && !STOP.has(part)) out.add(part);
-  }
-  return out;
-}
-function sameTeam(a: string, b: string): boolean {
-  const ta = tokens(a), tb = tokens(b);
-  if (!ta.size || !tb.size) return false;
-  const [small, big] = ta.size <= tb.size ? [ta, tb] : [tb, ta];
-  return [...small].every((w) => big.has(w));
-}
-
 const L: any = {
   'zh-tw': {
     title: '賽果對照', pending: '尚未開賽',
@@ -100,29 +75,8 @@ const altLabel = (alt: string) => {
 };
 
 const rows = matches.map((m) => {
-  const r = (results as any[]).find((x) => {
-    const t = new Date(x.utcDate).getTime();
-    return t >= m._pubMs - DAY && t <= m._pubMs + 8 * DAY &&
-      ((sameTeam(x.homeTeam, m.home) && sameTeam(x.awayTeam, m.away)) || (sameTeam(x.homeTeam, m.away) && sameTeam(x.awayTeam, m.home)));
-  });
   const pickText = m.pick === 'Draw' ? txt.draw : (m.double ? txt.double : txt.win).replace('{t}', tTeam(m.pick));
-  if (!r) return { m, pickText, played: false };
-  // oriented to the real fixture (home team first)
-  const homeName = sameTeam(r.homeTeam, m.home) ? m.home : m.away;
-  const awayName = homeName === m.home ? m.away : m.home;
-  const hs = r.fullTime.home, as = r.fullTime.away;
-  const pickHome = m.pick !== 'Draw' && sameTeam(m.pick, homeName);
-  let main: boolean;
-  if (m.pick === 'Draw') main = hs === as;
-  else {
-    const won = pickHome ? hs > as : as > hs;
-    main = won || (!!m.double && hs === as);
-  }
-  const total = hs + as;
-  const ou = typeof m.alt === 'string' ? m.alt.match(/^(over|under)-(\d+\.5)$/) : null;
-  const altOk = m.alt === 'btts-yes' ? hs > 0 && as > 0 : m.alt === 'btts-no' ? !(hs > 0 && as > 0) : ou ? (ou[1] === 'over' ? total > Number(ou[2]) : total < Number(ou[2])) : false;
-  const verdict = main ? 'hit' : altOk ? 'partial' : 'miss';
-  return { m, pickText, played: true, homeName, awayName, hs, as, verdict };
+  return { ...gradeGuideMatch(m), pickText };
 });
 const played = rows.filter((x: any) => x.played);
 const count = (v: string) => played.filter((x: any) => x.verdict === v).length;

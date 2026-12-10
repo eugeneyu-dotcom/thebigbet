@@ -252,6 +252,7 @@ const feedRest = feedAll.filter((item) => item !== featuredItem).slice(0, 3);
 const feedRestPairs = await Promise.all(feedRest.map((item) => getEntryPairs(item.entry, lang)));
 const feedBadge = (item: any) => (item.type === 'verification' ? t('nav.verification') : t('nav.predictions'));
 const fmtDate = (d: Date) => d.toLocaleDateString(lang === 'zh-tw' ? 'zh-TW' : lang === 'th' ? 'th-TH' : lang === 'bn' ? 'bn-BD' : lang === 'tl' ? 'fil-PH' : 'en-US');
+const recordLinkLabel = isZhTw ? '完整預測戰績' : isTh ? 'ดูสถิติผลทำนายทั้งหมด' : isBn ? 'পূর্ণ রেকর্ড দেখুন' : isTl ? 'Buong track record' : 'Full track record';
 const feedHeading = isZhTw ? '最新預測與驗證' : isTh ? 'ทำนายและตรวจผลล่าสุด' : isBn ? 'সর্বশেষ পূর্বাভাস ও যাচাই' : isTl ? 'Pinakabagong Hula at Beripikasyon' : 'Latest Predictions & Verifications';
 const feedCta = isZhTw ? '閱讀完整預測' : isTh ? 'อ่านฉบับเต็ม' : isBn ? 'পুরো লেখা পড়ুন' : isTl ? 'Basahin ang buong gabay' : 'Read the full guide';
 const guideLabel = isZhTw ? '完整預測指導' : isTh ? 'แนวทางทายผลฉบับเต็ม' : isBn ? 'সম্পূর্ণ পূর্বাভাস গাইড' : isTl ? 'Kumpletong gabay sa hula' : 'Full prediction guide';
@@ -376,7 +377,10 @@ const noInternational = isZhTw ? '目前暫無國際賽事賠率資料。' : isT
       <!-- Latest predictions / verifications (feature block) -->
       {featuredItem && (
         <section class="mb-14">
-          <h2 class="text-2xl font-black text-white mb-6">{feedHeading}</h2>
+          <div class="flex items-center mb-6">
+            <h2 class="text-2xl font-black text-white">{feedHeading}</h2>
+            <a href={`/${lang}/record/`} class="ml-auto py-3 -my-3 text-sm font-bold text-amber-400 hover:text-amber-300">{recordLinkLabel} →</a>
+          </div>
           <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
             <a href={contentHref(featuredItem)} class="group lg:col-span-3 flex flex-col bg-[#211d19] border border-amber-400/30 hover:border-amber-400/60 rounded-2xl p-6 transition-all duration-200">
               <div class="flex flex-wrap items-center gap-2 mb-3">

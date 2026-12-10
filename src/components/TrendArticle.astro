@@ -25,6 +25,9 @@ interface Props {
 }
 
 const { entry, lang, articleTag } = Astro.props;
+// Verification articles end with a link to the site-wide track record.
+const recordLead = lang === 'zh-tw' ? '所有預測的命中與失準紀錄，都整理在' : lang === 'th' ? 'สถิติทายถูกและทายพลาดของทุกคำทำนายอยู่ที่ ' : lang === 'bn' ? 'সব পূর্বাভাসের সঠিক ও ভুলের রেকর্ড একসঙ্গে: ' : lang === 'tl' ? 'Nasa iisang pahina ang lahat ng tama at maling hula: ' : 'Every pick we have made, hits and misses, is collected in the ';
+const recordLabel = lang === 'zh-tw' ? '預測戰績總表' : lang === 'th' ? 'สถิติผลทำนายทั้งหมด' : lang === 'bn' ? 'পূর্বাভাসের পূর্ণ রেকর্ড' : lang === 'tl' ? 'Track Record ng mga Hula' : 'prediction track record';
 const { Content } = await render(entry);
 const t = useTranslations(lang as any);
 const tTeam = useTeamTranslations(lang as any);
@@ -84,6 +87,11 @@ const trendTag = articleTag ?? (lang === 'zh-tw' ? '球隊趨勢分析' : lang =
         <div class="article-body prose prose-invert max-w-none prose-img:rounded-xl prose-headings:font-black prose-headings:text-white prose-a:text-amber-400 prose-strong:text-white">
           <Content components={{ a: AnalysisAnchor, h2: TeamHeading }} />
         </div>
+        {entry.collection === 'verification' && (
+          <p class="mt-10 pt-6 border-t border-[#3c352c] text-sm text-slate-400">
+            {recordLead}<a href={`/${lang}/record/`} class="font-bold text-amber-400 hover:text-amber-300">{recordLabel} →</a>
+          </p>
+        )}
         <style>
           .article-body p { color: rgb(203 213 225); line-height: 1.875; }
           .article-body h2 { font-size: 1.2rem; margin-top: 2.5rem; margin-bottom: 0.75rem; padding-left: 1rem; border-left: 4px solid rgb(245 158 11); color: #fff; }

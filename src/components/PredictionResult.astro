@@ -1,5 +1,5 @@
 ---
-import results from '../data/footballResults.json';
+import { gradeWorldCup } from '../utils/gradePicks';
 import notes from '../data/matchNotes.json';
 
 // "Prediction vs result" box for finished football matches, fully automatic:
@@ -18,22 +18,6 @@ interface Props {
 }
 const { entry, slug, lang, homeName, awayName } = Astro.props;
 const data = entry.data;
-
-// Names used in articles that differ from football-data.org's.
-const ALIAS: Record<string, string> = { USA: 'United States' };
-const api = (n: string) => ALIAS[n] ?? n;
-
-const [rawHome, rawAway] = String(data.match ?? '').split(' vs ').map((x: string) => x.trim());
-const pubMs = new Date(data.pubDate).getTime();
-const DAY = 24 * 60 * 60 * 1000;
-const found = (results as any[])
-  .filter((m) => {
-    const t = new Date(m.utcDate).getTime();
-    return (
-      t >= pubMs - DAY && t <= pubMs + 3 * DAY &&
-      ((m.homeTeam === api(rawHome) && m.awayTeam === api(rawAway)) || (m.homeTeam === api(rawAway) && m.awayTeam === api(rawHome)))
-    );
-  })[0];
 
 const L: any = {
   'zh-tw': {
@@ -71,30 +55,8 @@ const L: any = {
 };
 const txt = L[lang] ?? L.en;
 
-let view: any = null;
-if (found && data.pick) {
-  const swapped = found.homeTeam !== api(rawHome); // article lists the teams in the other order
-  const pair = (s: any) => (s ? (swapped ? { h: s.away, a: s.home } : { h: s.home, a: s.away }) : null);
-  const reg = pair(found.regularTime ?? found.fullTime)!;
-  const full = pair(found.fullTime)!;
-  const pens = pair(found.penalties);
-  const pickTeam = api(data.pick);
-  const dir = (x: { h: number; a: number }, team: string) =>
-    x.h === x.a ? 'draw' : (x.h > x.a) === (api(rawHome) === team) ? 'win' : 'lose';
-  const advancer = found.winner === 'DRAW' ? null : (found.winner === 'HOME_TEAM') === !swapped ? api(rawHome) : api(rawAway);
-
-  let verdict: 'hit' | 'partial' | 'miss';
-  if (data.pick === 'Draw') {
-    verdict = dir(reg, api(rawHome)) === 'draw' ? 'hit' : 'miss';
-  } else if (data.pickBasis === 'final') {
-    verdict = advancer === pickTeam ? 'hit' : 'miss';
-  } else {
-    const d = dir(reg, pickTeam);
-    verdict = d === 'win' || (data.pickDouble && d === 'draw') ? 'hit' : 'miss';
-    if (verdict === 'miss' && found.duration !== 'REGULAR' && advancer === pickTeam) verdict = 'partial';
-  }
-  view = { verdict, reg, full, pens, duration: found.duration, stage: found.stage, advancer, note: (notes as any)[slug]?.note };
-}
+const graded = gradeWorldCup(data);
+const view: any = graded ? { ...graded, note: (notes as any)[slug]?.note } : null;
 const colors: any = {
   hit: ['border-emerald-400/30 bg-emerald-400/5', 'bg-emerald-400/15 text-emerald-300', '✅'],
   partial: ['border-amber-400/30 bg-amber-400/5', 'bg-amber-400/15 text-amber-300', '⚠️'],

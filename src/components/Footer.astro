@@ -10,6 +10,7 @@ const year = new Date().getFullYear();
 
 // Site-information pages (content/pages): trust and transparency links.
 const infoLinks = [
+  { slug: 'record', label: isZhTw ? '預測戰績' : isTh ? 'สถิติผลทำนาย' : isBn ? 'পূর্বাভাসের রেকর্ড' : isTl ? 'Track Record' : 'Track Record' },
   { slug: 'about', label: isZhTw ? '關於本站' : isTh ? 'เกี่ยวกับเรา' : isBn ? 'আমাদের সম্পর্কে' : isTl ? 'Tungkol Sa Amin' : 'About' },
   { slug: 'editorial-policy', label: isZhTw ? '編輯與方法說明' : isTh ? 'นโยบายบรรณาธิการ' : isBn ? 'সম্পাদকীয় নীতি' : isTl ? 'Patakarang Editoryal' : 'Editorial Policy' },
   { slug: 'privacy-policy', label: isZhTw ? '隱私權政策' : isTh ? 'นโยบายความเป็นส่วนตัว' : isBn ? 'গোপনীয়তা নীতি' : isTl ? 'Patakaran sa Privacy' : 'Privacy Policy' },
