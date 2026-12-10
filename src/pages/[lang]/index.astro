@@ -11,6 +11,7 @@ import CrestBanner from '../../components/CrestBanner.astro';
 import { getEntryPairs } from '../../utils/predictionTeams';
 import { languages, useTranslations, useTeamTranslations, getVisibleSports } from '../../i18n/ui';
 import { getLangTimeZone } from '../../utils/timezone';
+import { pathExists } from '../../utils/siteRoutes';
 import fs from 'fs';
 import path from 'path';
 
@@ -276,12 +277,14 @@ function guideFor(m: any): string | null {
   return hit?.href ?? null;
 }
 
+// Strategy is only built for locales that have strategy articles (utils/siteRoutes.ts).
+const hasStrategy = await pathExists(lang as string, 'strategy');
 const categories = [
   { key: 'football', href: `/${lang}/football`, label: t('nav.football') },
   { key: 'cricket', href: `/${lang}/cricket`, label: isZhTw ? '板球' : isTh ? 'คริกเก็ต' : isBn ? 'ক্রিকেট' : isTl ? 'Cricket' : 'Cricket' },
   { key: 'nba', href: `/${lang}/nba`, label: 'NBA' },
   { key: 'strategy', href: `/${lang}/strategy`, label: t('nav.strategy') },
-].filter((c) => c.key === 'strategy' || visibleSports.includes(c.key));
+].filter((c) => (c.key === 'strategy' ? hasStrategy : visibleSports.includes(c.key)));
 
 const homeDescription = isZhTw
   ? '運動賽事分析與博弈資訊平台：足球即時賠率、AI 與專家預測、深度分析與博弈攻略。'

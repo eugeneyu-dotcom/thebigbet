@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { pathExists } from '../../../../utils/siteRoutes';
 import Header from '../../../../components/Header.astro';
 import Footer from '../../../../components/Footer.astro';
 import BaseHead from '../../../../components/BaseHead.astro';
@@ -76,6 +77,8 @@ const leagueLabel = (sportTitle: string) => {
   };
   return map[sportTitle]?.[0] ?? sportTitle;
 };
+// The full list page is only built once it has articles (utils/siteRoutes.ts).
+const hasListPage = await pathExists(lang as string, 'football/leagues/predictions');
 ---
 
 <html lang={lang}>
@@ -140,7 +143,7 @@ const leagueLabel = (sportTitle: string) => {
       <section>
         <div class="flex items-center mb-4">
           <h2 class="text-xl font-black text-white">{analysisHeading}</h2>
-          <a href={`/${lang}/football/leagues/predictions`} class="ml-auto py-3 -my-3 text-sm font-bold text-amber-400 hover:text-amber-300">{viewAllLabel} →</a>
+          {hasListPage && <a href={`/${lang}/football/leagues/predictions`} class="ml-auto py-3 -my-3 text-sm font-bold text-amber-400 hover:text-amber-300">{viewAllLabel} →</a>}
         </div>
         {analysisEntries.length === 0 ? (
           <p class="text-slate-500 text-sm">{noAnalysis}</p>

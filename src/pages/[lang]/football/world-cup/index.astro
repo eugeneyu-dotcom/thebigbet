@@ -5,6 +5,7 @@ import BaseHead from '../../../../components/BaseHead.astro';
 import GoogleAnalytics from '../../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../../components/GoogleAdsense.astro';
 import { languages } from '../../../../i18n/ui';
+import { existingLinks } from '../../../../utils/siteRoutes';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -22,13 +23,14 @@ const subtitle = isZhTw
   : isTh ? 'เนื้อหาครบของฟุตบอลโลก 2026: บทวิเคราะห์ ความรู้ สายการแข่งขัน และสถิติ'
     : isBn ? '২০২৬ ফিফা বিশ্বকাপের সবকিছু: বিশ্লেষণ, গাইড, ব্র্যাকেট ও রেকর্ড।' : isTl ? 'Lahat tungkol sa 2026 FIFA World Cup: pagsusuri, mga gabay, bracket at mga rekord.' : 'Everything from the 2026 FIFA World Cup: analysis, guides, the bracket and records.';
 
-const cards = [
+const allCards = [
   { href: `/${lang}/football/world-cup/analysis`, label: isZhTw ? '賽事分析' : isTh ? 'บทวิเคราะห์' : isBn ? 'ম্যাচ বিশ্লেষণ' : isTl ? 'Pagsusuri ng Laban' : 'Match Analysis', desc: isZhTw ? '每場賽事的深度前瞻與預測' : isTh ? 'บทวิเคราะห์เชิงลึกและการทำนายรายแมตช์' : isBn ? 'গভীর প্রিভিউ ও পূর্বাভাস' : isTl ? 'Malalimang preview at hula' : 'In-depth previews and predictions' },
   { href: `/${lang}/football/world-cup/guides`, label: isZhTw ? '賽事知識' : isTh ? 'ความรู้ฟุตบอล' : isBn ? 'ম্যাচ গাইড' : isTl ? 'Mga Gabay' : 'Guides', desc: isZhTw ? '賽制、規則與觀賽知識' : isTh ? 'รูปแบบ กติกา และความรู้' : isBn ? 'ফরম্যাট, নিয়ম ও জানার বিষয়' : isTl ? 'Format, patakaran at kaalaman' : 'Format, rules and know-how' },
   { href: `/${lang}/football/world-cup/bracket`, label: isZhTw ? '淘汰賽樹狀圖' : isTh ? 'สายการแข่งขัน' : isBn ? 'নকআউট ব্র্যাকেট' : isTl ? 'Knockout Bracket' : 'Knockout Bracket', desc: isZhTw ? '32強到冠軍的完整對戰表' : isTh ? 'สายตั้งแต่ 32 ทีมถึงแชมป์' : isBn ? 'রাউন্ড অব ৩২ থেকে ফাইনাল পর্যন্ত পূর্ণ ব্র্যাকেট' : isTl ? 'Buong bracket mula R32 hanggang final' : 'Full bracket from R32 to the final' },
   { href: `/${lang}/football/world-cup/group-stage`, label: isZhTw ? '小組賽事紀錄' : isTh ? 'ผลรอบแบ่งกลุ่ม' : isBn ? 'গ্রুপ পর্বের ফলাফল' : isTl ? 'Resulta ng Grupo' : 'Group Results', desc: isZhTw ? '小組排名與最佳第三名' : isTh ? 'อันดับกลุ่มและอันดับ 3 ที่ดีที่สุด' : isBn ? 'গ্রুপের পয়েন্ট তালিকা ও সেরা তৃতীয় স্থান' : isTl ? 'Standings ng grupo at pinakamahusay na pangatlo' : 'Group standings and best thirds' },
-  { href: `/${lang}/football/world-cup/schedule`, label: isZhTw ? '賽程' : isTh ? 'ตารางแข่ง' : isBn ? 'সময়সূচি' : isTl ? 'Iskedyul' : 'Schedule', desc: isZhTw ? '賽事時間與賠率' : isTh ? 'เวลาแข่งและราคา' : isBn ? 'ম্যাচের সূচি ও অডস' : isTl ? 'Mga laro at odds' : 'Fixtures and odds' },
 ];
+// Only sections with articles in this locale (utils/siteRoutes.ts).
+const cards = await existingLinks(lang as string, allCards);
 ---
 
 <html lang={lang}>

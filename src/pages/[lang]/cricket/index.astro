@@ -6,11 +6,13 @@ import BaseHead from '../../../components/BaseHead.astro';
 import GoogleAnalytics from '../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../components/GoogleAdsense.astro';
 import { languages } from '../../../i18n/ui';
+import { hubLangs } from '../../../utils/siteRoutes';
 import fs from 'fs';
 import path from 'path';
 
 export function getStaticPaths() {
-  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+  // Only locales that show cricket (utils/siteRoutes.ts).
+  return hubLangs('cricket').map((lang) => ({ params: { lang } }));
 }
 
 const { lang } = Astro.params;

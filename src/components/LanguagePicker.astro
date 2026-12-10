@@ -1,8 +1,14 @@
 ---
 import { languages, getLangFromUrl } from '../i18n/ui';
+import { nearestExisting } from '../utils/siteRoutes';
 
 const lang = getLangFromUrl(Astro.url);
 const pathWithoutLang = Astro.url.pathname.replace(`/${lang}`, '');
+// Not every page is translated into every locale: link to the same page when it
+// exists there, otherwise to its nearest existing parent (list page, hub, home).
+const targets = Object.fromEntries(await Promise.all(
+  Object.keys(languages).map(async (key) => [key, await nearestExisting(key, pathWithoutLang)] as const)
+));
 ---
 
 <div class="relative inline-block text-left group" data-lang-picker>
@@ -17,7 +23,7 @@ const pathWithoutLang = Astro.url.pathname.replace(`/${lang}`, '');
     <div class="rounded-md shadow-lg bg-[#211d19] ring-1 ring-amber-400/30 py-1" role="menu" aria-orientation="vertical">
       {Object.entries(languages).map(([key, label]) => (
         <a
-          href={`/${key}${pathWithoutLang}`}
+          href={targets[key]}
           class="block px-4 py-3 sm:py-2 text-sm font-bold text-slate-300 hover:bg-[#3c352c] hover:text-amber-300 transition-colors duration-200 cursor-pointer"
           role="menuitem"
         >

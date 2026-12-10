@@ -2,6 +2,7 @@
 import HeaderLink from './HeaderLink.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import { getLangFromUrl, useTranslations, getVisibleSports } from '../i18n/ui';
+import { existingLinks, pathExists } from '../utils/siteRoutes';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -48,7 +49,6 @@ const internationalDropdown = {
     { label: guidesLbl, href: `/${lang}/football/world-cup/guides` },
     { label: t('nav.bracket'), href: `/${lang}/football/world-cup/bracket` },
     { label: t('nav.groupStage'), href: `/${lang}/football/world-cup/group-stage` },
-    { label: t('nav.schedule'), href: `/${lang}/football/world-cup/schedule` },
   ],
 };
 
@@ -56,6 +56,13 @@ const simpleDropdowns = [
   { key: 'nba', label: 'NBA', href: `/${lang}/nba`, items: [ { label: guidesLbl, href: `/${lang}/nba/guides` }, { label: t('nav.analysisPredictions'), href: `/${lang}/nba/predictions` }, { label: t('nav.verification'), href: `/${lang}/nba/verification` }, { label: t('nav.trends'), href: `/${lang}/nba/trends` } ] },
   { key: 'cricket', label: t('nav.cricket'), href: `/${lang}/cricket`, items: [ { label: guidesLbl, href: `/${lang}/cricket/guides` }, { label: analysisLbl, href: `/${lang}/cricket` }, { label: t('nav.analysisPredictions'), href: `/${lang}/cricket/predictions` }, { label: t('nav.verification'), href: `/${lang}/cricket/verification` }, { label: t('nav.trends'), href: `/${lang}/cricket/trends` } ] },
 ].filter((d) => visibleSports.includes(d.key));
+
+// Drop menu links to list pages that have no articles yet in this locale
+// (those pages aren't built — see utils/siteRoutes.ts).
+for (const g of footballGroups) g.items = await existingLinks(lang, g.items);
+internationalDropdown.items = await existingLinks(lang, internationalDropdown.items);
+for (const d of simpleDropdowns) d.items = await existingLinks(lang, d.items);
+const hasStrategy = await pathExists(lang, 'strategy');
 
 const chevronDown = 'm6 9 6 6 6-6';
 const chevronRight = 'm9 6 6 6-6 6';
@@ -134,9 +141,11 @@ const chevronRight = 'm9 6 6 6-6 6';
             </div>
           ))}
 
-          <HeaderLink href={`/${lang}/strategy`} class="inline-flex items-center px-1 pt-1 text-sm font-bold text-slate-400 hover:text-amber-300 transition-colors duration-200">
-            {t('nav.strategy')}
-          </HeaderLink>
+          {hasStrategy && (
+            <HeaderLink href={`/${lang}/strategy`} class="inline-flex items-center px-1 pt-1 text-sm font-bold text-slate-400 hover:text-amber-300 transition-colors duration-200">
+              {t('nav.strategy')}
+            </HeaderLink>
+          )}
         </nav>
       </div>
       <div class="flex items-center gap-3">
@@ -189,7 +198,7 @@ const chevronRight = 'm9 6 6 6-6 6';
         </>
       ))}
 
-      <a href={`/${lang}/strategy`} class="block px-3 py-2.5 rounded-lg text-sm font-bold text-slate-200 hover:text-amber-300 hover:bg-[#3c352c]">{t('nav.strategy')}</a>
+      {hasStrategy && <a href={`/${lang}/strategy`} class="block px-3 py-2.5 rounded-lg text-sm font-bold text-slate-200 hover:text-amber-300 hover:bg-[#3c352c]">{t('nav.strategy')}</a>}
     </nav>
   </div>
 </header>

@@ -7,14 +7,42 @@ import path from 'node:path';
 
 export const LANGS = ['zh-tw', 'en', 'th', 'bn'];
 
+// Locales whose cricket hub is built (must match localeSports in src/i18n/ui.ts).
+const CRICKET_LANGS = ['en', 'th', 'bn'];
+
+// Whether `lang` has at least one published World Cup analysis article (the
+// list page is only built when it has articles).
+function hasWorldCupAnalysis(lang) {
+  const dir = path.resolve(`src/content/analysis/${lang}`);
+  if (!fs.existsSync(dir)) return false;
+  return fs.readdirSync(dir).some((file) => {
+    if (!/\.(md|mdx)$/.test(file)) return false;
+    const src = fs.readFileSync(path.join(dir, file), 'utf8');
+    if (/^draft:\s*true/m.test(src)) return false;
+    const m = src.match(/^league:\s*(\S+)/m);
+    return !m || m[1] === 'world-cup';
+  });
+}
+
+// Whether `lang` has at least one guide with `sport: cricket` (the cricket
+// guides list is only built when it has articles — see src/utils/siteRoutes.ts).
+function hasCricketGuides(lang) {
+  const dir = path.resolve(`src/content/guides/${lang}`);
+  if (!fs.existsSync(dir)) return false;
+  return fs.readdirSync(dir).some((file) => /\.(md|mdx)$/.test(file)
+    && /^sport:\s*cricket\s*$/m.test(fs.readFileSync(path.join(dir, file), 'utf8')));
+}
+
 export function buildRedirects() {
   const r = {};
   for (const lang of LANGS) {
-    r[`/${lang}/analysis`] = `/${lang}/football/world-cup/analysis`;
+    r[`/${lang}/analysis`] = hasWorldCupAnalysis(lang) ? `/${lang}/football/world-cup/analysis` : `/${lang}/football/world-cup`;
     r[`/${lang}/guides`] = `/${lang}/football/world-cup/guides`;
     r[`/${lang}/bracket`] = `/${lang}/football/world-cup/bracket`;
     r[`/${lang}/group-stage`] = `/${lang}/football/world-cup/group-stage`;
-    r[`/${lang}/schedule`] = `/${lang}/football/world-cup/schedule`;
+    // The World Cup schedule page was removed after the tournament ended
+    // (2026-12-10) — it had no fixtures left to show.
+    r[`/${lang}/schedule`] = `/${lang}/football/world-cup`;
     // Match analysis and predictions are written the same way, so Top 5 Leagues
     // and Champions League share one "Analysis & Predictions" list (the
     // predictions index). The old analysis list pages redirect there; individual
@@ -23,13 +51,15 @@ export function buildRedirects() {
     r[`/${lang}/football/champions-league/analysis`] = `/${lang}/football/champions-league/predictions`;
     // MLB was retired in favor of cricket — send any already-indexed old URLs
     // to their closest new equivalent.
-    r[`/${lang}/mlb`] = `/${lang}/cricket`;
-    r[`/${lang}/mlb/guides`] = `/${lang}/cricket/guides`;
+    const cricketHub = CRICKET_LANGS.includes(lang) ? `/${lang}/cricket` : `/${lang}/`;
+    r[`/${lang}/mlb`] = cricketHub;
+    r[`/${lang}/mlb/guides`] = hasCricketGuides(lang) ? `/${lang}/cricket/guides` : cricketHub;
 
     // These two started out in `trends` before match-specific analysis was
     // split into its own `matchAnalysis` collection/route — redirect their
     // old URLs in case they were already shared or indexed.
     for (const slug of ['epl-matchweek-1-review', 'man-city-matchweek-2-analysis']) {
+      if (!fs.existsSync(path.resolve(`src/content/matchAnalysis/${lang}/${slug}.mdx`))) continue;
       r[`/${lang}/football/leagues/trends/${slug}`] = `/${lang}/football/leagues/analysis/${slug}`;
     }
 
@@ -66,6 +96,9 @@ export function buildRedirects() {
         r[`/${lang}/guides/${slug}`] = dest;
       }
     }
+  }
+  for (const lang of [...LANGS, 'tl']) {
+    r[`/${lang}/football/world-cup/schedule`] = `/${lang}/football/world-cup`;
   }
   return r;
 }

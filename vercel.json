@@ -43,12 +43,12 @@
     },
     {
       "source": "/zh-tw/schedule",
-      "destination": "/zh-tw/football/world-cup/schedule/",
+      "destination": "/zh-tw/football/world-cup/",
       "permanent": true
     },
     {
       "source": "/zh-tw/schedule/",
-      "destination": "/zh-tw/football/world-cup/schedule/",
+      "destination": "/zh-tw/football/world-cup/",
       "permanent": true
     },
     {
@@ -73,12 +73,12 @@
     },
     {
       "source": "/zh-tw/mlb",
-      "destination": "/zh-tw/cricket/",
+      "destination": "/zh-tw/",
       "permanent": true
     },
     {
       "source": "/zh-tw/mlb/",
-      "destination": "/zh-tw/cricket/",
+      "destination": "/zh-tw/",
       "permanent": true
     },
     {
@@ -583,12 +583,12 @@
     },
     {
       "source": "/en/schedule",
-      "destination": "/en/football/world-cup/schedule/",
+      "destination": "/en/football/world-cup/",
       "permanent": true
     },
     {
       "source": "/en/schedule/",
-      "destination": "/en/football/world-cup/schedule/",
+      "destination": "/en/football/world-cup/",
       "permanent": true
     },
     {
@@ -1123,12 +1123,12 @@
     },
     {
       "source": "/th/schedule",
-      "destination": "/th/football/world-cup/schedule/",
+      "destination": "/th/football/world-cup/",
       "permanent": true
     },
     {
       "source": "/th/schedule/",
-      "destination": "/th/football/world-cup/schedule/",
+      "destination": "/th/football/world-cup/",
       "permanent": true
     },
     {
@@ -1623,12 +1623,12 @@
     },
     {
       "source": "/bn/analysis",
-      "destination": "/bn/football/world-cup/analysis/",
+      "destination": "/bn/football/world-cup/",
       "permanent": true
     },
     {
       "source": "/bn/analysis/",
-      "destination": "/bn/football/world-cup/analysis/",
+      "destination": "/bn/football/world-cup/",
       "permanent": true
     },
     {
@@ -1663,12 +1663,12 @@
     },
     {
       "source": "/bn/schedule",
-      "destination": "/bn/football/world-cup/schedule/",
+      "destination": "/bn/football/world-cup/",
       "permanent": true
     },
     {
       "source": "/bn/schedule/",
-      "destination": "/bn/football/world-cup/schedule/",
+      "destination": "/bn/football/world-cup/",
       "permanent": true
     },
     {
@@ -1709,16 +1709,6 @@
     {
       "source": "/bn/mlb/guides/",
       "destination": "/bn/cricket/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/bn/football/leagues/trends/epl-matchweek-1-review",
-      "destination": "/bn/football/leagues/analysis/epl-matchweek-1-review/",
-      "permanent": true
-    },
-    {
-      "source": "/bn/football/leagues/trends/epl-matchweek-1-review/",
-      "destination": "/bn/football/leagues/analysis/epl-matchweek-1-review/",
       "permanent": true
     },
     {
@@ -1809,6 +1799,56 @@
     {
       "source": "/bn/guides/world-cup-group-tiebreaker-rules-explained/",
       "destination": "/bn/football/world-cup/guides/world-cup-group-tiebreaker-rules-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-tw/football/world-cup/schedule",
+      "destination": "/zh-tw/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-tw/football/world-cup/schedule/",
+      "destination": "/zh-tw/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/en/football/world-cup/schedule",
+      "destination": "/en/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/en/football/world-cup/schedule/",
+      "destination": "/en/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/th/football/world-cup/schedule",
+      "destination": "/th/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/th/football/world-cup/schedule/",
+      "destination": "/th/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/football/world-cup/schedule",
+      "destination": "/bn/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/football/world-cup/schedule/",
+      "destination": "/bn/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/tl/football/world-cup/schedule",
+      "destination": "/tl/football/world-cup/",
+      "permanent": true
+    },
+    {
+      "source": "/tl/football/world-cup/schedule/",
+      "destination": "/tl/football/world-cup/",
       "permanent": true
     }
   ]

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { pathExists } from '../../../../utils/siteRoutes';
 import Header from '../../../../components/Header.astro';
 import Footer from '../../../../components/Footer.astro';
 import BaseHead from '../../../../components/BaseHead.astro';
@@ -65,6 +66,8 @@ const oddsHeading = isZhTw ? '歐冠即時賠率' : isTh ? 'ราคาสด�
 const analysisHeading = isZhTw ? '歐冠賽事分析與預測' : isTh ? 'วิเคราะห์และทำนายผลแชมเปียนส์ลีก' : isBn ? 'চ্যাম্পিয়নস লিগ বিশ্লেষণ ও পূর্বাভাস' : isTl ? 'Pagsusuri at Hula sa Champions League' : 'Champions League Analysis & Predictions';
 const noOdds = isZhTw ? '目前暫無歐冠賠率資料。' : isTh ? 'ยังไม่มีข้อมูลราคาแชมเปียนส์ลีก' : isBn ? 'এই মুহূর্তে চ্যাম্পিয়নস লিগের কোনো অডস নেই।' : isTl ? 'Walang odds sa Champions League ngayon.' : 'No Champions League odds available right now.';
 const noAnalysis = isZhTw ? '目前尚無歐冠分析與預測文章。' : isTh ? 'ยังไม่มีบทวิเคราะห์และทำนายผลแชมเปียนส์ลีก' : isBn ? 'এখনও চ্যাম্পিয়নস লিগের কোনো বিশ্লেষণ বা পূর্বাভাস নেই।' : isTl ? 'Wala pang pagsusuri o hula sa Champions League.' : 'No Champions League analysis or predictions yet.';
+// The full list page is only built once it has articles (utils/siteRoutes.ts).
+const hasListPage = await pathExists(lang as string, 'football/champions-league/predictions');
 ---
 
 <html lang={lang}>
@@ -129,7 +132,7 @@ const noAnalysis = isZhTw ? '目前尚無歐冠分析與預測文章。' : isTh 
       <section>
         <div class="flex items-center mb-4">
           <h2 class="text-xl font-black text-white">{analysisHeading}</h2>
-          <a href={`/${lang}/football/champions-league/predictions`} class="ml-auto py-3 -my-3 text-sm font-bold text-amber-400 hover:text-amber-300">{viewAllLabel} →</a>
+          {hasListPage && <a href={`/${lang}/football/champions-league/predictions`} class="ml-auto py-3 -my-3 text-sm font-bold text-amber-400 hover:text-amber-300">{viewAllLabel} →</a>}
         </div>
         {analysisEntries.length === 0 ? (
           <p class="text-slate-500 text-sm">{noAnalysis}</p>
