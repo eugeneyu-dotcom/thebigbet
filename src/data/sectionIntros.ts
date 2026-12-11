@@ -546,6 +546,283 @@ export const SECTION_INTROS: Record<string, Partial<Record<Lang, SectionIntro>>>
       ],
     },
   },
+  // ─── World Cup hub ───────────────────────────────────────────────────────
+  'football/world-cup': {
+    'zh-tw': {
+      lead: '2026 世界盃已經結束，這裡保留完整的存檔：每場焦點戰的賽前分析與賽後結果、淘汰賽樹狀圖、小組賽紀錄，以及賽制規則說明。',
+      about: [
+        '2026 世界盃第一次擴大到 48 隊，賽制也跟著改變：12 個小組，加上 8 個最佳小組第三名一起晉級 32 強。很多讀者第一次碰到「第三名怎麼比」、「同分怎麼排」這類問題，所以[賽事知識](football/world-cup/guides)把這些規則整理成可以查的說明。',
+        '[賽事分析](football/world-cup/analysis)的每一篇都在賽前寫出明確的選擇，比賽結束後，文章頂端會自動顯示預測與實際結果的對照。淘汰賽的評分特別區分 90 分鐘和最終晉級：多數文章押的是 90 分鐘勝負，如果球隊要靠延長賽或 PK 才贏，只算部分命中。整屆的命中率收在[預測戰績](record)頁。',
+        '賽事結束後，我們的足球內容轉向[五大聯賽](football/leagues)和[歐冠](football/champions-league)，但世界盃這些文章會繼續保留，作為下一屆的參考。',
+      ],
+    },
+    en: {
+      lead: 'The 2026 World Cup is over, and this is its full archive: pre-match analysis and results for the key games, the knockout bracket, the group-stage record and explainers on the format and rules.',
+      about: [
+        '2026 was the first World Cup with 48 teams, and the format changed with it: 12 groups, with the 8 best third-placed teams joining the round of 32. Many readers ran into questions like "how are third-placed teams compared?" and "how are ties broken?" for the first time, so the [guides](football/world-cup/guides) set these rules out as references you can look up.',
+        'Every piece in [match analysis](football/world-cup/analysis) made a clear pick before kick-off, and after the final whistle the top of the article shows the prediction against the actual result automatically. Knockout games are graded with a distinction between 90 minutes and who goes through: most pieces picked the 90-minute result, so a team that only won in extra time or on penalties counts as a partial hit. The hit rate for the whole tournament is on the [track record](record) page.',
+        'Since the tournament ended our football coverage has moved to the [Top 5 Leagues](football/leagues) and the [Champions League](football/champions-league), but these World Cup pieces stay up as a reference for the next edition.',
+      ],
+    },
+    th: {
+      lead: 'ฟุตบอลโลก 2026 จบลงแล้ว ที่นี่คือคลังข้อมูลฉบับเต็ม: บทวิเคราะห์ก่อนเกมและผลการแข่งขันของคู่สำคัญ สายการแข่งขันรอบน็อกเอาต์ ผลรอบแบ่งกลุ่ม และคำอธิบายรูปแบบการแข่งขันกับกติกา',
+      about: [
+        'ฟุตบอลโลก 2026 เป็นครั้งแรกที่ขยายเป็น 48 ทีม รูปแบบการแข่งขันจึงเปลี่ยนตาม: 12 กลุ่ม และทีมอันดับสามที่ดีที่สุด 8 ทีมผ่านเข้ารอบ 32 ทีมด้วย ผู้อ่านหลายคนเพิ่งเจอคำถามอย่าง "อันดับสามเทียบกันอย่างไร" หรือ "คะแนนเท่ากันจัดอันดับอย่างไร" เป็นครั้งแรก ส่วน[ความรู้ฟุตบอล](football/world-cup/guides)จึงรวบรวมกติกาเหล่านี้ไว้ให้ค้นดูได้',
+        'ทุกบทใน[บทวิเคราะห์](football/world-cup/analysis)ระบุคำทายชัดเจนก่อนเกม และหลังจบเกม ส่วนบนของบทความจะแสดงคำทายเทียบกับผลจริงโดยอัตโนมัติ เกมรอบน็อกเอาต์ให้คะแนนโดยแยกผล 90 นาทีกับทีมที่ผ่านเข้ารอบ บทส่วนใหญ่ทายผล 90 นาที ถ้าทีมชนะได้ในช่วงต่อเวลาหรือดวลจุดโทษเท่านั้น จะนับเป็นถูกบางส่วน อัตราทายถูกตลอดทัวร์นาเมนต์อยู่ในหน้า[สถิติผลทำนาย](record)',
+        'หลังจบทัวร์นาเมนต์ เนื้อหาฟุตบอลของเราย้ายไปที่[5 ลีกใหญ่](football/leagues)และ[แชมเปียนส์ลีก](football/champions-league) แต่บทความฟุตบอลโลกเหล่านี้ยังคงอยู่ เพื่อใช้อ้างอิงในครั้งหน้า',
+      ],
+    },
+    bn: {
+      lead: '২০২৬ বিশ্বকাপ শেষ হয়েছে; এখানে আছে নকআউট ব্র্যাকেট, গ্রুপ পর্বের ফলাফল আর নিয়মের ব্যাখ্যা।',
+      about: [
+        '২০২৬ ছিল প্রথম ৪৮ দলের বিশ্বকাপ, আর তার সঙ্গে বদলেছে প্রতিযোগিতার কাঠামো: ১২টি গ্রুপ, আর সেরা ৮টি তৃতীয় স্থানের দলও ৩২ দলের রাউন্ডে ওঠে। দুই দলের পয়েন্ট সমান হলে কীভাবে র‍্যাংকিং ঠিক হয়, তা আমাদের [গাইড](football/world-cup/guides)-এ ধাপে ধাপে ব্যাখ্যা করা আছে।',
+        'টুর্নামেন্ট শেষ হওয়ার পর আমাদের ফুটবল কভারেজ [শীর্ষ ৫ লিগ](football/leagues) ও [চ্যাম্পিয়নস লিগ](football/champions-league)-এ সরে গেছে, তবে বিশ্বকাপের এই পাতাগুলো পরের আসরের রেফারেন্স হিসেবে থাকবে।',
+      ],
+    },
+    tl: {
+      lead: 'Tapos na ang 2026 World Cup; narito ang knockout bracket at ang resulta ng group stage.',
+      about: [
+        'Ang 2026 ang unang World Cup na may 48 koponan, at nagbago ang format kasabay nito: 12 grupo, at sumasali rin sa round of 32 ang 8 pinakamahusay na koponang pumangatlo.',
+        'Mula nang matapos ang torneo, lumipat na ang aming football coverage sa [Top 5 Leagues](football/leagues), pero mananatili ang mga pahinang ito bilang sanggunian para sa susunod na edisyon.',
+      ],
+    },
+  },
+
+  // ─── World Cup analysis ──────────────────────────────────────────────────
+  'football/world-cup/analysis': {
+    'zh-tw': {
+      lead: '世界盃焦點戰的賽前分析：賠率、歷史交手紀錄、兩隊近五場戰績和戰力比較，最後給出明確的選擇與信心指數。',
+      about: [
+        '每篇分析的結構都一樣：先看賠率說明的市場態度，再分別寫兩隊的狀況，接著提出一個這場比賽的觀賽重點，最後給出投注建議。我們會先確認球員確實在這屆的大名單裡，才把他列為威脅，不只依名氣判斷。',
+        '文章頂端的「預測與結果」會在比賽結束後自動更新。評分依照文章寫明的基準：多數文章押的是 90 分鐘勝負，也有少數押的是誰晉級。押 90 分鐘勝負的場次，如果球隊靠延長賽或 PK 才贏，算 ⚠️ 部分命中。',
+        '這些文章的成績已經全部收進[預測戰績](record)頁的世界盃卡片，包括命中、部分命中和落空的場次。請理性投注。',
+      ],
+    },
+    en: {
+      lead: 'Pre-match analysis of the World Cup\'s key games: odds, head-to-head record, each side\'s last five results and a strength comparison, ending in a clear pick and a confidence rating.',
+      about: [
+        'Every piece follows the same structure: first what the odds say about the market\'s view, then each team in turn, then one key thing to watch in the game, and finally the betting call. A player is only named as a threat once we have checked he is actually in this tournament\'s squad, not on reputation alone.',
+        'The "prediction vs result" box at the top of each article updates automatically after the game. Grading follows the basis the article states: most pieces picked the 90-minute result, a few picked who goes through. For a 90-minute pick, a team that only won in extra time or on penalties counts as a ⚠️ partial hit.',
+        'All of these results are included in the World Cup card on the [track record](record) page, hits, partial hits and misses alike. Please bet responsibly.',
+      ],
+    },
+    th: {
+      lead: 'บทวิเคราะห์ก่อนเกมของคู่สำคัญในฟุตบอลโลก: ราคาต่อรอง สถิติการพบกัน ผลห้านัดล่าสุดของสองทีม และการเปรียบเทียบความแข็งแกร่ง ปิดท้ายด้วยคำทายที่ชัดเจนและระดับความมั่นใจ',
+      about: [
+        'ทุกบทใช้โครงสร้างเดียวกัน: เริ่มจากราคาต่อรองบอกอะไรเกี่ยวกับมุมมองของตลาด จากนั้นเขียนถึงแต่ละทีม แล้วชี้จุดที่ต้องจับตาหนึ่งเรื่องในเกมนั้น ก่อนปิดด้วยคำแนะนำการเดิมพัน เราจะระบุผู้เล่นคนใดเป็นภัยคุกคามก็ต่อเมื่อตรวจแล้วว่าเขาอยู่ในทีมชุดทัวร์นาเมนต์นี้จริง ไม่ได้ดูแค่ชื่อเสียง',
+        'กล่อง "คำทายเทียบผลจริง" ส่วนบนของบทความจะอัปเดตอัตโนมัติหลังจบเกม การให้คะแนนยึดตามเกณฑ์ที่บทความระบุ บทส่วนใหญ่ทายผล 90 นาที มีบางบททายว่าทีมใดผ่านเข้ารอบ สำหรับคำทายผล 90 นาที ถ้าทีมชนะได้ในช่วงต่อเวลาหรือดวลจุดโทษเท่านั้น จะนับเป็น ⚠️ ถูกบางส่วน',
+        'ผลของบทความเหล่านี้ทั้งหมดรวมอยู่ในการ์ดฟุตบอลโลกในหน้า[สถิติผลทำนาย](record) ทั้งที่ทายถูก ถูกบางส่วน และพลาด โปรดเดิมพันอย่างมีสติ',
+      ],
+    },
+  },
+
+  // ─── World Cup guides ────────────────────────────────────────────────────
+  'football/world-cup/guides': {
+    'zh-tw': {
+      lead: '48 隊新賽制的晉級規則、小組同分的比較順序、這屆和卡達世界盃相比改了哪些規則與科技，以及延長賽制度、VAR 判罰這類觀賽知識。',
+      about: [
+        '48 隊賽制最容易讓人搞混的是小組第三名：12 個小組的第三名裡有 8 隊能晉級，比較方式和組內排名不同，晉級後會碰到誰也要看是哪幾組的第三名出線。晉級規則那篇把這套規則從頭說明一次，同分的完整比較順序則另外寫成一篇。',
+        '規則變更那篇整理了這屆和上屆卡達世界盃的差異，包括賽制擴大和比賽中使用的科技。另外幾篇回答觀賽時常被問到的問題：黃金進球和白銀進球是什麼、VAR 在什麼情況下會介入，以及那些統計上的「世界盃魔咒」。這些規則下一屆大概還會沿用，所以這些說明在世界盃結束後仍然有參考價值。',
+        '想看規則在實際比賽裡造成什麼影響，可以對照[小組賽事紀錄](football/world-cup/group-stage)和[淘汰賽樹狀圖](football/world-cup/bracket)。',
+      ],
+    },
+    en: {
+      lead: 'How qualification works in the new 48-team format, the order of group tiebreakers, what changed in the rules and technology since Qatar, and match-day knowledge such as extra-time formats and VAR decisions.',
+      about: [
+        'The most confusing part of the 48-team format is the third-placed teams: 8 of the 12 group thirds go through, they are compared differently from teams within a group, and who they meet next depends on which groups\' thirds qualify. The qualification piece walks through these rules from the start, and the full tiebreaker order has a piece of its own.',
+        'The rule-changes piece sets out how this World Cup differs from Qatar, including the larger format and the technology used during games. Other pieces answer questions that come up while watching: what golden and silver goals were, when VAR can step in, and the statistical "World Cup curses". These rules will most likely carry over to the next edition, so the explainers stay useful after the tournament.',
+        'To see how the rules played out in real games, compare them with the [group results](football/world-cup/group-stage) and the [knockout bracket](football/world-cup/bracket).',
+      ],
+    },
+    th: {
+      lead: 'กติกาการผ่านเข้ารอบในรูปแบบใหม่ 48 ทีม ลำดับการตัดสินเมื่อคะแนนเท่ากันในกลุ่ม กติกาและเทคโนโลยีที่เปลี่ยนไปจากกาตาร์ และความรู้ระหว่างดูเกม เช่น ระบบช่วงต่อเวลาและการตัดสินของ VAR',
+      about: [
+        'ส่วนที่สับสนที่สุดของรูปแบบ 48 ทีมคือทีมอันดับสาม: จาก 12 กลุ่ม อันดับสาม 8 ทีมได้ผ่านเข้ารอบ วิธีเทียบต่างจากการจัดอันดับในกลุ่ม และคู่แข่งรอบถัดไปขึ้นอยู่กับว่าอันดับสามของกลุ่มใดผ่านเข้ารอบ บทกติกาการผ่านเข้ารอบอธิบายเรื่องนี้ตั้งแต่ต้น ส่วนลำดับการตัดสินเมื่อคะแนนเท่ากันแยกเป็นอีกบทหนึ่ง',
+        'บทกติกาที่เปลี่ยนไปสรุปความแตกต่างระหว่างฟุตบอลโลกครั้งนี้กับกาตาร์ ทั้งการขยายรูปแบบการแข่งขันและเทคโนโลยีที่ใช้ในเกม อีกหลายบทตอบคำถามที่มักเกิดระหว่างดูเกม เช่น โกลเดนโกลและซิลเวอร์โกลคืออะไร VAR เข้ามาตัดสินได้เมื่อไร และ "คำสาปฟุตบอลโลก" ทางสถิติ กติกาเหล่านี้น่าจะใช้ต่อในครั้งหน้า คำอธิบายจึงยังมีประโยชน์หลังจบทัวร์นาเมนต์',
+        'ดูว่ากติกาส่งผลอย่างไรในเกมจริงได้จาก[ผลรอบแบ่งกลุ่ม](football/world-cup/group-stage)และ[สายการแข่งขัน](football/world-cup/bracket)',
+      ],
+    },
+    bn: {
+      lead: 'বিশ্বকাপের গ্রুপ পর্বে দুই বা তার বেশি দলের পয়েন্ট সমান হলে র‍্যাংকিং কীভাবে ঠিক হয়।',
+      about: [
+        '৪৮ দলের নতুন কাঠামোয় পয়েন্ট সমান হওয়ার ঘটনা আগের চেয়ে বেশি গুরুত্বপূর্ণ, কারণ ১২টি গ্রুপের তৃতীয় স্থানের দলগুলোর মধ্যে ৮টি পরের রাউন্ডে যায়। আমাদের গাইড পয়েন্ট সমান হলে তুলনার পুরো ক্রম ধাপে ধাপে ব্যাখ্যা করে।',
+        'নিয়মগুলো বাস্তব ম্যাচে কী প্রভাব ফেলেছে তা দেখতে [গ্রুপ পর্বের ফলাফল](football/world-cup/group-stage) ও [নকআউট ব্র্যাকেট](football/world-cup/bracket) দেখুন।',
+      ],
+    },
+  },
+
+  // ─── Cricket hub (en / th / bn) ──────────────────────────────────────────
+  cricket: {
+    en: {
+      lead: 'Cricket predictions, post-match verification, series reviews and beginner guides. We cover international cricket: Tests, ODIs and T20 internationals.',
+      about: [
+        'Cricket\'s three formats call for completely different reads. A Test lasts five days and a draw is a common result, so the market has three outcomes, and the key questions are often the weather, whether the pitch changes as the match goes on, and whether either side can actually take all 20 of the opponent\'s wickets. A T20 is only twenty overs a side, short and volatile, and the toss, conditions for the new ball and death-over hitting often decide it.',
+        'Every prediction states a main pick, and after the match it is checked against the ESPNcricinfo scorecard in [cricket verification](cricket/verification). As with the NBA, grading looks only at the main pick.',
+        'If terms like over, wicket and innings are new to you, start with the [cricket guides](cricket/guides); all results are collected on the [track record](record) page.',
+      ],
+    },
+    th: {
+      lead: 'คำทายคริกเก็ตก่อนเกม การตรวจสอบผลหลังเกม สรุปซีรีส์ และคู่มือสำหรับมือใหม่ เราเขียนถึงคริกเก็ตนานาชาติ: เทสต์ วันเดย์ (ODI) และ T20 นานาชาติ',
+      about: [
+        'คริกเก็ตสามรูปแบบต้องอ่านเกมต่างกันโดยสิ้นเชิง เทสต์แมตช์เล่นห้าวัน และผลเสมอเกิดขึ้นบ่อย ตลาดจึงมีสามตัวเลือก คำถามสำคัญมักเป็นเรื่องสภาพอากาศ พิตช์จะเปลี่ยนไปตามเกมหรือไม่ และแต่ละฝ่ายมีความสามารถเก็บวิกเก็ตของคู่แข่งครบ 20 วิกเก็ตจริงหรือเปล่า ส่วน T20 เล่นฝ่ายละแค่ยี่สิบโอเวอร์ สั้นและผันผวน การเสี่ยงเหรียญ สภาพที่เอื้อต่อลูกใหม่ และการตีช่วงโอเวอร์ท้าย ๆ มักเป็นตัวตัดสินเกม',
+        'ทุกคำทายระบุคำทายหลัก และหลังจบเกมจะถูกตรวจกับสกอร์การ์ดของ ESPNcricinfo ใน[ตรวจสอบผลทำนายคริกเก็ต](cricket/verification) เช่นเดียวกับ NBA การให้คะแนนดูเฉพาะคำทายหลัก',
+        'ถ้าเพิ่งรู้จักคำอย่างโอเวอร์ วิกเก็ต และอินนิงส์ เริ่มจาก[ความรู้คริกเก็ต](cricket/guides)ได้ ผลทั้งหมดรวมอยู่ในหน้า[สถิติผลทำนาย](record)',
+      ],
+    },
+    bn: {
+      lead: 'ক্রিকেটের ম্যাচপূর্ব পূর্বাভাস, ম্যাচ-পরবর্তী যাচাই, সিরিজ পর্যালোচনা ও নতুনদের জন্য গাইড। আমরা আন্তর্জাতিক ক্রিকেট নিয়ে লিখি: টেস্ট, ওয়ানডে ও টি-টোয়েন্টি আন্তর্জাতিক।',
+      about: [
+        'ক্রিকেটের তিন ফরম্যাটে বিশ্লেষণের ধরন একেবারে আলাদা। টেস্ট পাঁচ দিনের, আর ড্র খুবই সাধারণ ফল, তাই বাজারে তিনটি বিকল্প থাকে, আর মূল প্রশ্নগুলো প্রায়ই হয় আবহাওয়া, ম্যাচ চলার সঙ্গে পিচ বদলাবে কি না, আর কোনো দল আসলেই প্রতিপক্ষের ২০টি উইকেট নিতে পারবে কি না। টি-টোয়েন্টিতে প্রতি দল মাত্র বিশ ওভার খেলে, ম্যাচ ছোট ও অনিশ্চিত, আর টস, নতুন বলের কন্ডিশন ও ডেথ ওভারের ব্যাটিং প্রায়ই ফল ঠিক করে দেয়।',
+        'প্রতিটি পূর্বাভাসে একটি মূল পূর্বাভাস থাকে, আর ম্যাচের পর [ক্রিকেট যাচাই](cricket/verification)-এ ESPNcricinfo-র স্কোরকার্ডের সঙ্গে মিলিয়ে দেখা হয়। মূল্যায়নে শুধু মূল পূর্বাভাসই গোনা হয়।',
+        'ওভার, উইকেট, ইনিংসের মতো শব্দ নতুন হলে [ক্রিকেট গাইড](cricket/guides) দিয়ে শুরু করুন; সব ফল [পূর্বাভাসের রেকর্ড](record) পাতায় জমা থাকে।',
+      ],
+    },
+  },
+
+  // ─── Cricket predictions (en / th / bn) ──────────────────────────────────
+  'cricket/predictions': {
+    en: {
+      lead: 'Pre-match predictions for international cricket: Tests, series and T20 internationals, each with a clear pick.',
+      about: [
+        'A cricket prediction starts with the format, because the format decides what matters. In a Test it is the pitch: whether day one favours the bowlers or the batters, and whether it starts to turn on days four and five; and the weather, because when time runs short the chance of a draw rises sharply. In a T20 it is who bats first after the toss, how much the new ball does at that ground, and each side\'s scoring in the last few overs.',
+        'The main pick is always stated, such as "draw" or "England to win". Some pieces add a view on individual performances, but grading looks only at the main pick. Odds are the line at the time of writing. Please bet responsibly.',
+      ],
+    },
+    th: {
+      lead: 'คำทายก่อนเกมของคริกเก็ตนานาชาติ: เทสต์ ซีรีส์ และ T20 นานาชาติ ทุกเกมมีคำทายที่ชัดเจน',
+      about: [
+        'การทำนายคริกเก็ตเริ่มจากรูปแบบการแข่งขัน เพราะรูปแบบเป็นตัวกำหนดว่าอะไรสำคัญ ในเทสต์แมตช์คือพิตช์: วันแรกเอื้อโบว์เลอร์หรือคนตี และเริ่มหมุนในวันที่สี่และห้าหรือไม่ รวมถึงสภาพอากาศ เพราะเมื่อเวลาเหลือน้อย โอกาสเสมอจะเพิ่มขึ้นมาก ส่วนใน T20 คือใครได้ตีก่อนหลังเสี่ยงเหรียญ ลูกใหม่มีผลแค่ไหนในสนามนั้น และความสามารถทำแต้มของแต่ละทีมในโอเวอร์ท้าย ๆ',
+        'คำทายหลักระบุไว้เสมอ เช่น "เสมอ" หรือ "อังกฤษชนะ" บางบทมีมุมมองต่อผลงานผู้เล่นรายบุคคลด้วย แต่การให้คะแนนดูเฉพาะคำทายหลัก ราคาต่อรองเป็นราคา ณ วันที่เขียน โปรดเดิมพันอย่างมีสติ',
+      ],
+    },
+    bn: {
+      lead: 'আন্তর্জাতিক ক্রিকেটের ম্যাচপূর্ব পূর্বাভাস: টেস্ট, সিরিজ ও টি-টোয়েন্টি আন্তর্জাতিক, প্রতিটিতে স্পষ্ট সিদ্ধান্ত।',
+      about: [
+        'ক্রিকেট পূর্বাভাস শুরু হয় ফরম্যাট দিয়ে, কারণ ফরম্যাটই ঠিক করে কী গুরুত্বপূর্ণ। টেস্টে গুরুত্বপূর্ণ পিচ: প্রথম দিন বোলারদের নাকি ব্যাটারদের পক্ষে, আর চতুর্থ ও পঞ্চম দিনে বল ঘুরতে শুরু করবে কি না; আর আবহাওয়া, কারণ সময় কমে এলে ড্রয়ের সম্ভাবনা অনেক বেড়ে যায়। টি-টোয়েন্টিতে গুরুত্বপূর্ণ টসের পর কে আগে ব্যাট করে, ওই মাঠে নতুন বল কতটা কাজ করে, আর শেষ কয়েক ওভারে প্রতিটি দলের রান তোলার ক্ষমতা।',
+        'মূল পূর্বাভাস সবসময় লেখা থাকে, যেমন "ড্র" বা "ইংল্যান্ড জিতবে"। কিছু লেখায় খেলোয়াড়দের পারফরম্যান্স নিয়েও মত থাকে, তবে মূল্যায়নে শুধু মূল পূর্বাভাস গোনা হয়। অডস হলো লেখার সময়ের লাইন। দায়িত্বশীলভাবে বাজি ধরুন।',
+      ],
+    },
+  },
+
+  // ─── Cricket verification (en / th / bn) ─────────────────────────────────
+  'cricket/verification': {
+    en: {
+      lead: 'After the match, the pre-match prediction is checked against the scorecard: the reasons that held, the premises that were wrong, and results that came right for the wrong reason.',
+      about: [
+        'Cricket verification looks hard at whether the premise held. If the pre-match read was "neither side can take 20 wickets, so a draw is likely", afterwards we count how many wickets actually fell; if it was "the pitch has flattened out and favours the batters", we go back to the score on the first morning to check whether it really played that way from the start. When the premise was wrong, we say so, even if the result happened to land.',
+        'The figures come from the ESPNcricinfo scorecard and match report. Grading looks only at the main pick, and the results are carried over to the [track record](record) page.',
+      ],
+    },
+    th: {
+      lead: 'หลังจบเกม เราตรวจคำทายก่อนเกมกับสกอร์การ์ด: เหตุผลที่ถูก สมมติฐานที่ผิด และผลที่ถูกแต่ด้วยเหตุผลที่ผิด',
+      about: [
+        'การตรวจสอบคริกเก็ตให้ความสำคัญกับว่าสมมติฐานเป็นจริงหรือไม่ ถ้ามุมมองก่อนเกมคือ "ไม่มีฝ่ายไหนเก็บได้ครบ 20 วิกเก็ต ผลเสมอจึงมีโอกาสสูง" หลังเกมเราจะนับว่ามีวิกเก็ตล้มจริงกี่วิกเก็ต ถ้ามุมมองคือ "พิตช์เรียบขึ้นและเอื้อคนตี" เราจะย้อนไปดูสกอร์เช้าวันแรก เพื่อตรวจว่าพิตช์เป็นแบบนั้นตั้งแต่ต้นจริงหรือไม่ ถ้าสมมติฐานผิด เราจะเขียนไว้ แม้ผลจะบังเอิญถูกก็ตาม',
+        'ตัวเลขยึดตามสกอร์การ์ดและรายงานการแข่งขันของ ESPNcricinfo การให้คะแนนดูเฉพาะคำทายหลัก และผลทั้งหมดรวมไว้ในหน้า[สถิติผลทำนาย](record)',
+      ],
+    },
+    bn: {
+      lead: 'ম্যাচের পর স্কোরকার্ডের সঙ্গে ম্যাচপূর্ব পূর্বাভাস মিলিয়ে দেখা হয়: কোন যুক্তি টিকেছে, কোন ধারণা ভুল ছিল, আর কোন ফল ভুল কারণে মিলেছে।',
+      about: [
+        'ক্রিকেট যাচাইয়ে বিশেষভাবে দেখা হয় মূল ধারণাটি সত্যি হয়েছিল কি না। ম্যাচের আগে যদি বলা হয় "কোনো দলই ২০টি উইকেট নিতে পারবে না, তাই ড্রয়ের সম্ভাবনা বেশি", তাহলে ম্যাচের পর আমরা গুনে দেখি আসলে কতগুলো উইকেট পড়েছে; যদি বলা হয় "পিচ সমতল হয়ে ব্যাটারদের পক্ষে গেছে", তাহলে প্রথম দিনের সকালের স্কোরে ফিরে গিয়ে দেখি পিচ শুরু থেকেই সত্যিই এমন ছিল কি না। ধারণা ভুল হলে আমরা তা লিখি, ফল কাকতালীয়ভাবে মিলে গেলেও।',
+        'পরিসংখ্যান ESPNcricinfo-র স্কোরকার্ড ও ম্যাচ রিপোর্ট থেকে নেওয়া। মূল্যায়নে শুধু মূল পূর্বাভাস গোনা হয়, আর ফলগুলো [পূর্বাভাসের রেকর্ড](record) পাতায় যুক্ত হয়।',
+      ],
+    },
+  },
+
+  // ─── Cricket trends ──────────────────────────────────────────────────────
+  'cricket/trends': {
+    'zh-tw': {
+      lead: '不看單場，看整個系列賽：系列賽戰報、關鍵球員表現，以及兩隊在系列賽中的走向。',
+      about: [
+        '國際板球通常以系列賽進行，兩隊連打兩到五場測試賽，或接連幾場一日賽、T20。單場結果容易受天氣和擲硬幣影響，系列賽才看得出兩隊真正的差距：誰的投手群能在不同場地持續拿下三柱門，誰的打線只在主場有效。',
+        '系列賽戰報會整理每一場的轉折點，以及哪位球員主導了系列賽。這些內容也會成為之後同一對手再次交手時的預測背景。',
+      ],
+    },
+    en: {
+      lead: 'Not single matches but whole series: series reviews, the standout players and how each side\'s series unfolded.',
+      about: [
+        'International cricket is usually played in series, with two sides meeting for two to five Tests in a row or a run of ODIs and T20s. A single match is easily swayed by the weather and the toss; only a series shows the real gap between two teams: whose bowling attack keeps taking wickets on different pitches, and whose batting only works at home.',
+        'Series reviews pick out the turning point of each match and the player who shaped the series. They also become the background for predictions the next time the same two sides meet.',
+      ],
+    },
+    th: {
+      lead: 'ไม่ใช่เกมเดียว แต่ดูทั้งซีรีส์: สรุปซีรีส์ ผู้เล่นที่โดดเด่น และทิศทางของสองทีมตลอดซีรีส์',
+      about: [
+        'คริกเก็ตนานาชาติมักแข่งเป็นซีรีส์ สองทีมเจอกันในเทสต์สองถึงห้านัดติดต่อกัน หรือวันเดย์และ T20 หลายนัด ผลเกมเดียวถูกสภาพอากาศและการเสี่ยงเหรียญเปลี่ยนได้ง่าย ซีรีส์เท่านั้นที่ทำให้เห็นช่องว่างจริงระหว่างสองทีม ว่าชุดโบว์เลอร์ของใครเก็บวิกเก็ตได้ต่อเนื่องในพิตช์ต่างกัน และแนวตีของใครได้ผลเฉพาะในบ้าน',
+        'สรุปซีรีส์จะชี้จุดเปลี่ยนของแต่ละเกม และผู้เล่นที่กำหนดทิศทางของซีรีส์ เนื้อหาเหล่านี้ยังเป็นพื้นฐานของการทำนายเมื่อสองทีมเดิมเจอกันอีกครั้ง',
+      ],
+    },
+    bn: {
+      lead: 'একটি ম্যাচ নয়, পুরো সিরিজ: সিরিজ পর্যালোচনা, সেরা খেলোয়াড় আর পুরো সিরিজে দুই দলের গতিপথ।',
+      about: [
+        'আন্তর্জাতিক ক্রিকেট সাধারণত সিরিজে খেলা হয়; দুই দল পরপর দুই থেকে পাঁচটি টেস্ট খেলে, বা কয়েকটি ওয়ানডে ও টি-টোয়েন্টি। একটি ম্যাচের ফল আবহাওয়া আর টসে সহজেই বদলে যায়; শুধু একটি সিরিজই দুই দলের আসল ব্যবধান দেখায়: কার বোলিং আক্রমণ বিভিন্ন পিচে নিয়মিত উইকেট নেয়, আর কার ব্যাটিং শুধু ঘরের মাঠে কাজ করে।',
+        'সিরিজ পর্যালোচনায় প্রতিটি ম্যাচের মোড় ঘোরানো মুহূর্ত আর সিরিজের নিয়ন্ত্রক খেলোয়াড়কে তুলে ধরা হয়। পরের বার একই দুই দল মুখোমুখি হলে এগুলোই পূর্বাভাসের ভিত্তি হয়।',
+      ],
+    },
+  },
+
+  // ─── Cricket guides ──────────────────────────────────────────────────────
+  'cricket/guides': {
+    'zh-tw': {
+      lead: '板球入門：over、wicket、innings 是什麼，測試賽、一日賽、T20 有什麼不同，以及板球的盤口怎麼看。',
+      about: [
+        '板球對多數人最陌生的地方，是比賽的計算單位。一個 over 是六顆球，一局 innings 在打者出局十人或用完規定的 over 數時結束，測試賽則沒有 over 上限，兩隊各打兩局。規則入門那篇從這些基本單位講起，讓第一次看板球的人也能看懂記分表。',
+        '投注入門那篇說明不同賽制的盤口差異：測試賽有和局選項，限制 over 數的賽制則幾乎不會出現和局；並且整理去哪裡查場地、天氣和球員資料。',
+        '看懂規則後，可以到[板球預測](cricket/predictions)看實際比賽怎麼判斷。',
+      ],
+    },
+    en: {
+      lead: 'Cricket for beginners: what overs, wickets and innings are, how Tests, ODIs and T20s differ, and how to read cricket betting lines.',
+      about: [
+        'What most newcomers find strangest about cricket is how the game is counted. An over is six balls; an innings ends when ten batters are out or the set number of overs is used up; and a Test has no overs limit, with each side batting twice. The rules piece starts from these basic units so that a first-time viewer can read a scorecard.',
+        'The betting basics piece explains how the markets differ by format: Tests have a draw option, while limited-overs formats almost never end in a draw. It also lists where to check pitch, weather and player information.',
+        'Once the rules make sense, [cricket predictions](cricket/predictions) show how real matches are read.',
+      ],
+    },
+    th: {
+      lead: 'คริกเก็ตสำหรับมือใหม่: โอเวอร์ วิกเก็ต และอินนิงส์คืออะไร เทสต์ วันเดย์ และ T20 ต่างกันอย่างไร และวิธีอ่านราคาต่อรองคริกเก็ต',
+      about: [
+        'สิ่งที่มือใหม่ส่วนใหญ่รู้สึกแปลกที่สุดในคริกเก็ตคือหน่วยนับของเกม หนึ่งโอเวอร์คือหกลูก หนึ่งอินนิงส์จบเมื่อคนตีออกครบสิบคน หรือใช้โอเวอร์ครบตามที่กำหนด ส่วนเทสต์แมตช์ไม่มีจำกัดโอเวอร์ และแต่ละทีมได้ตีสองอินนิงส์ บทกติกาเริ่มจากหน่วยพื้นฐานเหล่านี้ เพื่อให้คนที่ดูครั้งแรกอ่านสกอร์การ์ดได้',
+        'บทพื้นฐานการเดิมพันอธิบายว่าตลาดต่างกันอย่างไรในแต่ละรูปแบบ เทสต์มีตัวเลือกเสมอ ส่วนรูปแบบจำกัดโอเวอร์แทบไม่จบด้วยผลเสมอ และรวบรวมแหล่งข้อมูลพิตช์ สภาพอากาศ และผู้เล่นไว้ด้วย',
+        'เมื่อเข้าใจกติกาแล้ว ลองดู[ทำนายผลคริกเก็ต](cricket/predictions) ว่าเกมจริงถูกวิเคราะห์อย่างไร',
+      ],
+    },
+    bn: {
+      lead: 'ক্রিকেট বাজির মৌলিক বিষয়: টেস্ট, ওয়ানডে ও টি-টোয়েন্টির পার্থক্য, আসল অডস দেখতে কেমন, আর তথ্য কোথায় দেখবেন।',
+      about: [
+        'ফরম্যাট অনুযায়ী বাজার আলাদা: টেস্টে ড্রয়ের বিকল্প থাকে, কিন্তু সীমিত ওভারের ফরম্যাটে ড্র প্রায় হয়ই না। তাই একই দলের ম্যাচেও ফরম্যাট বদলালে বিশ্লেষণের প্রশ্নগুলো বদলে যায়।',
+        'গাইডটি পিচ, আবহাওয়া ও খেলোয়াড়দের তথ্য কোথায় দেখতে হয় তাও তালিকা করে। মৌলিক বিষয় বোঝার পর [ক্রিকেট পূর্বাভাস](cricket/predictions)-এ দেখুন বাস্তব ম্যাচ কীভাবে বিশ্লেষণ করা হয়।',
+      ],
+    },
+  },
+
+  // ─── Strategy (zh-tw / en / th) ──────────────────────────────────────────
+  strategy: {
+    'zh-tw': {
+      lead: '和運動項目無關的基本功：賠率代表的機率、莊家抽水、期望值，以及為什麼資金控管比選對一場比賽更重要。',
+      about: [
+        '我們每一篇預測都會提到賠率透露的市場態度，這背後的數學就在這裡。賠率可以換算成隱含機率，所有結果的機率加起來超過 100% 的部分就是莊家抽水；判斷一個投注值不值得，看的是期望值，而不是贏的機率高不高。',
+        '這一區也說明為什麼我們不建議照用凱利公式，以及最常見的幾個誤區。文章用站上真實的盤口示範計算，讀完可以自己算一次看看。',
+        '請理性投注。如果你覺得投注已經影響到生活，請參考[負責任博彩](responsible-gambling)頁。',
+      ],
+    },
+    en: {
+      lead: 'The fundamentals that apply to every sport: what odds say about probability, the bookmaker\'s margin, expected value, and why bankroll management matters more than picking any one game right.',
+      about: [
+        'Every one of our predictions mentions what the odds say about the market\'s view, and the maths behind that lives here. Odds convert into an implied probability, and the amount by which all the outcomes add up to more than 100% is the bookmaker\'s margin. Whether a bet is worth making depends on its expected value, not on how likely it is to win.',
+        'This section also explains why we don\'t recommend using the Kelly criterion as is, and covers the most common mistakes. The piece works through the calculations with real lines from the site, so you can try them yourself afterwards.',
+        'Please bet responsibly. If you feel betting is affecting your life, see our [responsible gambling](responsible-gambling) page.',
+      ],
+    },
+    th: {
+      lead: 'พื้นฐานที่ใช้ได้กับทุกกีฬา: ราคาต่อรองบอกความน่าจะเป็นอย่างไร ค่าน้ำของเจ้ามือ ค่าคาดหวัง และทำไมการบริหารเงินสำคัญกว่าการทายถูกเกมใดเกมหนึ่ง',
+      about: [
+        'ทุกบทวิเคราะห์ของเราพูดถึงสิ่งที่ราคาต่อรองบอกเกี่ยวกับมุมมองของตลาด และคณิตศาสตร์เบื้องหลังอยู่ที่นี่ ราคาต่อรองแปลงเป็นความน่าจะเป็นแฝงได้ ส่วนที่ความน่าจะเป็นของทุกผลรวมกันเกิน 100% คือค่าน้ำของเจ้ามือ การเดิมพันหนึ่งครั้งคุ้มหรือไม่ขึ้นอยู่กับค่าคาดหวัง ไม่ใช่โอกาสชนะสูงหรือต่ำ',
+        'หมวดนี้ยังอธิบายว่าทำไมเราไม่แนะนำให้ใช้สูตรเคลลี่ตรง ๆ และรวมความเข้าใจผิดที่พบบ่อยที่สุดไว้ด้วย บทความคำนวณให้ดูด้วยราคาจริงจากเว็บไซต์ อ่านจบแล้วลองคำนวณเองได้',
+        'โปรดเดิมพันอย่างมีสติ ถ้ารู้สึกว่าการเดิมพันเริ่มกระทบชีวิต ดูหน้า[การพนันอย่างรับผิดชอบ](responsible-gambling)ของเรา',
+      ],
+    },
+  },
 };
 
 export function sectionIntro(section: string, lang: string): SectionIntro | undefined {

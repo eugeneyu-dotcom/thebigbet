@@ -7,6 +7,8 @@ import BaseHead from '../../../../../components/BaseHead.astro';
 import { languages, useTranslations } from '../../../../../i18n/ui';
 import GoogleAnalytics from '../../../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../../../components/GoogleAdsense.astro';
+import SectionAbout from '../../../../../components/SectionAbout.astro';
+import { sectionIntro } from '../../../../../data/sectionIntros';
 
 export async function getStaticPaths() {
   // Only locales where this list has articles (see utils/siteRoutes.ts).
@@ -33,7 +35,7 @@ const sorted = allEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDa
       <div class="mb-10">
         <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{t('guides.tag')}</p>
         <h1 class="text-3xl font-black text-white">{t('guides.title')}</h1>
-        <p class="text-slate-400 mt-2 text-sm leading-relaxed">{t('guides.description')}</p>
+        <p class="text-slate-400 mt-2 text-sm leading-relaxed">{sectionIntro('football/world-cup/guides', lang as string)?.lead ?? t('guides.description')}</p>
       </div>
 
       {sorted.length === 0 ? (
@@ -71,6 +73,7 @@ const sorted = allEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDa
           })}
         </ul>
       )}
+      <SectionAbout lang={lang as string} section="football/world-cup/guides" />
     </main>
     <Footer />
   </body>

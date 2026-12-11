@@ -7,6 +7,8 @@ import GoogleAnalytics from '../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../components/GoogleAdsense.astro';
 import { languages } from '../../../i18n/ui';
 import { hubLangs } from '../../../utils/siteRoutes';
+import SectionAbout from '../../../components/SectionAbout.astro';
+import { sectionIntro } from '../../../data/sectionIntros';
 import fs from 'fs';
 import path from 'path';
 
@@ -73,6 +75,7 @@ const noAnalysis = isZhTw ? '目前尚無板球分析文章。' : isTh ? 'ยั
       <div class="mb-8">
         <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{isZhTw ? '板球' : isTh ? 'คริกเก็ต' : isBn ? 'ক্রিকেট' : isTl ? 'Cricket' : 'Cricket'}</p>
         <h1 class="text-3xl font-black text-white">{isZhTw ? '板球' : isTh ? 'คริกเก็ต' : isBn ? 'ক্রিকেট' : isTl ? 'Cricket' : 'Cricket'}</h1>
+        {sectionIntro('cricket', lang as string)?.lead && <p class="text-slate-400 mt-2 text-sm leading-relaxed">{sectionIntro('cricket', lang as string)?.lead}</p>}
       </div>
 
       <!-- Odds -->
@@ -177,6 +180,7 @@ const noAnalysis = isZhTw ? '目前尚無板球分析文章。' : isTh ? 'ยั
         )}
       </section>
 
+      <SectionAbout lang={lang as string} section="cricket" />
     </main>
     <Footer />
   </body>

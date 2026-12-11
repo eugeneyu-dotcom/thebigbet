@@ -5,6 +5,8 @@ import BaseHead from './BaseHead.astro';
 import GoogleAnalytics from './GoogleAnalytics.astro';
 import GoogleAdsense from './GoogleAdsense.astro';
 import { useTeamTranslations } from '../i18n/ui';
+import SectionAbout from './SectionAbout.astro';
+import { sectionIntro } from '../data/sectionIntros';
 
 interface Props {
   lang: string;
@@ -15,10 +17,13 @@ interface Props {
   tag: string;
   heading: string;
   intro: string;
+  // Key in src/data/sectionIntros.ts: its lead replaces `intro`, its about block goes under the list.
+  section?: string;
   emptyText: string;
 }
 
-const { lang, entries, basePath, metaTitle, metaDescription, tag, heading, intro, emptyText } = Astro.props;
+const { lang, entries, basePath, metaTitle, metaDescription, tag, heading, intro, emptyText, section } = Astro.props;
+const lead = (section && sectionIntro(section, lang)?.lead) || intro;
 const tTeam = useTeamTranslations(lang as any);
 const isZhTw = lang === 'zh-tw';
 const isTh = lang === 'th';
@@ -41,7 +46,7 @@ const sorted = [...entries].sort((a, b) => b.data.pubDate.getTime() - a.data.pub
       <div class="mb-10">
         <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{tag}</p>
         <h1 class="text-3xl font-black text-white">{heading}</h1>
-        <p class="text-slate-400 mt-2 text-sm leading-relaxed">{intro}</p>
+        <p class="text-slate-400 mt-2 text-sm leading-relaxed">{lead}</p>
       </div>
 
       {sorted.length === 0 ? (
@@ -95,6 +100,7 @@ const sorted = [...entries].sort((a, b) => b.data.pubDate.getTime() - a.data.pub
           })}
         </ul>
       )}
+      {section && <SectionAbout lang={lang} section={section} />}
     </main>
     <Footer />
   </body>

@@ -6,6 +6,8 @@ import GoogleAnalytics from '../../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../../components/GoogleAdsense.astro';
 import { languages } from '../../../../i18n/ui';
 import { existingLinks } from '../../../../utils/siteRoutes';
+import SectionAbout from '../../../../components/SectionAbout.astro';
+import { sectionIntro } from '../../../../data/sectionIntros';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -35,7 +37,7 @@ const cards = await existingLinks(lang as string, allCards);
 
 <html lang={lang}>
   <head>
-    <BaseHead title={`${title} | The Big Bet`} description={subtitle} lang={lang} />
+    <BaseHead title={`${title} | The Big Bet`} description={sectionIntro('football/world-cup', lang as string)?.lead ?? subtitle} lang={lang} />
     <GoogleAnalytics />
     <GoogleAdsense />
   </head>
@@ -45,7 +47,7 @@ const cards = await existingLinks(lang as string, allCards);
       <div class="mb-10">
         <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{isZhTw ? '足球' : isTh ? 'ฟุตบอล' : isBn ? 'ফুটবল' : isTl ? 'Football' : 'Football'}</p>
         <h1 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 italic uppercase tracking-tighter">{title}</h1>
-        <p class="text-slate-400 mt-3 text-sm leading-relaxed max-w-2xl">{subtitle}</p>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed max-w-2xl">{sectionIntro('football/world-cup', lang as string)?.lead ?? subtitle}</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -61,6 +63,7 @@ const cards = await existingLinks(lang as string, allCards);
           </a>
         ))}
       </div>
+      <SectionAbout lang={lang as string} section="football/world-cup" />
     </main>
     <Footer />
   </body>

@@ -30,10 +30,10 @@ const infoLinks = [
         </span>
         <p class="text-slate-400 text-sm mt-2 max-w-sm leading-relaxed">
           {isZhTw
-            ? '運動賽事分析與博弈資訊平台，整合即時賠率、官方戰績與 AI 戰力評估。'
+            ? '足球與 NBA 的賽前分析、預測與賽後驗證，每一場預測的成績都公開記錄。'
             : isTh
-              ? 'แพลตฟอร์มวิเคราะห์กีฬาและข้อมูลเดิมพัน พร้อมอัตราต่อรองสด สถิติทีม และการประเมิน AI'
-              : isBn ? 'লাইভ অডস, অফিশিয়াল পয়েন্ট তালিকা ও এআই-চালিত দলের শক্তি বিশ্লেষণ সহ স্পোর্টস বিশ্লেষণ ও বেটিং তথ্যের প্ল্যাটফর্ম।' : isTl ? 'Platapormang may pagsusuri sa sports at impormasyon sa pagtaya, kasama ang live odds, opisyal na standings, at pagsusuri ng lakas ng koponan gamit ang AI.' : 'Sports analysis and betting info platform with live odds, official standings, and AI-powered team strength analysis.'}
+              ? 'บทวิเคราะห์ก่อนเกม คำทาย และการตรวจสอบผลหลังเกม ของฟุตบอล NBA และคริกเก็ต พร้อมบันทึกผลทุกคำทายอย่างเปิดเผย'
+              : isBn ? 'ফুটবল ও ক্রিকেটের ম্যাচপূর্ব বিশ্লেষণ, পূর্বাভাস ও ম্যাচ-পরবর্তী যাচাই, প্রতিটি পূর্বাভাসের ফল প্রকাশ্যে রেকর্ড করা।' : isTl ? 'Pagsusuri bago ang laro, mga hula at beripikasyon pagkatapos ng laro para sa football at NBA, na may pampublikong rekord ng bawat hula.' : 'Pre-match analysis, predictions and post-match verification for football, the NBA and cricket, with every pick\'s result on public record.'}
         </p>
       </div>
 
@@ -95,31 +95,31 @@ const infoLinks = [
 
       {isZhTw ? (
         <Fragment>
-          <p>本網站僅提供資訊性的運彩數據分析與 AI 輔助戰力評估報告，所有分析內容均為參考用途，<strong class="text-slate-100">不構成任何投注建議、邀約或擔保</strong>。</p>
+          <p>本網站僅提供資訊性的賽事分析與預測內容，所有分析內容均為參考用途，<strong class="text-slate-100">不構成任何投注建議、邀約或擔保</strong>。</p>
           <p>本站<strong class="text-slate-100">不提供任何博彩下注服務</strong>，亦不接受任何賭注或金融交易。如需進行投注，請自行透過當地合法授權之博彩平台操作，並請事先確認您所在地區的相關法規允許博彩活動。</p>
           <p class="text-amber-400 font-medium">博彩有風險，請量力而為。未滿 18 歲（或當地法定年齡）者不得參與任何博彩活動。若您或身邊的人有博彩成癮問題，請聯繫當地相關輔導機構尋求協助。</p>
         </Fragment>
       ) : isTh ? (
         <Fragment>
-          <p>เว็บไซต์นี้ให้ข้อมูลวิเคราะห์กีฬาและการประเมินความแข็งแกร่งของทีมด้วย AI เพื่อใช้อ้างอิงเท่านั้น เนื้อหาทั้งหมด<strong class="text-slate-100">ไม่ถือเป็นคำแนะนำในการพนัน การชักชวน หรือการรับประกันผลลัพธ์ใดๆ</strong></p>
+          <p>เว็บไซต์นี้ให้บทวิเคราะห์และคำทายผลการแข่งขันกีฬาเพื่อใช้อ้างอิงเท่านั้น เนื้อหาทั้งหมด<strong class="text-slate-100">ไม่ถือเป็นคำแนะนำในการพนัน การชักชวน หรือการรับประกันผลลัพธ์ใดๆ</strong></p>
           <p>เว็บไซต์นี้<strong class="text-slate-100">ไม่ให้บริการรับแทงหรือพนันใดๆ</strong> และไม่รับเงินเดิมพันหรือธุรกรรมทางการเงิน โปรดใช้ผู้ให้บริการพนันที่ได้รับใบอนุญาตและอยู่ภายใต้การกำกับดูแลในพื้นที่ของคุณ</p>
           <p class="text-amber-400 font-medium">การพนันมีความเสี่ยง โปรดพนันอย่างมีความรับผิดชอบ ผู้ที่ยังไม่บรรลุนิติภาวะตามกฎหมายห้ามมีส่วนร่วมในกิจกรรมการพนัน หากคุณมีปัญหาการติดการพนัน โปรดติดต่อหน่วยงานให้ความช่วยเหลือในพื้นที่</p>
         </Fragment>
       ) : isBn ? (
         <Fragment>
-          <p>এই ওয়েবসাইট শুধুমাত্র তথ্যমূলক স্পোর্টস বিশ্লেষণ এবং এআই-সহায়তায় দলের শক্তির মূল্যায়ন প্রদান করে, যা কেবল রেফারেন্সের জন্য। সমস্ত বিষয়বস্তু <strong class="text-slate-100">কোনো বেটিং পরামর্শ, প্ররোচনা বা কোনো ফলাফলের নিশ্চয়তা নয়</strong>।</p>
+          <p>এই ওয়েবসাইট শুধুমাত্র তথ্যমূলক খেলার বিশ্লেষণ ও পূর্বাভাস প্রদান করে, যা কেবল রেফারেন্সের জন্য। সমস্ত বিষয়বস্তু <strong class="text-slate-100">কোনো বেটিং পরামর্শ, প্ররোচনা বা কোনো ফলাফলের নিশ্চয়তা নয়</strong>।</p>
           <p>এই সাইট <strong class="text-slate-100">কোনো বেটিং বা জুয়ার সেবা প্রদান করে না</strong> এবং কোনো বাজি বা আর্থিক লেনদেন গ্রহণ করে না। অনুগ্রহ করে আপনার এলাকায় বৈধ লাইসেন্সপ্রাপ্ত ও নিয়ন্ত্রিত অপারেটর ব্যবহার করুন।</p>
           <p class="text-amber-400 font-medium">জুয়ায় ঝুঁকি আছে। অনুগ্রহ করে দায়িত্বশীলভাবে খেলুন। আইনি বয়সসীমার নিচে থাকা ব্যক্তিরা কোনো বেটিং কার্যক্রমে অংশ নিতে পারবেন না। জুয়ার আসক্তি থাকলে স্থানীয় সহায়তা সংস্থার সাহায্য নিন।</p>
         </Fragment>
       ) : isTl ? (
         <Fragment>
-          <p>Nagbibigay lamang ang website na ito ng impormasyong pang-sports analytics at pagtatasa ng lakas ng koponan na tinulungan ng AI, para sa sanggunian lamang. Ang lahat ng nilalaman ay <strong class="text-slate-100">hindi payo sa pagtaya, pag-aanyaya, o garantiya ng anumang resulta</strong>.</p>
+          <p>Nagbibigay lamang ang website na ito ng impormasyong pagsusuri at hula sa sports, para sa sanggunian lamang. Ang lahat ng nilalaman ay <strong class="text-slate-100">hindi payo sa pagtaya, pag-aanyaya, o garantiya ng anumang resulta</strong>.</p>
           <p>Ang site na ito <strong class="text-slate-100">ay hindi nag-aalok ng anumang serbisyo sa pagtaya o pagsusugal</strong> at hindi tumatanggap ng taya o transaksyong pinansyal. Gumamit lamang ng mga operator na may lisensya at kinokontrol sa inyong hurisdiksyon.</p>
           <p class="text-amber-400 font-medium">May kaakibat na panganib ang pagsusugal. Maglaro nang responsable. Ipinagbabawal sa mga wala pa sa legal na edad na makilahok sa anumang pagtaya. Kung may problema ka sa pagsusugal, humingi ng tulong sa mga lokal na organisasyong sumusuporta.</p>
         </Fragment>
       ) : (
         <Fragment>
-          <p>This website provides informational sports analytics and AI-assisted team strength assessments for reference purposes only. All content <strong class="text-slate-100">does not constitute betting advice, solicitation, or guarantee of any outcome</strong>.</p>
+          <p>This website provides informational sports analysis and predictions for reference purposes only. All content <strong class="text-slate-100">does not constitute betting advice, solicitation, or guarantee of any outcome</strong>.</p>
           <p>This site <strong class="text-slate-100">does not offer any betting or wagering services</strong> and does not accept bets or financial transactions. Please use licensed and regulated betting operators in your jurisdiction.</p>
           <p class="text-amber-400 font-medium">Gambling involves risk. Please gamble responsibly. Individuals under the legal gambling age must not engage in any betting activities. If you have a gambling problem, please seek help from local support services.</p>
         </Fragment>
