@@ -1,0 +1,50 @@
+---
+// "About this section" block under a hub / list page's article list.
+// Copy lives in src/data/sectionIntros.ts; [label](path) links become links
+// only when /{lang}/{path}/ exists in this build, otherwise plain text.
+import { sectionIntro } from '../data/sectionIntros';
+import { pathExists } from '../utils/siteRoutes';
+
+interface Props { lang: string; section: string; class?: string }
+const { lang, section, class: extra = '' } = Astro.props;
+
+const intro = sectionIntro(section, lang);
+const HEADING: Record<string, string> = {
+  'zh-tw': '關於這個分類',
+  en: 'About this section',
+  th: 'เกี่ยวกับหมวดนี้',
+  bn: 'এই বিভাগ সম্পর্কে',
+  tl: 'Tungkol sa seksyong ito',
+};
+
+type Part = { text: string; href?: string };
+async function parse(p: string): Promise<Part[]> {
+  const parts: Part[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  for (let m; (m = re.exec(p)); ) {
+    if (m.index > last) parts.push({ text: p.slice(last, m.index) });
+    const path = m[2].replace(/^\/+|\/+$/g, '');
+    parts.push({ text: m[1], href: (await pathExists(lang, path)) ? `/${lang}/${path}/` : undefined });
+    last = re.lastIndex;
+  }
+  if (last < p.length) parts.push({ text: p.slice(last) });
+  return parts;
+}
+const paragraphs = intro ? await Promise.all(intro.about.map(parse)) : [];
+---
+
+{paragraphs.length > 0 && (
+  <section class={`mt-14 border-t border-[#3c352c] pt-8 ${extra}`}>
+    <h2 class="text-lg font-black text-white mb-4">{HEADING[lang] ?? HEADING.en}</h2>
+    <div class="space-y-4 text-sm leading-relaxed text-slate-400">
+      {paragraphs.map((parts) => (
+        <p>
+          {parts.map((part) => part.href
+            ? <a href={part.href} class="text-amber-300 hover:text-amber-200 underline underline-offset-2">{part.text}</a>
+            : part.text)}
+        </p>
+      ))}
+    </div>
+  </section>
+)}

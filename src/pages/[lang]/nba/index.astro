@@ -6,6 +6,7 @@ import BaseHead from '../../../components/BaseHead.astro';
 import GoogleAnalytics from '../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../components/GoogleAdsense.astro';
 import NbaGameCards from '../../../components/NbaGameCards.astro';
+import SectionAbout from '../../../components/SectionAbout.astro';
 import { languages } from '../../../i18n/ui';
 
 export function getStaticPaths() {
@@ -119,6 +120,7 @@ const emptyText = isZhTw ? '目前尚無 NBA 文章，敬請期待。' : isTh ? 
         </div>
       )}
 
+      <SectionAbout lang={lang as string} section="nba" />
     </main>
     <Footer />
   </body>
