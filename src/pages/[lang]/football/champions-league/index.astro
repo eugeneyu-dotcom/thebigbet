@@ -7,6 +7,8 @@ import BaseHead from '../../../../components/BaseHead.astro';
 import GoogleAnalytics from '../../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../../components/GoogleAdsense.astro';
 import TeamIcon from '../../../../components/TeamIcon.astro';
+import SectionAbout from '../../../../components/SectionAbout.astro';
+import { sectionIntro } from '../../../../data/sectionIntros';
 import { languages, useTeamTranslations } from '../../../../i18n/ui';
 import fs from 'fs';
 import path from 'path';
@@ -83,6 +85,7 @@ const hasListPage = await pathExists(lang as string, 'football/champions-league/
       <div class="mb-8">
         <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{isZhTw ? '足球' : isTh ? 'ฟุตบอล' : isBn ? 'ফুটবল' : isTl ? 'Football' : 'Football'}</p>
         <h1 class="text-3xl font-black text-white">{title}</h1>
+        {sectionIntro('football/champions-league', lang as string)?.lead && <p class="text-slate-400 mt-2 text-sm leading-relaxed">{sectionIntro('football/champions-league', lang as string)?.lead}</p>}
       </div>
 
       <!-- Odds -->
@@ -157,6 +160,7 @@ const hasListPage = await pathExists(lang as string, 'football/champions-league/
         )}
       </section>
 
+      <SectionAbout lang={lang as string} section="football/champions-league" />
     </main>
     <Footer />
   </body>

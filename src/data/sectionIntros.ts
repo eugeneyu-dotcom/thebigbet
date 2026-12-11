@@ -206,6 +206,346 @@ export const SECTION_INTROS: Record<string, Partial<Record<Lang, SectionIntro>>>
       ],
     },
   },
+  // ─── Football hub ────────────────────────────────────────────────────────
+  football: {
+    'zh-tw': {
+      lead: '足球分成三個區：五大聯賽、歐冠，以及已經結束的 2026 世界盃。每個區都有賽前預測、賽後驗證和賽事知識。',
+      about: [
+        '我們的足球內容以十支球隊為中心：英超六強（Arsenal、Manchester City、Manchester United、Tottenham、Chelsea、Liverpool），加上 Barcelona、Real Madrid、Bayern Munich、PSG。英超的預測一輪寫六強的比賽；這十隊在歐冠出賽時，[歐冠](football/champions-league)也會寫。',
+        '西甲、德甲、法甲的國內聯賽，我們通常不寫單場預測，因為這幾個聯賽的強弱差距大，豪門對中下游球隊的比賽，分析價值不高。例外是兩強直接對決，例如西班牙國家德比。',
+        '每一篇預測都有可以核對的結論，比賽結束後會在[五大聯賽預測驗證](football/leagues/verification)和[歐冠預測驗證](football/champions-league/verification)逐場檢討，所有成績彙整在[預測戰績](record)頁。世界盃的分析與規則說明保留在[2026 世界盃](football/world-cup)區，作為存檔。',
+      ],
+    },
+    en: {
+      lead: 'Football is split into three areas: the Top 5 Leagues, the Champions League and the finished 2026 World Cup. Each has pre-match predictions, post-match verification and guides.',
+      about: [
+        'Our football coverage centres on ten clubs: the Premier League big six (Arsenal, Manchester City, Manchester United, Tottenham, Chelsea, Liverpool) plus Barcelona, Real Madrid, Bayern Munich and PSG. Each Premier League round gets a prediction guide covering the big six\'s games, and when these ten play in Europe, the [Champions League](football/champions-league) section covers them too.',
+        'We usually don\'t write single-match predictions for domestic La Liga, Bundesliga or Ligue 1 games. The gap between the top clubs and the rest is wide enough in those leagues that a giant against a mid-table side has little to analyse. The exception is a direct meeting of the top two, such as El Clásico.',
+        'Every prediction ends in a conclusion that can be checked. After the games, each pick is reviewed in [Top 5 Leagues verification](football/leagues/verification) and [Champions League verification](football/champions-league/verification), and all results are collected on the [track record](record) page. The World Cup analysis and rules explainers stay in the [2026 World Cup](football/world-cup) area as an archive.',
+      ],
+    },
+    th: {
+      lead: 'ฟุตบอลแบ่งเป็นสามส่วน: 5 ลีกใหญ่ แชมเปียนส์ลีก และฟุตบอลโลก 2026 ที่จบไปแล้ว ทุกส่วนมีบทวิเคราะห์ก่อนเกม บทตรวจสอบผลหลังเกม และบทความความรู้',
+      about: [
+        'เนื้อหาฟุตบอลของเราเน้นสิบสโมสร: บิ๊กซิกซ์พรีเมียร์ลีก (Arsenal, Manchester City, Manchester United, Tottenham, Chelsea, Liverpool) บวก Barcelona, Real Madrid, Bayern Munich และ PSG พรีเมียร์ลีกแต่ละนัดมีไกด์ทำนายผลเกมของบิ๊กซิกซ์ และเมื่อสิบทีมนี้ลงเล่นในยุโรป ส่วน[แชมเปียนส์ลีก](football/champions-league)ก็จะเขียนถึงด้วย',
+        'เรามักไม่เขียนบททำนายรายเกมสำหรับลีกในประเทศของลาลีกา บุนเดสลีกา และลีกเอิง เพราะช่องว่างระหว่างทีมหัวตารางกับทีมอื่นในลีกเหล่านี้กว้างมาก เกมระหว่างทีมยักษ์กับทีมกลางตารางจึงมีเรื่องให้วิเคราะห์ไม่มาก ข้อยกเว้นคือเกมที่สองทีมหัวตารางเจอกันเอง เช่น เอล กลาซิโก',
+        'ทุกบทวิเคราะห์มีข้อสรุปที่ตรวจสอบได้ หลังจบเกม เราทบทวนทีละเกมใน[ตรวจสอบผลทำนาย 5 ลีกใหญ่](football/leagues/verification) และ[ตรวจสอบผลทำนายแชมเปียนส์ลีก](football/champions-league/verification) และรวมผลทั้งหมดไว้ในหน้า[สถิติผลทำนาย](record) ส่วนบทวิเคราะห์และคู่มือกติกาฟุตบอลโลกยังเก็บไว้ในส่วน[ฟุตบอลโลก 2026](football/world-cup)เป็นคลังข้อมูล',
+      ],
+    },
+    bn: {
+      lead: 'ফুটবল তিন ভাগে ভাগ করা: শীর্ষ ৫ লিগ, চ্যাম্পিয়নস লিগ এবং শেষ হয়ে যাওয়া ২০২৬ বিশ্বকাপ। প্রতিটি ভাগে আছে ম্যাচপূর্ব পূর্বাভাস, ম্যাচ-পরবর্তী যাচাই ও গাইড।',
+      about: [
+        'আমাদের ফুটবল কভারেজ দশটি ক্লাবকে ঘিরে: প্রিমিয়ার লিগের বিগ সিক্স (Arsenal, Manchester City, Manchester United, Tottenham, Chelsea, Liverpool), সঙ্গে Barcelona, Real Madrid, Bayern Munich ও PSG। প্রিমিয়ার লিগের প্রতি রাউন্ডে বিগ সিক্সের ম্যাচ নিয়ে একটি পূর্বাভাস গাইড থাকে, আর এই দশ দল ইউরোপে খেললে [চ্যাম্পিয়নস লিগ](football/champions-league) বিভাগেও লেখা হয়।',
+        'লা লিগা, বুন্দেসলিগা ও লিগ ১-এর ঘরোয়া ম্যাচ নিয়ে আমরা সাধারণত আলাদা পূর্বাভাস লিখি না। এই লিগগুলোতে শীর্ষ দলগুলোর সঙ্গে বাকিদের ব্যবধান এত বড় যে মাঝারি দলের বিপক্ষে বড় দলের ম্যাচে বিশ্লেষণের তেমন কিছু থাকে না। ব্যতিক্রম হলো শীর্ষ দুই দলের সরাসরি লড়াই, যেমন এল ক্লাসিকো।',
+        'প্রতিটি পূর্বাভাসের শেষে এমন সিদ্ধান্ত থাকে যা যাচাই করা যায়। ম্যাচের পর [শীর্ষ ৫ লিগ যাচাই](football/leagues/verification) ও [চ্যাম্পিয়নস লিগ যাচাই](football/champions-league/verification)-এ প্রতিটি পূর্বাভাস পর্যালোচনা করা হয়, আর সব ফল [পূর্বাভাসের রেকর্ড](record) পাতায় জমা থাকে। বিশ্বকাপের নিয়ম-ব্যাখ্যা [২০২৬ বিশ্বকাপ](football/world-cup) অংশে সংরক্ষিত আছে।',
+      ],
+    },
+    tl: {
+      lead: 'Hinati ang football sa tatlong bahagi: ang Top 5 Leagues, ang Champions League at ang tapos nang 2026 World Cup.',
+      about: [
+        'Nakasentro ang aming football coverage sa sampung club: ang big six ng Premier League (Arsenal, Manchester City, Manchester United, Tottenham, Chelsea, Liverpool), kasama ang Barcelona, Real Madrid, Bayern Munich at PSG.',
+        'Kadalasan ay hindi kami sumusulat ng hula para sa iisang laro sa domestic na La Liga, Bundesliga o Ligue 1. Napakalaki ng agwat ng mga nangungunang club sa iba sa mga ligang iyon, kaya kakaunti ang masusuri sa laban ng isang higante kontra sa isang mid-table na koponan. Ang eksepsiyon ay ang direktang tapatan ng dalawang nangunguna, gaya ng El Clásico.',
+        'Lahat ng aming hula ay may konklusyong masusuri, at nakatala ang mga resulta sa pahinang [track record](record).',
+      ],
+    },
+  },
+
+  // ─── Top 5 Leagues hub ───────────────────────────────────────────────────
+  'football/leagues': {
+    'zh-tw': {
+      lead: '上方是五大聯賽近期賽程與賠率，每天更新賽程；寫過預測的比賽會附上「完整預測指導」連結。下方是最新的預測與分析文章。',
+      about: [
+        '五大聯賽區的重心是英超。每一輪我們會挑出六強的比賽寫一篇預測指導，賽後再寫一篇驗證；另外還有季前總覽、轉會窗盤點和單隊戰術分析。',
+        '這裡的賠率是我們第一次抓到這場比賽時的盤口，之後不會覆蓋，比較接近開盤時市場的看法。開賽前的賠率可能已經移動，文章裡的賠率則是發文前重新抓取的數字，兩者不一定相同。',
+        '想從頭了解各聯賽的差異，可以先看[五大聯賽賽事知識](football/leagues/guides)裡的風格解析；想看整季的走向，請到[五大聯賽趨勢分析](football/leagues/trends)。',
+      ],
+    },
+    en: {
+      lead: 'Above: upcoming Top 5 Leagues fixtures and odds, with new fixtures added daily; games we have written up link to the full prediction guide. Below: the latest predictions and analysis.',
+      about: [
+        'The Premier League is the centre of this section. Every round we write a prediction guide on the big six\'s games and a verification piece afterwards, alongside pre-season overviews, transfer-window round-ups and single-team tactical analysis.',
+        'The odds shown here are the line we first recorded for each fixture and are not overwritten later, so they are closer to the market\'s opening view. The odds may have moved by kick-off, and the odds in our articles are re-fetched just before publishing, so the two don\'t always match.',
+        'To start with how the leagues differ, see the style breakdown in [Top 5 Leagues guides](football/leagues/guides); for how the season is shaping up, see [Top 5 Leagues trends](football/leagues/trends).',
+      ],
+    },
+    th: {
+      lead: 'ด้านบนคือโปรแกรมและราคาต่อรอง 5 ลีกใหญ่ เพิ่มโปรแกรมใหม่ทุกวัน เกมที่เรามีบทวิเคราะห์จะมีลิงก์ไปยังไกด์ทำนายผลฉบับเต็ม ด้านล่างคือบททำนายและบทวิเคราะห์ล่าสุด',
+      about: [
+        'ศูนย์กลางของส่วนนี้คือพรีเมียร์ลีก ทุกนัดเราเขียนไกด์ทำนายผลเกมของบิ๊กซิกซ์ และเขียนบทตรวจสอบผลหลังเกม นอกจากนี้ยังมีภาพรวมก่อนฤดูกาล สรุปตลาดซื้อขาย และบทวิเคราะห์แทคติกรายทีม',
+        'ราคาต่อรองในหน้านี้เป็นราคาที่เราบันทึกครั้งแรกของแต่ละเกม และจะไม่ถูกเขียนทับภายหลัง จึงใกล้เคียงกับมุมมองของตลาดตอนเปิดราคา ราคาอาจขยับไปแล้วก่อนเตะ ส่วนราคาในบทความดึงใหม่ก่อนเผยแพร่ ตัวเลขทั้งสองจึงไม่จำเป็นต้องตรงกัน',
+        'ถ้าอยากเริ่มจากความแตกต่างของแต่ละลีก ลองอ่านบทวิเคราะห์สไตล์ลีกใน[ความรู้ 5 ลีกใหญ่](football/leagues/guides) และดูทิศทางของฤดูกาลได้ที่[เทรนด์ 5 ลีกใหญ่](football/leagues/trends)',
+      ],
+    },
+    bn: {
+      lead: 'ওপরে শীর্ষ ৫ লিগের আসন্ন ম্যাচ ও অডস, প্রতিদিন নতুন ম্যাচ যোগ হয়; যেসব ম্যাচ নিয়ে আমরা লিখেছি সেগুলোতে পূর্ণ পূর্বাভাস গাইডের লিংক আছে। নিচে সর্বশেষ পূর্বাভাস ও বিশ্লেষণ।',
+      about: [
+        'এই বিভাগের কেন্দ্রে প্রিমিয়ার লিগ। প্রতি রাউন্ডে আমরা বিগ সিক্সের ম্যাচ নিয়ে একটি পূর্বাভাস গাইড আর পরে একটি যাচাই লেখা প্রকাশ করি; সঙ্গে থাকে মৌসুমপূর্ব পর্যালোচনা, ট্রান্সফার উইন্ডোর সারাংশ ও একক দলের কৌশলগত বিশ্লেষণ।',
+        'এখানে দেখানো অডস হলো প্রতিটি ম্যাচের জন্য আমাদের প্রথম রেকর্ড করা লাইন, পরে আর বদলানো হয় না, তাই এটি বাজারের শুরুর দৃষ্টিভঙ্গির কাছাকাছি। কিক-অফের আগে অডস নড়ে যেতে পারে, আর আমাদের লেখার অডস প্রকাশের ঠিক আগে নতুন করে নেওয়া, তাই দুটো সবসময় মেলে না।',
+        'মৌসুম কোন দিকে যাচ্ছে তা দেখতে [শীর্ষ ৫ লিগ ট্রেন্ড](football/leagues/trends) দেখুন; বাজির মৌলিক বিষয়গুলো আছে [শীর্ষ ৫ লিগ গাইড](football/leagues/guides)-এ।',
+      ],
+    },
+    tl: {
+      lead: 'Nasa itaas ang mga paparating na laro at odds sa Top 5 Leagues, na may bagong laro araw-araw. Nasa ibaba ang pinakabagong pagsusuri.',
+      about: [
+        'Ang Premier League ang sentro ng seksyong ito, lalo na ang mga laro ng big six.',
+        'Ang odds na makikita rito ay ang unang linyang naitala namin para sa bawat laro at hindi na pinapalitan pagkatapos, kaya mas malapit ito sa unang pananaw ng merkado. Maaaring gumalaw ang odds bago ang kick-off, at ang odds sa aming mga artikulo ay kinukuha ulit bago i-publish, kaya hindi laging magkatugma ang dalawa.',
+      ],
+    },
+  },
+
+  // ─── Top 5 Leagues predictions ───────────────────────────────────────────
+  'football/leagues/predictions': {
+    'zh-tw': {
+      lead: '英超每輪六強對戰的預測指導、兩強直接對決的單場預測，以及賽後的戰報和單隊戰術分析。',
+      about: [
+        '預測指導一開頭會先說明這一篇用哪幾個角度判斷，再逐場寫出結論。常用的角度包括：近況是「贏得難看」還是「輸得漂亮」，不能只看比分；誰受傷缺陣，替補能不能無縫補上；新援和隊友磨合得如何；有沒有一個說得出名字、可以被利用的戰術缺陷，例如定位球防守或某個邊後衛的防守漏洞；以及主場優勢夠不夠大，能不能抵銷兩隊的實力差距。',
+        '每場結論都寫出明確的方向，例如「X 勝」、「和局」或「X 勝或和」。有備案時也會寫明，例如「雙方進球」或「大於 2.5 球」。比賽結束後，系統會自動抓取賽果，在文章裡產生「預測與結果」對照表。',
+        '戰術分析文章不綁定單場比賽，而是找出一個能解釋球隊這季表現的主要原因，例如某位球員離隊後整個陣型怎麼改變，再一路推導到球隊的強項和弱點。請理性投注。',
+      ],
+    },
+    en: {
+      lead: 'Prediction guides for the big six\'s games in every Premier League round, single-match predictions when two title rivals meet, plus match reports and single-team tactical analysis.',
+      about: [
+        'Each prediction guide opens by naming the angles it will use, then gives a conclusion for every match. The usual angles: whether recent form means "won but played badly" or "lost but played well", which the score alone can\'t tell you; who is injured and whether the deputy can step in seamlessly; how new signings are gelling with their teammates; whether there is a nameable weakness the opponent can exploit, such as set-piece marking or one full-back\'s defending; and whether home advantage is big enough to offset the gap in quality.',
+        'Every conclusion names a clear direction, such as "X to win", "draw" or "X or draw", and names a fallback when there is one, such as "both teams to score" or "over 2.5 goals". After the final whistle, results are pulled in automatically and a "prediction vs result" table appears in the article.',
+        'Tactical analysis pieces aren\'t tied to one match. Each looks for the single reason that explains a team\'s season, such as how the whole formation changed after one player left, and follows it through to the team\'s strengths and weaknesses. Please bet responsibly.',
+      ],
+    },
+    th: {
+      lead: 'ไกด์ทำนายผลเกมของบิ๊กซิกซ์ทุกนัดในพรีเมียร์ลีก บททำนายรายเกมเมื่อสองทีมลุ้นแชมป์เจอกัน รวมถึงรายงานหลังเกมและบทวิเคราะห์แทคติกรายทีม',
+      about: [
+        'ไกด์ทำนายผลแต่ละบทจะเริ่มด้วยการบอกว่าจะใช้มุมมองใดบ้าง แล้วจึงสรุปทีละเกม มุมมองที่ใช้บ่อย ได้แก่ ฟอร์มช่วงหลังเป็นแบบ "ชนะแต่เล่นไม่ดี" หรือ "แพ้แต่เล่นดี" ซึ่งดูจากสกอร์อย่างเดียวไม่ได้ ใครบาดเจ็บ และตัวสำรองเติมได้ไร้รอยต่อหรือไม่ ผู้เล่นใหม่เข้ากับเพื่อนร่วมทีมได้แค่ไหน มีจุดอ่อนที่ระบุชื่อได้และคู่แข่งใช้ประโยชน์ได้หรือไม่ เช่น การประกบลูกตั้งเตะ หรือการป้องกันของแบ็กคนใดคนหนึ่ง และความได้เปรียบในบ้านมากพอจะชดเชยช่องว่างฝีมือหรือเปล่า',
+        'ทุกข้อสรุประบุทิศทางชัดเจน เช่น "X ชนะ" "เสมอ" หรือ "X ชนะหรือเสมอ" และถ้ามีตัวเลือกสำรองก็จะระบุไว้ เช่น "ทั้งสองทีมทำประตู" หรือ "สูงกว่า 2.5 ประตู" หลังจบเกม ระบบจะดึงผลการแข่งขันอัตโนมัติ และแสดงตาราง "คำทายเทียบผลจริง" ในบทความ',
+        'บทวิเคราะห์แทคติกไม่ผูกกับเกมใดเกมหนึ่ง แต่ละบทหาเหตุผลหลักข้อเดียวที่อธิบายฤดูกาลของทีม เช่น ระบบการเล่นทั้งหมดเปลี่ยนไปอย่างไรหลังผู้เล่นคนหนึ่งย้ายออก แล้วไล่ไปจนถึงจุดแข็งและจุดอ่อนของทีม โปรดเดิมพันอย่างมีสติ',
+      ],
+    },
+    bn: {
+      lead: 'প্রতি প্রিমিয়ার লিগ রাউন্ডে বিগ সিক্সের ম্যাচ নিয়ে পূর্বাভাস গাইড, দুই শিরোপাপ্রত্যাশী দলের মুখোমুখি লড়াইয়ের একক পূর্বাভাস, সঙ্গে ম্যাচ রিপোর্ট ও একক দলের কৌশলগত বিশ্লেষণ।',
+      about: [
+        'প্রতিটি পূর্বাভাস গাইড শুরুতেই জানিয়ে দেয় কোন কোন দিক থেকে বিচার করা হবে, তারপর প্রতিটি ম্যাচের সিদ্ধান্ত দেয়। সাধারণ দিকগুলো হলো: সাম্প্রতিক ফর্ম কি "জিতেছে কিন্তু খারাপ খেলেছে" নাকি "হেরেছে কিন্তু ভালো খেলেছে", যা শুধু স্কোর দেখে বোঝা যায় না; কে চোটে আছে আর বদলি খেলোয়াড় নির্বিঘ্নে জায়গা নিতে পারবে কি না; নতুন খেলোয়াড়রা সতীর্থদের সঙ্গে কতটা মানিয়ে নিয়েছে; প্রতিপক্ষ কাজে লাগাতে পারে এমন কোনো নির্দিষ্ট দুর্বলতা আছে কি না, যেমন সেট-পিসে মার্কিং বা কোনো ফুলব্যাকের রক্ষণ; আর ঘরের মাঠের সুবিধা মানের ব্যবধান পুষিয়ে দেওয়ার মতো বড় কি না।',
+        'প্রতিটি সিদ্ধান্তে স্পষ্ট দিক থাকে, যেমন "X জিতবে", "ড্র" বা "X জিতবে বা ড্র", আর বিকল্প থাকলে তাও লেখা থাকে, যেমন "দুই দলই গোল করবে" বা "২.৫ গোলের বেশি"। ম্যাচ শেষে ফল স্বয়ংক্রিয়ভাবে আনা হয় এবং লেখায় "পূর্বাভাস বনাম ফল" টেবিল দেখা যায়।',
+        'কৌশলগত বিশ্লেষণগুলো কোনো একটি ম্যাচের সঙ্গে বাঁধা নয়। প্রতিটি লেখা এমন একটি মূল কারণ খোঁজে যা দলের মৌসুম ব্যাখ্যা করে, যেমন একজন খেলোয়াড় চলে যাওয়ার পর পুরো ফর্মেশন কীভাবে বদলে গেল, তারপর সেখান থেকে দলের শক্তি ও দুর্বলতা পর্যন্ত যায়। দায়িত্বশীলভাবে বাজি ধরুন।',
+      ],
+    },
+    tl: {
+      lead: 'Pagsusuri ng porma at taktika ng mga club na sinusubaybayan namin sa Premier League.',
+      about: [
+        'Hindi nakatali sa iisang laro ang mga pagsusuring ito. Hinahanap ng bawat isa ang pangunahing dahilan sa likod ng takbo ng isang koponan, at pinaghihiwalay ang "nanalo pero pangit ang laro" sa "natalo pero maganda ang laro", dahil hindi iyon masasabi ng iskor lang.',
+      ],
+    },
+  },
+
+  // ─── Top 5 Leagues verification ──────────────────────────────────────────
+  'football/leagues/verification': {
+    'zh-tw': {
+      lead: '每輪比賽結束後，逐場核對預測指導：哪些判斷說中了，哪些只是比分運氣好，哪些真的看錯。',
+      about: [
+        '評分規則：主推方向命中算 ✅；主推沒中，但事先寫明的備案（雙方進球、大小球）命中，算 ⚠️；其餘算 ❌。這個評分由賽果自動產生，和文章內的人工判讀規則一致。',
+        '足球的比分常常騙人，所以驗證不只看比分，也看射門數、預期進球（xG）和比賽過程。射門 21 比 7 卻輸球的比賽，和被壓著打卻偷到一球的比賽，在表格上都只是一個 ❌ 或 ✅，但對下一次判斷的意義完全不同。紅牌、早早受傷換人這類改變比賽走向的事件，也會寫出來，說明這個結果有多少是判斷、有多少是運氣。',
+        '所有足球的評分都會彙整到[預測戰績](record)頁，包含命中率、每月成績和我們想檢討的失準場次。',
+      ],
+    },
+    en: {
+      lead: 'After every round, each prediction guide is checked match by match: which reads were right, which only got lucky with the score, and which were simply wrong.',
+      about: [
+        'Grading: if the main pick lands, it is a ✅; if it misses but a fallback named in advance (both teams to score, over/under) lands, it is a ⚠️; anything else is a ❌. The grades are generated automatically from the results and follow the same rules as the written review.',
+        'Football scores often mislead, so verification looks beyond the score at shots, expected goals (xG) and how the game actually went. A loss with 21 shots to 7 and a smash-and-grab win while being outplayed are both just a ❌ or a ✅ in the table, but they mean very different things for the next prediction. Game-changing events such as red cards and early injuries are written up too, to show how much of a result was judgement and how much was luck.',
+        'All football grades are collected on the [track record](record) page, with the hit rate, month-by-month results and the misses we want to learn from.',
+      ],
+    },
+    th: {
+      lead: 'หลังจบแต่ละนัด เราตรวจไกด์ทำนายผลทีละเกม: มุมมองไหนถูก มุมมองไหนแค่โชคดีเรื่องสกอร์ และมุมมองไหนผิดจริง ๆ',
+      about: [
+        'เกณฑ์ให้คะแนน: คำทายหลักถูก ได้ ✅ คำทายหลักพลาด แต่ตัวเลือกสำรองที่ระบุไว้ล่วงหน้า (ทั้งสองทีมทำประตู สูง/ต่ำ) เข้า ได้ ⚠️ นอกนั้นเป็น ❌ คะแนนสร้างอัตโนมัติจากผลการแข่งขัน และใช้เกณฑ์เดียวกับบทตรวจสอบที่เราเขียน',
+        'สกอร์ฟุตบอลหลอกตาได้บ่อย การตรวจสอบจึงไม่ได้ดูแค่สกอร์ แต่ดูจำนวนการยิง ประตูคาดหวัง (xG) และรูปเกมจริง เกมที่ยิง 21 ต่อ 7 แต่แพ้ กับเกมที่โดนกดดันทั้งเกมแต่ขโมยได้หนึ่งประตู ในตารางเป็นแค่ ❌ หรือ ✅ แต่มีความหมายต่อการทำนายครั้งต่อไปต่างกันมาก เหตุการณ์ที่เปลี่ยนเกม เช่น ใบแดงหรือการบาดเจ็บตั้งแต่ต้นเกม ก็จะเขียนไว้ด้วย เพื่อให้เห็นว่าผลนั้นมาจากการวิเคราะห์มากแค่ไหน และมาจากโชคมากแค่ไหน',
+        'คะแนนฟุตบอลทั้งหมดรวมอยู่ในหน้า[สถิติผลทำนาย](record) พร้อมอัตราทายถูก ผลรายเดือน และเกมที่ทายพลาดซึ่งเราอยากทบทวน',
+      ],
+    },
+    bn: {
+      lead: 'প্রতি রাউন্ড শেষে প্রতিটি পূর্বাভাস গাইড ম্যাচ ধরে ধরে যাচাই করা হয়: কোন বিশ্লেষণ ঠিক ছিল, কোনটি শুধু স্কোরে ভাগ্যের জোরে মিলেছে, আর কোনটি সত্যিই ভুল ছিল।',
+      about: [
+        'মূল্যায়নের নিয়ম: মূল পূর্বাভাস মিললে ✅; না মিললেও আগে থেকে লেখা বিকল্প (দুই দলই গোল করবে, বেশি/কম গোল) মিললে ⚠️; বাকি সব ❌। ফল থেকে এই মূল্যায়ন স্বয়ংক্রিয়ভাবে তৈরি হয় এবং লেখার পর্যালোচনার নিয়মের সঙ্গেই মেলে।',
+        'ফুটবলের স্কোর প্রায়ই বিভ্রান্ত করে, তাই যাচাইয়ে শুধু স্কোর নয়, শট, প্রত্যাশিত গোল (xG) আর খেলা আসলে কেমন হয়েছিল তাও দেখা হয়। ২১-৭ শট নিয়েও হার, আর পুরো ম্যাচে চাপে থেকেও এক গোলে চুরি করা জয়, টেবিলে দুটোই শুধু ❌ বা ✅, কিন্তু পরের পূর্বাভাসের জন্য এদের অর্থ একেবারে আলাদা। লাল কার্ড বা শুরুর দিকের চোটের মতো খেলা-বদলানো ঘটনাও লেখা হয়, যাতে বোঝা যায় ফলের কতটা বিশ্লেষণ আর কতটা ভাগ্য।',
+        'সব ফুটবল মূল্যায়ন [পূর্বাভাসের রেকর্ড](record) পাতায় জমা থাকে, সঙ্গে সাফল্যের হার, মাসভিত্তিক ফল আর যেসব ভুল থেকে আমরা শিখতে চাই।',
+      ],
+    },
+  },
+
+  // ─── Top 5 Leagues trends ────────────────────────────────────────────────
+  'football/leagues/trends': {
+    'zh-tw': {
+      lead: '不談單場比賽，談球隊和聯賽整季的走向：季前總覽、休賽期分析、轉會窗盤點。',
+      about: [
+        '趨勢文章回答的是一季的問題：一支球隊這個夏天的補強，補到了真正的缺口嗎？一個聯賽今年的爭冠格局，和去年比有什麼變化？例如英超季前總覽的結論是，這個時代真正的軍備競賽在中場；皇馬的休賽期分析則指出，鋒線和後防都補強了，真正缺的中場出球卻沒人補。我們看補強時，會把離隊的球員一起算進去，因為球隊改變的原因常常藏在誰走了，而不只是誰來了。',
+        '這些文章也是單場預測的背景。寫某支球隊的預測指導時，我們會回頭對照它的趨勢文章；如果賽季中的表現和季前判斷差很多，通常代表有東西變了，值得重新寫一篇。',
+        '單場的具體判斷在[五大聯賽預測](football/leagues/predictions)，賽後的核對在[五大聯賽預測驗證](football/leagues/verification)。',
+      ],
+    },
+    en: {
+      lead: 'Not single matches but where teams and leagues are heading over a season: pre-season overviews, off-season analysis and transfer-window round-ups.',
+      about: [
+        'Trend pieces answer season-sized questions. Did a team\'s summer signings fill the gap that actually mattered? How has a league\'s title race changed from last year? The Premier League pre-season overview concluded that this era\'s real arms race is in midfield, for example, while the Real Madrid off-season piece found that the attack and defence were both strengthened but the missing piece, a midfielder who can move the ball forward, was never signed. When we assess signings we count departures too, because the reason a team changed often lies in who left, not just who arrived.',
+        'These pieces are also the background for single-match predictions. When we write a prediction guide involving a team, we check it against that team\'s trend pieces; when the season plays out very differently from the pre-season read, something has usually changed, and that is worth a new piece.',
+        'Specific match calls are in [Top 5 Leagues predictions](football/leagues/predictions), and the post-match checks are in [Top 5 Leagues verification](football/leagues/verification).',
+      ],
+    },
+    th: {
+      lead: 'ไม่ใช่เกมเดียว แต่เป็นทิศทางของทีมและลีกตลอดฤดูกาล: ภาพรวมก่อนฤดูกาล บทวิเคราะห์ช่วงปิดฤดูกาล และสรุปตลาดซื้อขาย',
+      about: [
+        'บทความเทรนด์ตอบคำถามระดับฤดูกาล ผู้เล่นใหม่ที่ทีมซื้อมาช่วงซัมเมอร์เติมช่องโหว่ที่สำคัญจริงหรือไม่ การลุ้นแชมป์ของลีกปีนี้ต่างจากปีที่แล้วอย่างไร เช่น ภาพรวมพรีเมียร์ลีกก่อนฤดูกาลสรุปว่าการแข่งขันเสริมทัพที่แท้จริงของยุคนี้อยู่ที่กองกลาง ส่วนบทวิเคราะห์ Real Madrid ช่วงปิดฤดูกาลชี้ว่าทีมเสริมทั้งแนวรุกและแนวรับ แต่สิ่งที่ขาดจริง ๆ คือกองกลางที่พาบอลขึ้นหน้า กลับไม่ได้ซื้อมา เวลาประเมินการเสริมทัพ เรานับผู้เล่นที่ย้ายออกด้วย เพราะเหตุผลที่ทีมเปลี่ยนไปมักอยู่ที่ใครออกไป ไม่ใช่แค่ใครเข้ามา',
+        'บทความเหล่านี้ยังเป็นพื้นฐานของการทำนายรายเกม เวลาเขียนไกด์ทำนายผลที่มีทีมใดอยู่ เราจะย้อนไปเทียบกับบทความเทรนด์ของทีมนั้น ถ้าผลงานระหว่างฤดูกาลต่างจากมุมมองก่อนฤดูกาลมาก มักแปลว่ามีบางอย่างเปลี่ยนไป และคุ้มที่จะเขียนบทใหม่',
+        'คำทายรายเกมอยู่ที่[ทำนายผล 5 ลีกใหญ่](football/leagues/predictions) และการตรวจสอบหลังเกมอยู่ที่[ตรวจสอบผลทำนาย 5 ลีกใหญ่](football/leagues/verification)',
+      ],
+    },
+    bn: {
+      lead: 'একটি ম্যাচ নয়, পুরো মৌসুমে দল ও লিগ কোন দিকে যাচ্ছে: মৌসুমপূর্ব পর্যালোচনা, অফ-সিজন বিশ্লেষণ ও ট্রান্সফার উইন্ডোর সারাংশ।',
+      about: [
+        'ট্রেন্ড লেখাগুলো মৌসুম-মাপের প্রশ্নের উত্তর দেয়। গ্রীষ্মে দলের নতুন খেলোয়াড়েরা কি আসল ফাঁকটা পূরণ করেছে? লিগের শিরোপা লড়াই গত বছরের তুলনায় কীভাবে বদলেছে? যেমন প্রিমিয়ার লিগের মৌসুমপূর্ব পর্যালোচনার সিদ্ধান্ত ছিল, এই যুগের আসল অস্ত্র প্রতিযোগিতা মাঝমাঠে; আর Real Madrid-এর অফ-সিজন বিশ্লেষণ দেখিয়েছে, আক্রমণ ও রক্ষণ দুটোই শক্তিশালী হয়েছে, কিন্তু আসল অভাব, বল সামনে নিয়ে যেতে পারা একজন মিডফিল্ডার, কখনো কেনা হয়নি। দলবদল মূল্যায়নের সময় আমরা চলে যাওয়া খেলোয়াড়দেরও হিসাবে ধরি, কারণ দল বদলানোর কারণ প্রায়ই লুকিয়ে থাকে কে চলে গেল তাতে, শুধু কে এল তাতে নয়।',
+        'এই লেখাগুলো একক ম্যাচের পূর্বাভাসেরও ভিত্তি। কোনো দলকে নিয়ে পূর্বাভাস গাইড লেখার সময় আমরা সেই দলের ট্রেন্ড লেখার সঙ্গে মিলিয়ে দেখি; মৌসুমের পারফরম্যান্স মৌসুমপূর্ব ধারণা থেকে অনেক আলাদা হলে সাধারণত কিছু একটা বদলেছে, আর সেটা নতুন লেখার যোগ্য।',
+        'নির্দিষ্ট ম্যাচের সিদ্ধান্ত আছে [শীর্ষ ৫ লিগ পূর্বাভাস](football/leagues/predictions)-এ, আর ম্যাচ-পরবর্তী যাচাই আছে [শীর্ষ ৫ লিগ যাচাই](football/leagues/verification)-এ।',
+      ],
+    },
+  },
+
+  // ─── Top 5 Leagues guides ────────────────────────────────────────────────
+  'football/leagues/guides': {
+    'zh-tw': {
+      lead: '五大聯賽各自的風格，以及足球投注的基本玩法：1X2、亞洲讓球盤、大小球、雙方進球。',
+      about: [
+        '不同聯賽的比賽節奏差很多：英超身體對抗最多、也最有懸念，義甲則像一本戰術教科書；法甲和德甲近年接近一家獨大。同一個賠率數字放在不同聯賽，代表的意思也不一樣，所以先了解聯賽風格，再看盤口，判斷會比較準。',
+        '投注入門文章把常見的玩法拆開說明：1X2 押的是 90 分鐘的勝平負；亞洲讓球盤讓球數有整數、半球和四分之一球，各自的輸贏算法不同；大小球和雙方進球則和勝負無關，只看進球數。我們的預測指導在主推沒中時，常用的備案就是雙方進球和大小 2.5 球，這些術語都可以在這裡找到解釋。',
+        '看完基礎知識，可以到[五大聯賽預測](football/leagues/predictions)看這些玩法在實際比賽判斷裡怎麼使用。',
+      ],
+    },
+    en: {
+      lead: 'How each of the Top 5 Leagues plays, and the basic football betting markets: 1X2, Asian handicap, over/under and both teams to score.',
+      about: [
+        'The leagues play at very different rhythms: the Premier League is the most physical and the least predictable, Serie A reads like a tactics textbook, and Ligue 1 and the Bundesliga have lately been close to one-club leagues. The same odds mean different things in different leagues, so knowing a league\'s style before reading its lines makes for better calls.',
+        'The betting basics piece breaks the common markets down: 1X2 is a bet on the 90-minute result; an Asian handicap can be a whole goal, a half goal or a quarter goal, and each settles differently; over/under and both teams to score don\'t care who wins, only about goals. Both teams to score and over/under 2.5 are the fallbacks our prediction guides use most when the main pick misses, and all of these terms are explained here.',
+        'Once the basics are clear, [Top 5 Leagues predictions](football/leagues/predictions) show these markets used in real match calls.',
+      ],
+    },
+    th: {
+      lead: 'สไตล์ของแต่ละลีกใน 5 ลีกใหญ่ และตลาดเดิมพันฟุตบอลพื้นฐาน: 1X2 แฮนดิแคปเอเชีย สูง/ต่ำ และทั้งสองทีมทำประตู',
+      about: [
+        'จังหวะเกมของแต่ละลีกต่างกันมาก พรีเมียร์ลีกปะทะหนักที่สุดและคาดเดายากที่สุด เซเรียอาเหมือนตำราแทคติก ส่วนลีกเอิงและบุนเดสลีกาช่วงหลังใกล้เคียงกับลีกที่มีทีมเดียวครองความยิ่งใหญ่ ราคาต่อรองตัวเลขเดียวกันในต่างลีกจึงมีความหมายต่างกัน การรู้สไตล์ของลีกก่อนอ่านราคาจึงช่วยให้วิเคราะห์ได้แม่นขึ้น',
+        'บทความพื้นฐานการเดิมพันแยกอธิบายตลาดที่พบบ่อย 1X2 คือการเดิมพันผลใน 90 นาที แฮนดิแคปเอเชียมีทั้งต่อเต็มลูก ครึ่งลูก และควบครึ่ง ซึ่งคิดได้เสียต่างกัน ส่วนสูง/ต่ำและทั้งสองทีมทำประตูไม่สนว่าใครชนะ ดูแค่จำนวนประตู ทั้งสองทีมทำประตูและสูง/ต่ำ 2.5 คือตัวเลือกสำรองที่ไกด์ทำนายผลของเราใช้บ่อยที่สุดเมื่อคำทายหลักพลาด และศัพท์เหล่านี้มีคำอธิบายอยู่ที่นี่',
+        'เมื่อเข้าใจพื้นฐานแล้ว ลองดู[ทำนายผล 5 ลีกใหญ่](football/leagues/predictions) ว่าตลาดเหล่านี้ถูกใช้ในการวิเคราะห์เกมจริงอย่างไร',
+      ],
+    },
+    bn: {
+      lead: 'ফুটবল বাজির মৌলিক বাজারগুলো: 1X2, এশিয়ান হ্যান্ডিক্যাপ, বেশি/কম গোল ও দুই দলই গোল করবে।',
+      about: [
+        'বাজির মৌলিক লেখাটি সাধারণ বাজারগুলো আলাদা করে ব্যাখ্যা করে: 1X2 হলো ৯০ মিনিটের ফলের ওপর বাজি; এশিয়ান হ্যান্ডিক্যাপ পুরো গোল, আধা গোল বা সিকি গোল হতে পারে, আর প্রতিটির হিসাব আলাদা; বেশি/কম গোল আর দুই দলই গোল করবে, এগুলোতে কে জিতল তা গুরুত্বপূর্ণ নয়, শুধু গোলের সংখ্যা।',
+        'মূল পূর্বাভাস না মিললে আমাদের পূর্বাভাস গাইড সবচেয়ে বেশি যে বিকল্প ব্যবহার করে তা হলো দুই দলই গোল করবে আর ২.৫ গোলের বেশি/কম, আর এই শব্দগুলোর ব্যাখ্যা এখানেই আছে।',
+        'মৌলিক বিষয় বোঝার পর [শীর্ষ ৫ লিগ পূর্বাভাস](football/leagues/predictions)-এ দেখুন বাস্তব ম্যাচ বিশ্লেষণে এগুলো কীভাবে ব্যবহার হয়।',
+      ],
+    },
+  },
+
+  // ─── Champions League hub ────────────────────────────────────────────────
+  'football/champions-league': {
+    'zh-tw': {
+      lead: '上方是歐冠近期賽程與賠率；寫過預測的比賽會附上連結。下方是最新的歐冠預測與驗證。',
+      about: [
+        '歐冠我們只追蹤十支焦點球隊有出賽的比賽：英超六強，加上 Barcelona、Real Madrid、Bayern Munich、PSG。歐冠聯賽階段每隊只踢八場，一場失誤的代價比國內聯賽高很多，所以預測會特別注意輪換：球隊夾在國內聯賽和歐冠之間，週中這場會不會派出主力？',
+        '歐冠的另一個特點是對手來自不同聯賽，戰績很難直接比較。在國內聯賽全勝的球隊，可能只是聯賽對手比較弱；所以我們更常比較兩隊面對同等級對手時的表現，而不是單看積分。',
+        '預測在[歐冠預測](football/champions-league/predictions)，賽後的逐場核對在[歐冠預測驗證](football/champions-league/verification)，成績同樣彙整在[預測戰績](record)頁。',
+      ],
+    },
+    en: {
+      lead: 'Above: upcoming Champions League fixtures and odds; games we have written up link to the prediction. Below: the latest Champions League predictions and verification.',
+      about: [
+        'In the Champions League we only follow games involving our ten focus clubs: the Premier League big six plus Barcelona, Real Madrid, Bayern Munich and PSG. Each team plays only eight games in the league phase, so a slip costs far more than in a domestic league, and our predictions pay close attention to rotation: with a team caught between its league and Europe, will it field its starters in the midweek game?',
+        'The other thing that sets the Champions League apart is that opponents come from different leagues, so their records can\'t be compared directly. A team that has won every league game may simply have faced weaker opposition, so we more often compare how two teams have done against opponents of a similar level than look at points alone.',
+        'Predictions are in [Champions League predictions](football/champions-league/predictions), the match-by-match checks are in [Champions League verification](football/champions-league/verification), and the results are collected on the [track record](record) page as well.',
+      ],
+    },
+    th: {
+      lead: 'ด้านบนคือโปรแกรมและราคาต่อรองแชมเปียนส์ลีก เกมที่เรามีบทวิเคราะห์จะมีลิงก์ไปยังบททำนาย ด้านล่างคือบททำนายและบทตรวจสอบผลแชมเปียนส์ลีกล่าสุด',
+      about: [
+        'ในแชมเปียนส์ลีก เราติดตามเฉพาะเกมที่สิบสโมสรหลักของเราลงเล่น: บิ๊กซิกซ์พรีเมียร์ลีก บวก Barcelona, Real Madrid, Bayern Munich และ PSG แต่ละทีมเตะรอบลีกเพียงแปดนัด การพลาดหนึ่งนัดจึงมีราคาแพงกว่าลีกในประเทศมาก บททำนายของเราจึงให้ความสำคัญกับการหมุนเวียนผู้เล่น เมื่อทีมต้องแบ่งแรงระหว่างลีกในประเทศกับยุโรป เกมกลางสัปดาห์จะส่งตัวจริงลงหรือไม่',
+        'อีกจุดเด่นของแชมเปียนส์ลีกคือคู่แข่งมาจากต่างลีก สถิติจึงเทียบกันตรง ๆ ไม่ได้ ทีมที่ชนะทุกนัดในลีกอาจแค่เจอคู่แข่งที่อ่อนกว่า เราจึงมักเทียบผลงานของสองทีมเมื่อเจอคู่แข่งระดับใกล้เคียงกัน มากกว่าดูแค่คะแนน',
+        'บททำนายอยู่ที่[ทำนายผลแชมเปียนส์ลีก](football/champions-league/predictions) การตรวจสอบรายเกมอยู่ที่[ตรวจสอบผลทำนายแชมเปียนส์ลีก](football/champions-league/verification) และผลทั้งหมดรวมไว้ในหน้า[สถิติผลทำนาย](record)ด้วย',
+      ],
+    },
+    bn: {
+      lead: 'ওপরে চ্যাম্পিয়নস লিগের আসন্ন ম্যাচ ও অডস; যেসব ম্যাচ নিয়ে আমরা লিখেছি সেগুলোতে পূর্বাভাসের লিংক আছে। নিচে সর্বশেষ চ্যাম্পিয়নস লিগ পূর্বাভাস ও যাচাই।',
+      about: [
+        'চ্যাম্পিয়নস লিগে আমরা শুধু আমাদের দশটি মূল ক্লাবের ম্যাচ অনুসরণ করি: প্রিমিয়ার লিগের বিগ সিক্স, সঙ্গে Barcelona, Real Madrid, Bayern Munich ও PSG। লিগ পর্বে প্রতিটি দল মাত্র আটটি ম্যাচ খেলে, তাই একটি ভুলের দাম ঘরোয়া লিগের চেয়ে অনেক বেশি, আর আমাদের পূর্বাভাস রোটেশনের দিকে বিশেষ নজর দেয়: ঘরোয়া লিগ আর ইউরোপের মাঝে আটকে থাকা দল কি সপ্তাহের মাঝের ম্যাচে মূল একাদশ নামাবে?',
+        'চ্যাম্পিয়নস লিগের আরেকটি বৈশিষ্ট্য হলো প্রতিপক্ষরা আলাদা লিগ থেকে আসে, তাই তাদের রেকর্ড সরাসরি তুলনা করা যায় না। লিগে সব ম্যাচ জেতা দল হয়তো শুধু দুর্বল প্রতিপক্ষের মুখোমুখি হয়েছে, তাই আমরা শুধু পয়েন্ট না দেখে একই মানের প্রতিপক্ষের বিপক্ষে দুই দলের পারফরম্যান্স বেশি তুলনা করি।',
+        'পূর্বাভাস আছে [চ্যাম্পিয়নস লিগ পূর্বাভাস](football/champions-league/predictions)-এ, ম্যাচ ধরে যাচাই আছে [চ্যাম্পিয়নস লিগ যাচাই](football/champions-league/verification)-এ, আর ফলগুলো [পূর্বাভাসের রেকর্ড](record) পাতাতেও জমা থাকে।',
+      ],
+    },
+  },
+
+  // ─── Champions League predictions ────────────────────────────────────────
+  'football/champions-league/predictions': {
+    'zh-tw': {
+      lead: '每個歐冠比賽日，十支焦點球隊的預測指導：一篇看完這一輪所有相關對戰，每場寫出明確的選擇。',
+      about: [
+        '歐冠的預測和英超用的是同一套角度：近況、傷病、戰術缺陷、主客場、賠率透露的市場態度。但有兩點特別重要。第一是輪換：週末有重要聯賽比賽的球隊，週中可能保留主力，這點在國內聯賽預測裡比較少碰到。第二是跨聯賽比較：兩隊可能從來沒交手過，國內戰績也不能直接比較，所以要看兩隊面對強隊時的表現。',
+        '結論的寫法和評分方式跟五大聯賽一致：主推方向寫明，備案寫明，比賽結束後自動產生對照表。請理性投注。',
+      ],
+    },
+    en: {
+      lead: 'A prediction guide for our ten focus clubs on every Champions League matchday: one piece covers all of the round\'s relevant games, with a clear pick for each.',
+      about: [
+        'Champions League predictions use the same angles as the Premier League ones: form, injuries, tactical weaknesses, home and away, and what the odds say about the market\'s view. Two points matter especially here. The first is rotation: a team with a big league game at the weekend may rest starters in midweek, something that rarely comes up in domestic predictions. The second is comparing across leagues: the two teams may never have met and their domestic records can\'t be compared directly, so we look at how each has done against strong opponents.',
+        'Conclusions are written and graded exactly as in the Top 5 Leagues: the main pick is stated, any fallback is stated, and a comparison table appears automatically after the game. Please bet responsibly.',
+      ],
+    },
+    th: {
+      lead: 'ไกด์ทำนายผลของสิบสโมสรหลักในทุกแมตช์เดย์ของแชมเปียนส์ลีก หนึ่งบทครอบคลุมทุกเกมที่เกี่ยวข้องในนัดนั้น และมีตัวเลือกชัดเจนทุกเกม',
+      about: [
+        'บททำนายแชมเปียนส์ลีกใช้มุมมองชุดเดียวกับพรีเมียร์ลีก: ฟอร์ม อาการบาดเจ็บ จุดอ่อนทางแทคติก เหย้าเยือน และสิ่งที่ราคาต่อรองบอกเกี่ยวกับมุมมองของตลาด แต่มีสองจุดที่สำคัญเป็นพิเศษ จุดแรกคือการหมุนเวียนผู้เล่น ทีมที่มีเกมลีกสำคัญช่วงสุดสัปดาห์อาจพักตัวจริงในเกมกลางสัปดาห์ ซึ่งไม่ค่อยเจอในการทำนายลีกในประเทศ จุดที่สองคือการเทียบข้ามลีก สองทีมอาจไม่เคยเจอกันเลย และสถิติในลีกก็เทียบกันตรง ๆ ไม่ได้ เราจึงดูผลงานของแต่ละทีมเมื่อเจอคู่แข่งที่แข็งแกร่ง',
+        'วิธีเขียนข้อสรุปและเกณฑ์ให้คะแนนเหมือนกับ 5 ลีกใหญ่ทุกประการ: ระบุคำทายหลัก ระบุตัวเลือกสำรอง และตารางเทียบผลจะแสดงอัตโนมัติหลังจบเกม โปรดเดิมพันอย่างมีสติ',
+      ],
+    },
+    bn: {
+      lead: 'চ্যাম্পিয়নস লিগের প্রতিটি ম্যাচডেতে আমাদের দশটি মূল ক্লাব নিয়ে পূর্বাভাস গাইড: একটি লেখায় সেই রাউন্ডের সব প্রাসঙ্গিক ম্যাচ, প্রতিটির জন্য স্পষ্ট সিদ্ধান্ত।',
+      about: [
+        'চ্যাম্পিয়নস লিগের পূর্বাভাসে প্রিমিয়ার লিগের মতোই দিকগুলো দেখা হয়: ফর্ম, চোট, কৌশলগত দুর্বলতা, ঘরের মাঠ ও প্রতিপক্ষের মাঠ, আর অডস বাজারের দৃষ্টিভঙ্গি সম্পর্কে কী বলে। তবে এখানে দুটি বিষয় বিশেষ গুরুত্বপূর্ণ। প্রথমটি রোটেশন: সপ্তাহান্তে বড় লিগ ম্যাচ থাকলে দল সপ্তাহের মাঝে মূল খেলোয়াড়দের বিশ্রাম দিতে পারে, যা ঘরোয়া পূর্বাভাসে কমই দেখা যায়। দ্বিতীয়টি লিগের বাইরে তুলনা: দুই দল হয়তো কখনো মুখোমুখি হয়নি, আর তাদের ঘরোয়া রেকর্ড সরাসরি তুলনা করা যায় না, তাই আমরা দেখি শক্তিশালী প্রতিপক্ষের বিপক্ষে প্রত্যেকে কেমন করেছে।',
+        'সিদ্ধান্ত লেখা ও মূল্যায়নের নিয়ম শীর্ষ ৫ লিগের মতোই: মূল পূর্বাভাস লেখা থাকে, বিকল্প লেখা থাকে, আর ম্যাচের পর তুলনার টেবিল স্বয়ংক্রিয়ভাবে দেখা যায়। দায়িত্বশীলভাবে বাজি ধরুন।',
+      ],
+    },
+  },
+
+  // ─── Champions League verification ───────────────────────────────────────
+  'football/champions-league/verification': {
+    'zh-tw': {
+      lead: '每個歐冠比賽日結束後，逐場核對預測指導，包括說中的、說錯的，以及「結果對、理由錯」的。',
+      about: [
+        '評分規則和五大聯賽相同：主推命中算 ✅，事先寫明的備案命中算 ⚠️，其餘算 ❌。我們同樣會看射門數、xG 和比賽過程，不只看比分。',
+        '歐冠驗證特別值得看的是輪換和跨聯賽判斷的成效：賽前說某隊會輪換，實際上有沒有？說某隊在國內聯賽的好表現只是因為對手弱，到了歐冠是不是真的露出問題？這些判斷對了或錯了，都會影響下一輪怎麼寫。',
+        '所有評分都會同步到[預測戰績](record)頁。',
+      ],
+    },
+    en: {
+      lead: 'After every Champions League matchday, the prediction guide is checked match by match: the calls that were right, the ones that were wrong, and the ones that got the result right for the wrong reason.',
+      about: [
+        'Grading follows the same rules as the Top 5 Leagues: a landed main pick is a ✅, a landed fallback named in advance is a ⚠️, anything else is a ❌. Here too we look at shots, xG and how the game went, not just the score.',
+        'What is most worth reading in Champions League verification is how the rotation and cross-league calls held up. If we said a team would rotate, did it? If we said a team\'s strong domestic form was down to weak opposition, did the problems show in Europe? Whether those calls were right or wrong shapes how the next round is written.',
+        'Every grade is carried over to the [track record](record) page.',
+      ],
+    },
+    th: {
+      lead: 'หลังจบทุกแมตช์เดย์ของแชมเปียนส์ลีก เราตรวจไกด์ทำนายผลทีละเกม ทั้งคำทายที่ถูก คำทายที่ผิด และคำทายที่ได้ผลถูกแต่ด้วยเหตุผลที่ผิด',
+      about: [
+        'เกณฑ์ให้คะแนนเหมือนกับ 5 ลีกใหญ่: คำทายหลักถูก ได้ ✅ ตัวเลือกสำรองที่ระบุไว้ล่วงหน้าเข้า ได้ ⚠️ นอกนั้นเป็น ❌ และเราดูจำนวนการยิง xG และรูปเกมด้วย ไม่ใช่แค่สกอร์',
+        'สิ่งที่น่าอ่านที่สุดในการตรวจสอบแชมเปียนส์ลีกคือการดูว่ามุมมองเรื่องการหมุนเวียนผู้เล่นและการเทียบข้ามลีกแม่นแค่ไหน ถ้าเราบอกว่าทีมหนึ่งจะหมุนเวียน ทีมนั้นหมุนจริงหรือไม่ ถ้าเราบอกว่าฟอร์มดีในลีกของทีมหนึ่งมาจากคู่แข่งที่อ่อน ปัญหาโผล่ออกมาในยุโรปจริงหรือเปล่า มุมมองเหล่านี้ถูกหรือผิดล้วนส่งผลต่อการเขียนนัดถัดไป',
+        'ผลการให้คะแนนทั้งหมดรวมอยู่ในหน้า[สถิติผลทำนาย](record)',
+      ],
+    },
+    bn: {
+      lead: 'চ্যাম্পিয়নস লিগের প্রতিটি ম্যাচডে শেষে পূর্বাভাস গাইড ম্যাচ ধরে যাচাই করা হয়: কোনটি ঠিক, কোনটি ভুল, আর কোনটি ভুল কারণে সঠিক ফল পেয়েছে।',
+      about: [
+        'মূল্যায়নের নিয়ম শীর্ষ ৫ লিগের মতোই: মূল পূর্বাভাস মিললে ✅, আগে থেকে লেখা বিকল্প মিললে ⚠️, বাকি সব ❌। এখানেও আমরা শুধু স্কোর নয়, শট, xG আর খেলা কেমন হয়েছিল তা দেখি।',
+        'চ্যাম্পিয়নস লিগ যাচাইয়ে সবচেয়ে পড়ার মতো বিষয় হলো রোটেশন আর লিগের বাইরের তুলনা কতটা টিকেছে। আমরা যদি বলি কোনো দল রোটেশন করবে, তারা কি করেছে? যদি বলি কোনো দলের ঘরোয়া ভালো ফর্ম দুর্বল প্রতিপক্ষের কারণে, ইউরোপে কি সেই সমস্যা সত্যিই দেখা গেছে? এসব সিদ্ধান্ত ঠিক হোক বা ভুল, পরের রাউন্ডের লেখাকে প্রভাবিত করে।',
+        'সব মূল্যায়ন [পূর্বাভাসের রেকর্ড](record) পাতায় যুক্ত হয়।',
+      ],
+    },
+  },
 };
 
 export function sectionIntro(section: string, lang: string): SectionIntro | undefined {

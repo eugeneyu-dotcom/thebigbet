@@ -5,6 +5,8 @@ import BaseHead from '../../../components/BaseHead.astro';
 import GoogleAnalytics from '../../../components/GoogleAnalytics.astro';
 import GoogleAdsense from '../../../components/GoogleAdsense.astro';
 import { languages } from '../../../i18n/ui';
+import SectionAbout from '../../../components/SectionAbout.astro';
+import { sectionIntro } from '../../../data/sectionIntros';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -19,6 +21,8 @@ const isTl = lang === 'tl';
 const title = isZhTw ? '足球' : isTh ? 'ฟุตบอล' : isBn ? 'ফুটবল' : isTl ? 'Football' : 'Football';
 const subtitle = isZhTw ? '足球賽事分析與博弈資訊。' : isTh ? 'บทวิเคราะห์และข้อมูลเดิมพันฟุตบอล' : isBn ? 'ফুটবল বিশ্লেষণ ও বেটিং তথ্য।' : isTl ? 'Pagsusuri sa football at impormasyon sa pagtaya.' : 'Football analysis and betting information.';
 
+const lead = sectionIntro('football', lang as string)?.lead ?? subtitle;
+
 const cards = [
   { href: `/${lang}/football/world-cup`, label: isZhTw ? '2026 世界盃' : isTh ? 'ฟุตบอลโลก 2026' : isBn ? '২০২৬ বিশ্বকাপ' : isTl ? '2026 World Cup' : '2026 World Cup', desc: isZhTw ? '分析、知識、樹狀圖與紀錄' : isTh ? 'บทวิเคราะห์ ความรู้ สาย และสถิติ' : isBn ? 'বিশ্লেষণ, ম্যাচ গাইড, ব্র্যাকেট ও রেকর্ড' : isTl ? 'Pagsusuri, mga gabay, bracket at mga rekord' : 'Analysis, guides, bracket and records' },
   { href: `/${lang}/football/leagues`, label: isZhTw ? '五大聯賽' : isTh ? '5 ลีกใหญ่' : isBn ? 'শীর্ষ ৫ লিগ' : isTl ? 'Top 5 Leagues' : 'Top 5 Leagues', desc: isZhTw ? '英超、西甲、義甲、德甲、法甲即時賠率與分析' : isTh ? 'ราคาสดและบทวิเคราะห์ พรีเมียร์ลีก ลาลีกา เซเรียอา บุนเดสลีกา ลีกเอิง' : isBn ? 'ইপিএল, লা লিগা, সিরি আ, বুন্দেসলিগা, লিগ ১ — লাইভ অডস ও বিশ্লেষণ' : isTl ? 'EPL, La Liga, Serie A, Bundesliga, Ligue 1 — live odds at pagsusuri' : 'EPL, La Liga, Serie A, Bundesliga, Ligue 1 — live odds and analysis' },
@@ -28,7 +32,7 @@ const cards = [
 
 <html lang={lang}>
   <head>
-    <BaseHead title={`${title} | The Big Bet`} description={subtitle} lang={lang} />
+    <BaseHead title={`${title} | The Big Bet`} description={lead} lang={lang} />
     <GoogleAnalytics />
     <GoogleAdsense />
   </head>
@@ -37,7 +41,7 @@ const cards = [
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full min-w-0">
       <div class="mb-10">
         <h1 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 italic uppercase tracking-tighter">{title}</h1>
-        <p class="text-slate-400 mt-3 text-sm leading-relaxed max-w-2xl">{subtitle}</p>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed max-w-2xl">{lead}</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -53,6 +57,7 @@ const cards = [
           </a>
         ))}
       </div>
+      <SectionAbout lang={lang as string} section="football" />
     </main>
     <Footer />
   </body>
