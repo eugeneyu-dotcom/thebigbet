@@ -288,14 +288,14 @@ const categories = [
 ].filter((c) => (c.key === 'strategy' ? hasStrategy : visibleSports.includes(c.key)));
 
 const homeDescription = isZhTw
-  ? '運動賽事分析與博弈資訊平台：足球即時賠率、AI 與專家預測、深度分析與博弈攻略。'
+  ? 'NBA 與足球的賽前分析和預測：每場寫出明確的選擇，賽後用官方數據逐場驗證，所有成績公開在預測戰績頁。另附每日更新的賽程與賠率。'
   : isTh
-    ? 'แพลตฟอร์มวิเคราะห์กีฬาและข้อมูลเดิมพัน: ราคาสดคริกเก็ตและฟุตบอล คำทำนายจาก AI และผู้เชี่ยวชาญ พร้อมบทวิเคราะห์เชิงลึก'
+    ? 'บทวิเคราะห์ก่อนเกมและคำทายฟุตบอล NBA และคริกเก็ต ทุกคำทายระบุชัดเจน ตรวจสอบผลหลังเกมด้วยสถิติทางการ และบันทึกผลไว้อย่างเปิดเผย พร้อมโปรแกรมและราคาต่อรองอัปเดตทุกวัน'
     : isBn
-      ? 'thebigbet.org — ফুটবল ও ক্রিকেটের লাইভ অডস, AI ও বিশেষজ্ঞদের পূর্বাভাস এবং গভীর বিশ্লেষণ। সম্পূর্ণ বিনামূল্যে, নিবন্ধন ছাড়াই।'
+      ? 'thebigbet.org — ফুটবল ও ক্রিকেটের গভীর বিশ্লেষণ ও পূর্বাভাস, প্রতিটি পূর্বাভাস ম্যাচের পর যাচাই করা, সঙ্গে প্রতিদিনের অডস। সম্পূর্ণ বিনামূল্যে, নিবন্ধন ছাড়াই।'
       : isTl
-        ? 'thebigbet.org — live odds, hula ng AI at mga eksperto, at malalimang pagsusuri para sa football at NBA. Libre, walang kailangang mag-sign up.'
-        : 'thebigbet.org — live odds, AI and expert predictions, and in-depth analysis for football, NBA, and cricket. Free, no sign-up required.';
+        ? 'thebigbet.org — mga hula at malalimang pagsusuri sa NBA at football, sinusuri ang bawat pick pagkatapos ng laro, kasama ang araw-araw na odds. Libre, walang kailangang mag-sign up.'
+        : 'thebigbet.org — football, NBA and cricket predictions with in-depth analysis, every pick checked after the game, plus daily odds. Free, no sign-up required.';
 
 // Sections with upcoming games come first (NBA, football, international, cricket);
 // ones with nothing to show drop to the bottom in a compact style instead of
