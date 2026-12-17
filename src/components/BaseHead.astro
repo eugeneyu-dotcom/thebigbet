@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { buildJsonLd } from '../utils/jsonLd';
 import { pathExists } from '../utils/siteRoutes';
+import { NOINDEX_LOCALES, isNoindexPath } from '../utils/indexPolicy';
 
 interface Props {
   title: string;
@@ -40,7 +41,9 @@ const alternates = (await Promise.all([
   { hreflang: 'th', code: 'th', url: thURL },
   { hreflang: 'bn', code: 'bn', url: bnURL },
   { hreflang: 'tl', code: 'tl', url: tlURL },
-].map(async (a) => ((await pathExists(a.code, pathNoLang)) ? a : null)))).filter((a) => a !== null);
+].filter((a) => !NOINDEX_LOCALES.includes(a.code))
+  .map(async (a) => ((await pathExists(a.code, pathNoLang)) ? a : null)))).filter((a) => a !== null);
+const noindex = isNoindexPath(currentPath);
 const xDefault = alternates.find((a) => a.code === 'en')?.url ?? canonicalURL;
 
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
@@ -67,6 +70,8 @@ const jsonLdBlocks = buildJsonLd({
 {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
 
 <Font cssVariable="--font-atkinson" preload />
+
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- Canonical + hreflang -->
 <link rel="canonical" href={canonicalURL} />

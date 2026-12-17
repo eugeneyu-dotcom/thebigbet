@@ -413,9 +413,33 @@ const noInternational = isZhTw ? '目前暫無國際賽事賠率資料。' : isT
         </section>
       )}
 
+      <!-- Latest content across analysis/guides/trends. Placed above the odds
+           cards since 2026-12-17 (AdSense review): articles first, data second. -->
+      <section class="mb-14">
+        <h2 class="text-2xl font-black text-white mb-6">{latestHeading}</h2>
+        {latestEntries.length === 0 ? (
+          <p class="text-slate-500 text-sm">{isZhTw ? '目前尚無文章。' : isTh ? 'ยังไม่มีบทความ' : isBn ? 'এখনও কোনো লেখা নেই।' : isTl ? 'Wala pang artikulo.' : 'No articles yet.'}</p>
+        ) : (
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {latestEntries.map((item) => (
+              <a href={contentHref(item)} class="group block bg-[#211d19] border border-[#3c352c] hover:border-amber-400/40 rounded-2xl p-5 transition-all duration-200">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-black bg-violet-400/10 border border-violet-400/30 text-violet-300 uppercase">{contentBadge(item)}</span>
+                  <time class="text-xs text-slate-500 font-mono">{item.entry.data.pubDate.toLocaleDateString(lang === 'zh-tw' ? 'zh-TW' : lang === 'th' ? 'th-TH' : lang === 'bn' ? 'bn-BD' : lang === 'tl' ? 'fil-PH' : 'en-US')}</time>
+                </div>
+                <h3 class="text-base font-bold text-white group-hover:text-amber-300 transition-colors duration-200 line-clamp-2">{item.entry.data.title}</h3>
+                {item.entry.data.prediction && (
+                  <p class="text-sm font-bold text-amber-400 mt-2 truncate">{isZhTw ? '預測：' : isTh ? 'ทำนาย: ' : isBn ? 'পূর্বাভাস: ' : isTl ? 'Hula: ' : 'Prediction: '}{item.entry.data.prediction}</p>
+                )}
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+
       <div class="flex flex-col">
       <!-- NBA predictions (locale-gated — see localeSports in i18n/ui.ts) -->
-      {visibleSports.includes('nba') && (
+      {visibleSports.includes('nba') && nbaUpcoming.length > 0 && (
         <section class={sectionGap('nba')} style={`order:${sectionOrder('nba')}`}>
           <div class="flex items-center mb-6">
             <h2 class={sectionHeadingClass('nba')}>{nbaHeading}</h2>
@@ -426,7 +450,7 @@ const noInternational = isZhTw ? '目前暫無國際賽事賠率資料。' : isT
       )}
 
       <!-- Cricket predictions (locale-gated — see localeSports in i18n/ui.ts) -->
-      {visibleSports.includes('cricket') && (
+      {visibleSports.includes('cricket') && cricketUpcoming.length > 0 && (
         <section class={sectionGap('cricket')} style={`order:${sectionOrder('cricket')}`}>
           <div class="flex items-center mb-6">
             <h2 class={sectionHeadingClass('cricket')}>{cricketHeading}</h2>
@@ -473,7 +497,9 @@ const noInternational = isZhTw ? '目前暫無國際賽事賠率資料。' : isT
         </section>
       )}
 
-      <!-- Football (World Cup + Top 5 Leagues) predictions -->
+      <!-- Football (World Cup + Top 5 Leagues) predictions. Empty odds sections
+           are hidden entirely (2026-12-17) instead of showing a "no data" line. -->
+      {footballUpcoming.length > 0 && (
       <section class={sectionGap('football')} style={`order:${sectionOrder('football')}`}>
         <div class="flex items-center mb-6">
           <h2 class={sectionHeadingClass('football')}>{footballHeading}</h2>
@@ -533,8 +559,10 @@ const noInternational = isZhTw ? '目前暫無國際賽事賠率資料。' : isT
           </div>
         )}
       </section>
+      )}
 
       <!-- International (UEFA Nations League, etc.) predictions -->
+      {internationalUpcoming.length > 0 && (
       <section class={sectionGap('international')} style={`order:${sectionOrder('international')}`}>
         <div class="flex items-center mb-6">
           <h2 class={sectionHeadingClass('international')}>{internationalHeading}</h2>
@@ -589,31 +617,10 @@ const noInternational = isZhTw ? '目前暫無國際賽事賠率資料。' : isT
           </div>
         )}
       </section>
+      )}
 
       </div>
 
-      <!-- Latest content across analysis/guides/trends -->
-      <section>
-        <h2 class="text-2xl font-black text-white mb-6">{latestHeading}</h2>
-        {latestEntries.length === 0 ? (
-          <p class="text-slate-500 text-sm">{isZhTw ? '目前尚無文章。' : isTh ? 'ยังไม่มีบทความ' : isBn ? 'এখনও কোনো লেখা নেই।' : isTl ? 'Wala pang artikulo.' : 'No articles yet.'}</p>
-        ) : (
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {latestEntries.map((item) => (
-              <a href={contentHref(item)} class="group block bg-[#211d19] border border-[#3c352c] hover:border-amber-400/40 rounded-2xl p-5 transition-all duration-200">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-black bg-violet-400/10 border border-violet-400/30 text-violet-300 uppercase">{contentBadge(item)}</span>
-                  <time class="text-xs text-slate-500 font-mono">{item.entry.data.pubDate.toLocaleDateString(lang === 'zh-tw' ? 'zh-TW' : lang === 'th' ? 'th-TH' : lang === 'bn' ? 'bn-BD' : lang === 'tl' ? 'fil-PH' : 'en-US')}</time>
-                </div>
-                <h3 class="text-base font-bold text-white group-hover:text-amber-300 transition-colors duration-200 line-clamp-2">{item.entry.data.title}</h3>
-                {item.entry.data.prediction && (
-                  <p class="text-sm font-bold text-amber-400 mt-2 truncate">{isZhTw ? '預測：' : isTh ? 'ทำนาย: ' : isBn ? 'পূর্বাভাস: ' : isTl ? 'Hula: ' : 'Prediction: '}{item.entry.data.prediction}</p>
-                )}
-              </a>
-            ))}
-          </div>
-        )}
-      </section>
 
     </main>
     <Footer />

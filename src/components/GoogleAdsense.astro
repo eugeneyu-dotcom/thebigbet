@@ -1,4 +1,8 @@
 ---
+import { isNoindexPath } from '../utils/indexPolicy';
+
+// No ad script on locales kept out of search (see utils/indexPolicy.ts).
+const showAds = !isNoindexPath(Astro.url.pathname);
 ---
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4668157989867038" crossorigin="anonymous"></script>
+{showAds && <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4668157989867038" crossorigin="anonymous"></script>}

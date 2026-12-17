@@ -22,7 +22,11 @@ export default defineConfig({
     defaultLocale: 'zh-tw',
     locales: ['zh-tw', 'en', 'th', 'bn', 'tl'],
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    // bn and tl are noindex (src/utils/indexPolicy.ts), so keep them out of the sitemap too.
+    sitemap({ filter: (page) => !/^https:\/\/www\.thebigbet\.org\/(bn|tl)(\/|$)/.test(page) }),
+  ],
 
   fonts: [
       {
